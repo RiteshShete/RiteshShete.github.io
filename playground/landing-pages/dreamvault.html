@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DreamVault: save until you can hold it</title>
+    <link rel="icon" href="../../shared/images/favicon.svg" />
+    <meta
+      name="description"
+      content="Landing page concept by Ritesh Shete for DreamVault, a savings app where every deposit builds the thing you’re saving for."
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="stylesheet" href="../../shared/css/scroll-effects.css" />
+    <style>
+      :root {
+        --bg: #ffd84a;
+        --ink: #17130a;
+        --text: #4b3d0d;
+        --hw: 700;
+      }
+      body {
+        font-family: Gabarito, system-ui, sans-serif;
+        font-size: 19px;
+      }
+      .hero {
+        min-height: calc(100svh - 0px);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero .in {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+        align-items: center;
+        gap: 20px;
+      }
+      .hero h1 {
+        font-size: clamp(58px, 8.3vw, 136px);
+        line-height: 0.88;
+        letter-spacing: -0.045em;
+      }
+      .hero p {
+        font-size: 23px;
+        line-height: 1.35;
+        max-width: 24em;
+        margin: 24px 0 28px;
+        color: var(--ink);
+      }
+      .drill.go .hero {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100svh;
+      }
+      .pd {
+        width: 100%;
+        overflow: visible;
+        transform: rotate(-7deg);
+      }
+      .cnt {
+        display: flex;
+        align-items: baseline;
+        justify-content: center;
+        gap: 12px;
+        font-size: 20px;
+        color: var(--ink);
+      }
+      .cnt b {
+        font-size: clamp(40px, 4.5vw, 68px);
+        letter-spacing: -0.04em;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+      }
+      .cap {
+        text-align: center;
+        min-height: 1.5em;
+        color: var(--ink);
+      }
+      .calc {
+        background: #17130a;
+        color: #cbbf9a;
+        --ink: #ffd84a;
+        --bg: #17130a;
+      }
+      .calc h2 {
+        max-width: 11em;
+        margin-bottom: 56px;
+      }
+      .cg {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+        gap: 64px;
+        align-items: center;
+      }
+      .cg label {
+        display: block;
+        margin-top: 24px;
+        font-size: 19px;
+      }
+      .say {
+        font-size: clamp(30px, 3.7vw, 58px);
+        line-height: 1.06;
+        letter-spacing: -0.03em;
+        color: #fff;
+        min-height: 4.3em;
+      }
+      .say b {
+        color: #ffd84a;
+      }
+      .cg svg {
+        height: 200px;
+        width: 100%;
+        margin-bottom: 20px;
+        overflow: visible;
+      }
+      .tog {
+        background: #ff7a2f;
+        color: #3d1500;
+        --ink: #210b00;
+      }
+      .tg {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 56px;
+        align-items: center;
+      }
+      .tg img {
+        border-radius: 36px;
+        width: 100%;
+        height: auto;
+      }
+      .tg p,
+      .back p {
+        font-size: 22px;
+        line-height: 1.4;
+        margin-top: 20px;
+        max-width: 25em;
+      }
+      .back {
+        background: #fff6d2;
+      }
+      .back .old,
+      .back .new {
+        font-size: clamp(34px, 6vw, 96px);
+        line-height: 1;
+        letter-spacing: -0.045em;
+        font-weight: 700;
+      }
+      .back .old {
+        color: #b9ac83;
+        position: relative;
+        display: inline;
+      }
+      .back .new {
+        color: #17130a;
+        margin-top: 22px;
+        max-width: 12em;
+      }
+      .back .old {
+        background: linear-gradient(#e0412a, #e0412a) 0 56% / calc(var(--s, 1) * 100%) 7px no-repeat;
+      }
+      .fin {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        background: #ffcf33;
+      }
+      .fin > div {
+        padding: clamp(48px, 7vw, 110px) clamp(20px, 6vw, 100px);
+        align-self: center;
+      }
+      .fin h2 {
+        margin-bottom: 30px;
+      }
+      .fin img {
+        min-height: 560px;
+        max-height: 820px;
+      }
+      .end {
+        background: #ffcf33;
+        border-top: 1.5px solid #17130a33;
+        color: #17130a;
+      }
+      @media (max-width: 860px) {
+        .hero .in {
+          grid-template-columns: minmax(0, 1fr);
+          align-content: center;
+          gap: 6px;
+        }
+        .hero h1 {
+          font-size: clamp(54px, 17vw, 92px);
+        }
+        .hero p {
+          font-size: 19px;
+          margin: 14px 0 16px;
+        }
+        .pd {
+          width: min(100%, 400px);
+          margin: auto;
+        }
+        .cg,
+        .tg,
+        .fin {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 36px;
+        }
+        .fin {
+          gap: 0;
+        }
+        .fin img {
+          min-height: 0;
+          height: 440px;
+        }
+        .cg svg {
+          height: 150px;
+        }
+      }
+      @media (max-height: 760px) and (max-width: 860px) {
+        .pd {
+          width: min(76%, 260px);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="drill" id="dr">
+        <section class="hero">
+          <nav class="nav" style="width: 100%"><b>DreamVault</b><a class="cta" href="#plan">Plan a dream</a></nav>
+          <div class="wrap in">
+            <div>
+              <h1>Save until you can hold it.</h1>
+              <p>
+                Every deposit adds a real part of the thing you want. So you don’t watch a number. You watch it get
+                built.
+              </p>
+            </div>
+            <div>
+              <svg
+                class="pd"
+                id="pd"
+                viewBox="0 0 400 270"
+                role="img"
+                aria-label="A game controller that gets built, part by part, as you scroll"
+              ></svg>
+              <p class="cnt"><b id="n">₹0</b>of ₹1,20,000</p>
+              <p class="cap" id="cap"></p>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="sec calc" id="plan">
+        <div class="wrap">
+          <h2>Before you start, one honest question</h2>
+          <div class="cg">
+            <div>
+              <p class="play" style="--ink: #fff; --play: #ffd84a; --play-ink: #17130a">
+                <b>Try it</b><span>Set your dream and see if the plan is kind to you.</span>
+              </p>
+              <label
+                >What it costs <output id="oG"></output
+                ><input type="range" id="G" min="10000" max="300000" step="5000" value="120000" /></label
+              ><label
+                >When you want it <output id="oM"></output
+                ><input type="range" id="M" min="2" max="24" value="8" /></label
+              ><label
+                >Friends saving with you <output id="oF"></output><input type="range" id="F" min="0" max="5" value="1"
+              /></label>
+            </div>
+            <div>
+              <svg id="co" viewBox="0 0 520 200" aria-hidden="true"></svg>
+              <p class="say" id="say" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="sec tog">
+        <div class="wrap tg">
+          <img
+            src="../images/dreamvault-two.webp"
+            width="1400"
+            height="1038"
+            loading="lazy"
+            alt="Two phones: setting an amount and date, and inviting friends to a vault"
+          />
+          <div>
+            <h2>Together, never ranked</h2>
+            <p>
+              Everyone can see what went in, because it’s shared money. Nobody gets a longer bar, a badge or a place on
+              a list.
+            </p>
+            <p>The thing you’re building comes first. Who gave what comes after.</p>
+          </div>
+        </div>
+      </section>
+      <section class="sec back">
+        <div class="wrap" id="bk">
+          <p class="old">You’re falling short this month.</p>
+          <p class="new">Most of it is already built. Want an easy way back in?</p>
+          <p>Life happens in month two. A missed deposit never turns red here, and nothing you built falls off.</p>
+        </div>
+      </section>
+      <section class="fin">
+        <div>
+          <h2>What are you building?</h2>
+          <a class="cta" href="#plan">Plan a dream</a>
+        </div>
+        <img
+          class="ph"
+          src="../images/dreamvault-win.webp"
+          width="1122"
+          height="1250"
+          loading="lazy"
+          alt="A phone showing Nice progress after a deposit of ₹5,000"
+        />
+      </section>
+    </main>
+    <footer class="end">
+      <div class="wrap">
+        <span>Concept by Ritesh Shete. Not a live product.</span
+        ><a href="../index.html#dreamvault">Read how I got here</a>
+      </div>
+    </footer>
+    <script src="../../shared/js/paths.js"></script>
+    <script src="../../shared/js/scroll-effects.js"></script>
+    <script src="../art.js"></script>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        rs = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
+      // the controller is built by scrolling: one part for every ₹15,000
+      $('#pd').innerHTML =
+        pad(0) +
+        PART.map((p) => `<path class="r" d="${p[0]}" fill="${p[1]}" stroke="#17130a" stroke-width="2.500"/>`).join('');
+      const r = [...document.querySelectorAll('#pd .r')],
+        CAP = [
+          'It starts as an outline',
+          'First part in',
+          'Two in, and it has a shape',
+          'You get paid. It gets a face',
+          'Someone joins you',
+          'Past halfway',
+          'The last screws',
+          'One part left',
+          'Built. Go and pick it up',
+        ];
+      const at = (p) => {
+        const k = p * 8;
+        r.forEach((e, i) => {
+          const t = clamp01((k - i) / 0.8);
+          e.style.transform = `translate(${(i % 2 ? 1 : -1) * (1 - t) * 60}px,${-(1 - t) * (150 + i * 12)}px) rotate(${(1 - t) * (i % 2 ? 30 : -30)}deg)`;
+          e.style.opacity = clamp01(t * 3);
+        });
+        $('#n').textContent = rs(((p * 120000) / 5000) | 0 ? Math.floor(p * 24) * 5000 : 0);
+        $('#cap').textContent = CAP[Math.min(8, Math.floor(k + 0.2))];
+      };
+      if (stillPage || innerHeight <= 600) at(1);
+      else {
+        const d = $('#dr');
+        d.classList.add('go');
+        d.style.setProperty('--n', 4);
+        onScroll(() => {
+          const b = d.getBoundingClientRect();
+          at(clamp01((-b.top / (b.height - innerHeight)) * 1.06));
+        });
+      }
+      // is the plan realistic? The bands are the ones from the research concept
+      const co = $('#co');
+      const plan = () => {
+        const g = +$('#G').value,
+          m = +$('#M').value,
+          f = +$('#F').value + 1,
+          each = g / m / f,
+          when = new Date();
+        when.setMonth(when.getMonth() + m);
+        $('#oG').textContent = rs(g);
+        $('#oM').textContent = `${m} months, ${when.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' })}`;
+        $('#oF').textContent = f > 1 ? f - 1 : 'Just you';
+        const w = rs(Math.ceil(each / 100) * 100);
+        $('#say').innerHTML =
+          each <= 6000
+            ? `<b>${w} a month</b>${f > 1 ? ' each' : ''}. That feels comfortable.`
+            : each <= 12000
+              ? `<b>${w} a month</b>${f > 1 ? ' each' : ''}. A stretch, but you could do it.`
+              : `<b>${w} a month</b>${f > 1 ? ' each' : ''}. That’s aggressive. Want to push the date?`;
+        const h = Math.min(12, Math.max(1, Math.round(each / 1500)));
+        co.innerHTML = Array.from(
+          { length: f },
+          (_, i) =>
+            `<g transform="translate(${20 + i * 84} 0)">${Array.from({ length: h }, (_, k) => `<ellipse cx="34" cy="${180 - k * 13}" rx="32" ry="11" fill="${k % 2 ? '#ffd84a' : '#ffe68a'}" stroke="#17130a" stroke-width="2.500"/>`).join('')}</g>`,
+        ).join('');
+      };
+      ['G', 'M', 'F'].forEach((i) => ($('#' + i).oninput = plan));
+      plan();
+      sweep($('#M'), $('.cg'), 5, 16);
+      if (!stillPage) scrub($('#bk'), (p) => $('.old').style.setProperty('--s', p));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Approach case study, Ritesh Shete</title>
+    <link rel="icon" href="../../shared/images/favicon.svg" />
+    <meta
+      name="description"
+      content="Approach case study: a hiring app that puts the candidate and the recruiter in front of the same application."
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../../shared/css/scroll-effects.css" />
+    <link rel="stylesheet" href="../../shared/css/case-study.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="logbook.css" />
+    <link rel="stylesheet" href="../../shared/css/summary-cards.css" />
+    <link rel="stylesheet" href="../../shared/css/next-project.css" />
+    <link rel="stylesheet" href="../../shared/css/section-trail.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <nav class="top">
+          <a href="../../index.html" style="color: inherit; text-decoration: none"><b>Ritesh Shete</b></a>
+        </nav>
+        <h1>What happens after Apply?</h1>
+        <p class="lead">
+          Usually nothing you can see. Approach puts the candidate and the recruiter in front of the same application,
+          so each one always knows whose move it is.
+        </p>
+        <div class="acts" id="use">
+          <a class="btn k" href="prototype.html" data-proto>Use prototype</a
+          ><button type="button" class="btn" id="share" data-url="prototype.html">Copy prototype link</button>
+        </div>
+      </div>
+      <div class="wrap seats">
+        <div class="who c">
+          <img src="images/person-priya.webp" width="192" height="192" alt="" />
+          <p><b>Priya, on her phone</b><span>“Did anyone even open my resume?”</span></p>
+        </div>
+        <div class="who e">
+          <p><b>Arjun, at his desk</b><span>“Has anyone already called this candidate?”</span></p>
+          <img src="images/person-arjun.webp" width="192" height="192" alt="" />
+        </div>
+        <div class="desk">
+          <div class="win">
+            <i class="tl3" aria-hidden="true"></i
+            ><img
+              src="images/web-dashboard.webp"
+              width="1500"
+              height="844"
+              alt="The Approach employer dashboard with recent jobs, applicants and quick actions"
+            />
+          </div>
+        </div>
+        <div class="hand">
+          <div class="phn">
+            <img
+              src="images/mobile-home.webp"
+              width="394"
+              height="852"
+              alt="The Approach applicant app, with search, profile steps and jobs nearby"
+            />
+          </div>
+        </div>
+        <div class="file" id="file">
+          <header><b>Priya Nair</b><span>One application</span></header>
+          <ol>
+            <li class="in"><i></i>Applied<span>Priya</span></li>
+            <li class="e in"><i></i>Shortlisted<span>Arjun</span></li>
+            <li class="e in"><i></i>Interview offered<span>Arjun</span></li>
+            <li class="in"><i></i>Time accepted<span>Priya</span></li>
+          </ol>
+        </div>
+      </div>
+    </header>
+    <div class="wrap ticket">
+      <div><span>Role</span>Sole product designer, freelance</div>
+      <div><span>Timeline</span>6 months</div>
+      <div><span>Team</span>All design by me, built by 3 engineers</div>
+      <div><span>Surfaces</span>Website, applicant app, employer portal</div>
+      <div><span>Platform</span>Web, Android, iOS</div>
+    </div>
+    <nav class="line" aria-label="Case study sections">
+      <div class="wrap">
+        <ol>
+          <li><a href="#post">Job post</a></li>
+          <li><a href="#screen">Screening</a></li>
+          <li><a href="#people">Introductions</a></li>
+          <li><a href="#silence">Silence</a></li>
+          <li><a href="#talks">Negotiation</a></li>
+          <li><a href="#offer">Offer</a></li>
+          <li><a href="#log">Logbook</a></li>
+          <li><a href="#joining">Joining day</a></li>
+        </ol>
+        <div class="lanes" aria-hidden="true"><i></i></div>
+      </div>
+    </nav>
+    <main>
+      <section
+        class="bf"
+        aria-label="The 60-second version"
+        style="--g1: var(--glow); --b1: #16202e; --b2: #ffc98f; --b3: #0b6f61; --f2: #16202e; --bw: 500"
+      >
+        <div class="wrap">
+          <div class="bf-h">
+            <h2>The 60-second version</h2>
+            <p>Three cards hold the whole story. Everything after them is the detail.</p>
+          </div>
+          <div class="bf-d">
+            <article class="bf-c">
+              <div class="bf-t"><b>The problem</b><span>Silence on both sides</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>After Apply, the application disappeared.</h3>
+                  <p>
+                    Candidates couldn’t see where they stood. Employers ran their rounds on email, chat and
+                    spreadsheets, and lost track too.
+                  </p>
+                </div>
+                <div class="bf-q">
+                  <span>“Did anyone even open my resume?”</span><span>“Has anyone already called this candidate?”</span
+                  ><strong>4<small>places to lose one application</small></strong>
+                </div>
+              </div>
+            </article>
+            <article class="bf-c">
+              <div class="bf-t"><b>The call</b><span>From listing jobs to answering people</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>An application is a conversation, so both sides can reply.</h3>
+                  <p>
+                    Listing jobs was never the bottleneck. I designed how one application moves between two people, and
+                    got replies into the first release.
+                  </p>
+                </div>
+                <div class="bf-x">
+                  Asked for<s>Build a job portal</s>Designed instead
+                  <ol>
+                    <li>Applied, by the candidate</li>
+                    <li>Actioned, by a named person</li>
+                    <li>Responded, on the timeline</li>
+                    <li>Closed: hired, or recorded</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+            <article class="bf-c">
+              <div class="bf-t"><b>The outcome</b><span>Live, on web, Android and iOS</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>One record, and both sides know whose move it is.</h3>
+                  <p>A website, an applicant app and an employer portal, all on the same application.</p>
+                </div>
+                <div class="bf-s">
+                  <approach-app
+                    wide
+                    shot="invite"
+                    aria-label="Approach: Priya picks an interview time while Arjun’s pipeline waits"
+                  ></approach-app>
+                </div>
+                <div class="bf-n">
+                  <div>
+                    <div class="num">40%</div>
+                    faster from shortlist to a scheduled interview
+                  </div>
+                  <div>
+                    <div class="num">28%</div>
+                    more people finishing their profile after onboarding
+                  </div>
+                  <div>
+                    <div class="num">30%</div>
+                    more applicants per job after a boost
+                  </div>
+                  <div>
+                    <div class="num">6</div>
+                    roles working on one record
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="band" aria-label="How it works" style="padding-top: 0">
+        <div class="wrap">
+          <div class="wlk" id="hw">
+            <div class="wlk-h">
+              <h3>How it works</h3>
+              <a class="btn" id="howGo" href="prototype.html" data-proto>Try this step in the prototype</a>
+            </div>
+            <div class="steps" id="how"></div>
+            <div class="walk">
+              <approach-app id="howApp" shot="home" aria-label="Approach, both sides"></approach-app>
+              <div aria-live="polite">
+                <h3 id="howT"></h3>
+                <p id="howP" style="margin-top: 8px"></p>
+              </div>
+            </div>
+          </div>
+          <p class="small" style="margin-top: 20px">
+            The walkthrough is rebuilt in the product’s own style so you can click it. Screens elsewhere on this page
+            are the shipped designs, with sample data.
+          </p>
+        </div>
+      </section>
+
+      <section class="band cream" id="post">
+        <div class="wrap">
+          <div class="head">
+            <h2>Hiring didn’t have a home</h2>
+            <p>
+              A candidate applies on one site, gets called from an unknown number, and finds the interview details in a
+              chat they never open. There was no shortage of jobs or people. There was no place where both sides could
+              see the same application.
+            </p>
+          </div>
+          <div class="g c2 cols">
+            <div>
+              <h3>The brief as given</h3>
+              <p>
+                <s>Build a job portal with job posting, applications and dashboards.</s> Every feature becomes a page.
+                Success is counted in jobs listed and applications received.
+              </p>
+            </div>
+            <div>
+              <h3>The problem underneath</h3>
+              <p>
+                Applying was never the hard part. Everything after it was. Success is how quickly a candidate and a
+                recruiter can agree on the next step.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="screen">
+        <div class="wrap">
+          <div class="head">
+            <h2>Two sides, one missing answer</h2>
+            <p>
+              Both sides described the same silence from opposite ends. Send a question across and see if it comes back.
+            </p>
+          </div>
+          <div class="askt" id="ask">
+            <p class="play">
+              <b>Try it</b
+              ><span>Tap a question to send it across the table. Then switch to “With Approach” and ask again.</span>
+            </p>
+            <div class="steps" id="askB"></div>
+            <div class="table">
+              <div class="side c">
+                <div class="id">
+                  <img src="images/person-priya.webp" width="192" height="192" alt="" loading="lazy" />
+                  <p><b>Priya</b>Candidate</p>
+                </div>
+                <div class="qs"></div>
+              </div>
+              <div class="mid" id="mid"></div>
+              <div class="side e">
+                <div class="id">
+                  <img src="images/person-arjun.webp" width="192" height="192" alt="" loading="lazy" />
+                  <p><b>Arjun</b>Recruiter</p>
+                </div>
+                <div class="qs"></div>
+              </div>
+              <i class="tok" aria-hidden="true"></i>
+            </div>
+            <div class="found" aria-live="polite">
+              <b id="askR"></b>
+              <p id="askF"></p>
+            </div>
+          </div>
+          <p
+            class="big gap"
+            style="font-size: clamp(32px, 4.4vw, 60px); line-height: 1.08; letter-spacing: -0.03em; max-width: 15em"
+          >
+            An application isn’t a submission. It’s a conversation.
+          </p>
+          <div class="gap">
+            <h3>How I found out</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Method</th>
+                  <th>What it covered</th>
+                  <th>What it changed</th>
+                </tr>
+                <tr>
+                  <td>Secondary research</td>
+                  <td>A published study of Internshala’s interview scheduler (Smriti Rawat, UX Planet, 2022)</td>
+                  <td>Showed invites being buried in chat, with no way to propose another time</td>
+                </tr>
+                <tr>
+                  <td>Stakeholder sessions</td>
+                  <td>Working sessions with the Approach team</td>
+                  <td>Paid resume access, boosts and subscriptions had to live inside the flow</td>
+                </tr>
+                <tr>
+                  <td>Competitive audit</td>
+                  <td>Five hiring platforms, plus phone, WhatsApp and Excel</td>
+                  <td>Showed that nobody lets a candidate answer from the status itself</td>
+                </tr>
+                <tr>
+                  <td>Scope audit</td>
+                  <td>The scope document, step by step, against how hiring really happens</td>
+                  <td>Surfaced the missing step</td>
+                </tr>
+              </table>
+            </div>
+            <p class="p" style="margin-top: 22px">
+              <b>What this can’t tell you:</b> the research leaned on secondary sources and stakeholder knowledge more
+              than on direct user testing. The client’s recruiters tried the employer side before handover. No candidate
+              did.
+            </p>
+          </div>
+          <div class="gap">
+            <h3>What the category already solves</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Player</th>
+                  <th>Does well</th>
+                  <th>The gap</th>
+                </tr>
+                <tr>
+                  <td>Naukri</td>
+                  <td>Huge resume database and strong reach in India</td>
+                  <td>Little visibility after applying</td>
+                </tr>
+                <tr>
+                  <td>LinkedIn</td>
+                  <td>Professional identity, feed and networking</td>
+                  <td>Recruiter tools are expensive, and high-volume hiring isn’t its focus</td>
+                </tr>
+                <tr>
+                  <td>Indeed</td>
+                  <td>Large job volume, simple posting</td>
+                  <td>Thin on tracking and interviews</td>
+                </tr>
+                <tr>
+                  <td>Internshala</td>
+                  <td>In-app interview scheduling</td>
+                  <td>Mostly early-career roles</td>
+                </tr>
+                <tr>
+                  <td>Apna, foundit</td>
+                  <td>Mobile first, wide reach</td>
+                  <td>Limited employer pipeline</td>
+                </tr>
+                <tr>
+                  <td>Phone, WhatsApp, Excel</td>
+                  <td>Instant, familiar, free</td>
+                  <td>Nothing is tracked, shared or accountable</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band cream" id="people">
+        <div class="wrap">
+          <div class="head">
+            <h2>Three people, pulling in different directions</h2>
+            <p>
+              The candidate wants fewer calls and more clarity. The recruiter wants speed. The admin wants control. The
+              design lives in that tension.
+            </p>
+          </div>
+          <div class="ppl" id="ppl">
+            <div class="tabs3" role="group" aria-label="Choose a person"></div>
+            <div class="sheet3" id="pp" aria-live="polite"></div>
+          </div>
+          <p class="small" style="margin-top: 18px">Personas, with stock photos of models.</p>
+          <div class="pull" id="pullW">
+            <div class="trioA" id="trioA" aria-hidden="true">
+              <img src="images/person-priya.webp" alt="" loading="lazy" /><img
+                src="images/person-arjun.webp"
+                alt=""
+                loading="lazy"
+              /><img src="images/person-kavita.webp" alt="" loading="lazy" />
+            </div>
+            <div>
+              <div class="steps" id="pullB"></div>
+              <p id="pullT" style="margin-top: 16px; min-height: 5.2em; color: var(--ink)" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="silence">
+        <div class="wrap">
+          <div class="head">
+            <h2>The brief had no way to answer back</h2>
+            <p>
+              Halfway through, I mapped the scope against how hiring really happens. It covered posting a job, receiving
+              applications and showing dashboards. It never covered the candidate replying.
+            </p>
+          </div>
+          <div class="links" id="links"></div>
+          <div class="g c2" style="gap: 48px">
+            <p>
+              The assumption was that the conversation would happen outside the product, over calls, chat and email.
+              That is exactly what was already failing. Employers pay for hires, not applications, and a hire is a
+              chain.
+            </p>
+            <p>
+              <b>What I changed.</b> I pushed two-way actions into the first release: several interview times in one
+              invite, Accept and Reschedule on the candidate’s timeline, offer acceptance in the app, and a record for
+              people who drop out. I also added role-based access, because none of it works when five recruiters share
+              one login.
+            </p>
+          </div>
+          <div class="gap">
+            <h3>What made version one, sorted with MoSCoW</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Priority</th>
+                  <th>What</th>
+                  <th>Why</th>
+                </tr>
+                <tr>
+                  <td>Must</td>
+                  <td>Job Journey, pipeline, scheduling, offers, roles and access</td>
+                  <td>Without any one of these the chain breaks</td>
+                </tr>
+                <tr>
+                  <td>Should</td>
+                  <td>My CV, database with masked contacts, boosts, wallet and spend</td>
+                  <td>This is how Approach earns, and how people get found</td>
+                </tr>
+                <tr>
+                  <td>Could</td>
+                  <td>Explore, courses, rewards</td>
+                  <td>Reasons to come back between job searches</td>
+                </tr>
+                <tr>
+                  <td>Not yet</td>
+                  <td>AI matching, built-in video, resume translation</td>
+                  <td>Phase 2, once the core loop is live</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band cream" id="talks">
+        <div class="wrap">
+          <div class="head">
+            <h2>Three calls I had to argue for</h2>
+            <p>The struck-out line is what we nearly built.</p>
+          </div>
+          <div class="dec">
+            <div>
+              <h3>Put the decision where the status lives</h3>
+              <p><s>Send invites, tasks and offers as chat messages. Familiar, and quick to build.</s></p>
+              <p>
+                A message can be read and forgotten. A card on the timeline changes the application itself, and the
+                recruiter sees the reply straight away. Chat stays for questions, under the company’s name rather than
+                one recruiter’s.
+              </p>
+            </div>
+            <div class="see">
+              <p class="play">
+                <b>Play</b
+                ><span>Find the interview time twice, once in chat and once on the timeline. Compare your times.</span>
+              </p>
+              <div class="steps" id="cB"></div>
+              <div class="race">
+                <div class="phn scr" id="cS"></div>
+                <div class="brief">
+                  <img src="images/person-priya.webp" width="192" height="192" alt="" loading="lazy" />
+                  <p><b>You’re Priya.</b> When is your interview? Find it and tap it.</p>
+                  <p class="score" id="cT" aria-live="polite"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="dec full">
+            <div class="g c2">
+              <div>
+                <h3>Show enough to decide, charge for what you need to act</h3>
+                <p>
+                  <s>Show the full resume and phone number to every paying employer. It’s the category standard.</s>
+                </p>
+              </div>
+              <p>
+                Experience, skills and the match are open. The number is hidden until someone unlocks that one person.
+                It’s one more step for the employer. In return, candidates aren’t called by every account on the
+                platform, and the same screen is the business model.
+              </p>
+            </div>
+            <div class="see" id="mW">
+              <div class="steps" id="mB"></div>
+              <div class="lock">
+                <div class="cardv" id="mV">
+                  <img
+                    src="images/web-candidate-card.webp"
+                    width="1076"
+                    height="626"
+                    alt="A candidate card in the Approach database, with email and phone masked behind View Email and View Number"
+                    loading="lazy"
+                  />
+                  <div class="open" id="mC"><span>arjun.verma@example.com</span><span>+91 90000 00000</span></div>
+                </div>
+                <div class="phn lk">
+                  <div>
+                    <time>9:41</time>
+                    <p id="mN"></p>
+                    <ul id="mL" aria-live="polite"></ul>
+                  </div>
+                </div>
+              </div>
+              <p class="small" style="margin-top: 14px; display: inline-block">
+                The card is the shipped screen. The calls are an illustration, not measured data.
+              </p>
+            </div>
+          </div>
+          <div class="dec full">
+            <div class="g c2">
+              <div>
+                <h3>Share the design system, not the layout</h3>
+                <p>
+                  <s>One layout for both audiences, with menus that change by role. Less to design and maintain.</s>
+                </p>
+              </div>
+              <p>
+                A candidate drops in for a moment, often on a phone, looking for one thing. A recruiter works in the
+                portal for hours, moving between jobs, people and calendars. One layout would have made the app feel
+                like software, or the portal feel like a feed.
+              </p>
+            </div>
+            <div class="see" id="nW">
+              <div class="steps" id="nB"></div>
+              <div class="two2" id="nS">
+                <figure class="c">
+                  <div class="win">
+                    <i class="tl3" aria-hidden="true"></i
+                    ><img
+                      src="images/web-home.webp"
+                      width="1500"
+                      height="844"
+                      alt="Applicant home: a light top bar, one search and a small rail of shortcuts"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption><b>For Priya</b><span></span></figcaption>
+                </figure>
+                <figure class="e">
+                  <div class="win">
+                    <i class="tl3" aria-hidden="true"></i
+                    ><img
+                      src="images/web-dashboard.webp"
+                      width="1500"
+                      height="844"
+                      alt="Employer dashboard: a sidebar that stays, with stats, shortcuts and job cards"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption><b>For Arjun</b><span></span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <div class="gap">
+            <h3>Six rules that settled arguments</h3>
+            <div class="mech">
+              <div><b>One record, two views</b>Whatever one side does, the other side sees.</div>
+              <div><b>Status before detail</b>The next step is the first thing on screen.</div>
+              <div><b>Every invite has a reply</b>If it asks for something, it carries the buttons to answer.</div>
+              <div><b>Suggest, don’t ask</b>Offer times instead of “when are you free?”</div>
+              <div><b>Access is a scope</b>Not a switch. Nobody can grant more than they have.</div>
+              <div><b>A reason to come back</b>So it isn’t opened only when someone is desperate.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band dark" id="offer">
+        <div class="wrap">
+          <div class="head">
+            <h2>One application, both seats, start to finish</h2>
+            <p>Hiring isn’t a straight line. Every step comes back to the same record, on her phone and on his desk.</p>
+          </div>
+          <div class="drill" id="drill">
+            <div class="pinned">
+              <ol class="loop">
+                <li><b>Find</b>Search jobs before signing up.</li>
+                <li><b>Apply</b>Pick the CV that fits this role.</li>
+                <li><b>Track</b>No more asking where it stands.</li>
+                <li><b>Review</b>Any mix of rounds, set per job.</li>
+                <li><b>Schedule</b>Several times in one invite.</li>
+                <li><b>Reply</b>Accept without a phone call.</li>
+                <li><b>Join</b>Or record that they didn’t.</li>
+              </ol>
+              <div class="stage">
+                <approach-app
+                  shot="invite"
+                  aria-label="Priya chooses an interview time while Arjun’s pipeline waits"
+                ></approach-app>
+              </div>
+            </div>
+          </div>
+          <div class="gap">
+            <h3>Small things that change what people do</h3>
+            <p style="margin: 6px 0 28px">The shipped mobile screens, and the reason behind one detail on each.</p>
+            <div class="pair">
+              <figure>
+                <div class="phn">
+                  <img src="images/mobile-home.webp" width="394" height="852" alt="Applicant home" loading="lazy" /><i
+                    class="pin"
+                    style="left: 65%; top: 15%"
+                    aria-hidden="true"
+                  ></i>
+                </div>
+                <figcaption>
+                  <b>Six of eight</b>A long profile becomes small wins, and a fuller profile is worth more to employers.
+                </figcaption>
+              </figure>
+              <figure>
+                <div class="phn">
+                  <img src="images/mobile-chat.webp" width="394" height="852" alt="Messages" loading="lazy" /><i
+                    class="pin"
+                    style="left: 42%; top: 20.5%"
+                    aria-hidden="true"
+                  ></i>
+                </div>
+                <figcaption>
+                  <b>The company’s name</b>Not one recruiter’s, so the relationship survives when people leave.
+                </figcaption>
+              </figure>
+              <figure>
+                <div class="phn">
+                  <img src="images/mobile-resume.webp" width="394" height="852" alt="My CV" loading="lazy" /><i
+                    class="pin"
+                    style="left: 56%; top: 61.5%"
+                    aria-hidden="true"
+                  ></i>
+                </div>
+                <figcaption><b>Several resumes</b>Keep one per role, and pick when applying.</figcaption>
+              </figure>
+              <figure>
+                <div class="phn">
+                  <img
+                    src="images/mobile-employer.webp"
+                    width="394"
+                    height="852"
+                    alt="Employer home"
+                    loading="lazy"
+                  /><i class="pin" style="left: 89%; top: 88%" aria-hidden="true"></i>
+                </div>
+                <figcaption>
+                  <b>Boost, on the job card</b>Promotion sits where the decision to promote is made.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+          <div class="gap">
+            <h3>Three surfaces, one record</h3>
+            <div class="tw" style="margin-top: 20px">
+              <table>
+                <tr>
+                  <th>Surface</th>
+                  <th>Who it’s for</th>
+                  <th>What it holds</th>
+                </tr>
+                <tr>
+                  <td>Website</td>
+                  <td>Everyone, no login</td>
+                  <td>Job search, courses, blogs, both logins</td>
+                </tr>
+                <tr>
+                  <td>Applicant app</td>
+                  <td>Job seekers, freelance partners</td>
+                  <td>Home, My CV, My Jobs, Job Journey, Schedule, Chat, Rewards, Courses, Explore</td>
+                </tr>
+                <tr>
+                  <td>Employer portal</td>
+                  <td>Admins, hiring managers, recruiters, interviewers</td>
+                  <td>Jobs, pipeline, interviews, database, access, budget, analytics, Flipflop</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="acts gap">
+            <a
+              class="btn k"
+              href="prototype.html"
+              data-proto
+              style="background: #fff; color: #16202e; border-color: #fff"
+              >Take both seats yourself</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="band cream" aria-label="The employer portal and applicant site">
+        <div class="wrap">
+          <div class="head">
+            <h2>Inside the product</h2>
+            <p>Eight of the shipped web screens. The recruiter’s first, then the candidate’s.</p>
+          </div>
+          <div class="tour" id="tour">
+            <div class="pick steps"></div>
+            <figure>
+              <div class="win">
+                <i class="tl3" aria-hidden="true"></i><img id="tI" width="1500" height="844" alt="" loading="lazy" />
+              </div>
+              <figcaption id="tC" aria-live="polite"></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="log">
+        <div class="wrap">
+          <div class="head">
+            <h2>Five jobs, one applicant</h2>
+            <p>
+              I was the only designer for six months, so the jobs around design came to me as well. The client made the
+              final calls. My part was to show what each choice would cost. Redrawn from my project notes.
+            </p>
+          </div>
+          <div class="jps">
+            <article class="jp" id="j-pm" data-i="pm">
+              <header>
+                <span class="ini" aria-hidden="true">P</span>
+                <div>
+                  <h3>Product manager</h3>
+                  <p>Helps the client decide what not to build.</p>
+                </div>
+                <ul>
+                  <li>Job 1 of 5</li>
+                  <li>1 applicant</li>
+                  <li class="">Simplified</li>
+                </ul>
+              </header>
+              <div class="jp-b">
+                <ol class="jj">
+                  <li>
+                    <b>I wanted</b>Approach to read every interviewer’s calendar and find the free hour by itself.
+                  </li>
+                  <li>
+                    <b>What stopped me</b>The engineers pushed back. One panel can sit on three calendar systems, each
+                    with its own permissions. That was a project of its own, inside a six-month one.
+                  </li>
+                  <li>
+                    <b>What I did</b>I took a smaller version to the client, and they chose it. The recruiter suggests a
+                    few times, and the candidate picks one.
+                  </li>
+                  <li>
+                    <b>The engineers got</b>Nothing to integrate, and most of the benefit: fewer messages before an
+                    interview is booked.
+                  </li>
+                </ol>
+                <div class="jd">
+                  <p class="play">
+                    <b>Try it</b><span>Find a time for one interview with three people on the panel.</span>
+                  </p>
+                  <div class="steps"></div>
+                  <div class="pan"></div>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+              </div>
+            </article>
+            <article class="jp" id="j-be" data-i="be">
+              <header>
+                <span class="ini" aria-hidden="true">T</span>
+                <div>
+                  <h3>Technical planner</h3>
+                  <p>Asks what a small feature really costs.</p>
+                </div>
+                <ul>
+                  <li>Job 2 of 5</li>
+                  <li>1 applicant</li>
+                  <li class="">Replaced</li>
+                </ul>
+              </header>
+              <div class="jp-b">
+                <ol class="jj">
+                  <li><b>I wanted</b>Candidates to upload their task inside Approach.</li>
+                  <li>
+                    <b>What stopped me</b>The engineers walked me through it. A design file, a repo and a video each
+                    need storage, versions and their own way to be reviewed.
+                  </li>
+                  <li>
+                    <b>What I did</b>The recruiter adds a link and a deadline, and the work stays wherever it was made.
+                  </li>
+                  <li>
+                    <b>The engineers got</b>Two fields to build. The deadline and the status still sit on the Job
+                    Journey.
+                  </li>
+                </ol>
+                <div class="jd">
+                  <p class="play">
+                    <b>Try it</b><span>Tap everything a candidate might hand in, and watch the work grow.</span>
+                  </p>
+                  <div class="hnd" role="group" aria-label="What a candidate hands in"></div>
+                  <div class="cst">
+                    <div>
+                      <h4>If we host the files</h4>
+                      <ul></ul>
+                    </div>
+                    <div>
+                      <h4>If we ask for a link</h4>
+                      <ul>
+                        <li>One link field</li>
+                        <li>One deadline</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+              </div>
+            </article>
+            <article class="jp" id="j-biz" data-i="biz">
+              <header>
+                <span class="ini" aria-hidden="true">B</span>
+                <div>
+                  <h3>Business owner</h3>
+                  <p>Works out where the product should stop.</p>
+                </div>
+                <ul>
+                  <li>Job 3 of 5</li>
+                  <li>1 applicant</li>
+                  <li class="">Replaced</li>
+                </ul>
+              </header>
+              <div class="jp-b">
+                <ol class="jj">
+                  <li><b>I wanted</b>To sell courses inside Approach, so learning and hiring sit in one place.</li>
+                  <li>
+                    <b>What stopped me</b>Taking payments and running lessons is a second product, and the same three
+                    engineers would have had to build it.
+                  </li>
+                  <li><b>What I did</b>People find a course on Approach and buy it on the partner’s site.</li>
+                  <li><b>The engineers got</b>A list and a link. No course payments, no refunds, no video player.</li>
+                </ol>
+                <div class="jd">
+                  <p class="play"><b>Try it</b><span>Choose how far Approach should go with a course.</span></p>
+                  <div class="far" role="group" aria-label="How far Approach goes"></div>
+                  <ul class="own"></ul>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+              </div>
+            </article>
+            <article class="jp" id="j-ia" data-i="ia">
+              <header>
+                <span class="ini" aria-hidden="true">I</span>
+                <div>
+                  <h3>Information architect</h3>
+                  <p>Makes sure everything has one home.</p>
+                </div>
+                <ul>
+                  <li>Job 4 of 5</li>
+                  <li>1 applicant</li>
+                  <li class="">Merged</li>
+                </ul>
+              </header>
+              <div class="jp-b">
+                <ol class="jj">
+                  <li><b>I wanted</b>A reminders tool. It was planned as a feature of its own.</li>
+                  <li>
+                    <b>What stopped me</b>Appointments and personal notes already lived in Schedule. With a second list,
+                    the recruiter has to put the day together in their head.
+                  </li>
+                  <li><b>What I did</b>Reminders moved into Schedule, in order of time.</li>
+                  <li><b>The engineers got</b>One screen fewer to design, build and explain.</li>
+                </ol>
+                <div class="jd">
+                  <p class="play"><b>Try it</b><span>It’s nearly 3 pm. What does the recruiter do next?</span></p>
+                  <div class="steps"></div>
+                  <div class="day"></div>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+              </div>
+            </article>
+            <article class="jp" id="j-ux" data-i="ux">
+              <header>
+                <span class="ini" aria-hidden="true">R</span>
+                <div>
+                  <h3>Researcher</h3>
+                  <p>Checks what the design is standing on.</p>
+                </div>
+                <ul>
+                  <li>Job 5 of 5</li>
+                  <li>1 applicant</li>
+                  <li class="op">Still open</li>
+                </ul>
+              </header>
+              <div class="jp-b">
+                <ol class="jj">
+                  <li><b>I wanted</b>To watch both sides use Approach before it was handed over.</li>
+                  <li>
+                    <b>What stopped me</b>Only one side got its turn. The client’s recruiters tried the employer portal,
+                    but no candidate tried the app.
+                  </li>
+                  <li>
+                    <b>What I did</b>I tied each big decision to what it was based on, and I say plainly where that was
+                    thin.
+                  </li>
+                  <li><b>The team got</b>A short list of what to check first, now that it’s live.</li>
+                </ol>
+                <div class="jd">
+                  <p class="play"><b>Try it</b><span>Tap a decision to see what it was based on.</span></p>
+                  <div class="bas"></div>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <p class="big gap">
+            When the ideal version was too heavy for six months, I kept the behaviour and dropped the infrastructure.
+          </p>
+        </div>
+      </section>
+
+      <section class="band cream" id="joining">
+        <div class="wrap">
+          <div class="head">
+            <h2>Four tests that could prove me wrong</h2>
+            <p>
+              The baselines are my assumptions, and none of these has been run. Each decision rule was written first.
+            </p>
+          </div>
+          <div id="exps"></div>
+          <div class="gap">
+            <h3>How many people would a test need?</h3>
+            <p class="play"><b>Try it</b><span>Drag a slider and watch the size of the test change.</span></p>
+            <div class="calc" id="calc">
+              <div>
+                <div class="steps" id="calcB"></div>
+                <label>Where we are now <output></output><input type="range" min="2" max="90" /></label
+                ><label>Smallest change worth having <output></output><input type="range" min="3" max="40" /></label
+                ><label
+                  >Applications a week <output></output><input type="range" min="50" max="3000" step="50"
+                /></label>
+              </div>
+              <div>
+                <div class="num" id="cn"></div>
+                <p id="cw"></p>
+                <p class="small" style="margin-top: 12px">Two-sided test, 95% confidence, 80% power.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band sea" id="out" aria-label="Results">
+        <div class="wrap">
+          <h2 style="margin-bottom: 44px">Did both sides get an answer?</h2>
+          <div class="north">
+            <div class="num">1</div>
+            <div>
+              <h3>Exchange to agree the next step</h3>
+              <p style="margin-top: 8px; max-width: 560px">
+                One invite, one reply, both sides know. Every message beyond that is a sign the product didn’t do its
+                job.
+              </p>
+              <p class="small" style="margin-top: 12px; display: inline-block">
+                Proposed North Star: share of next steps agreed in one exchange.
+              </p>
+            </div>
+          </div>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Goal</th>
+                <th>Signal</th>
+                <th>Result</th>
+              </tr>
+              <tr>
+                <td>Schedule faster</td>
+                <td>Time from shortlist to a scheduled interview</td>
+                <td>40% faster</td>
+              </tr>
+              <tr>
+                <td>Better profiles</td>
+                <td>Profiles completed after onboarding</td>
+                <td>Up 28%</td>
+              </tr>
+              <tr>
+                <td>Boosts that work</td>
+                <td>Applicants per job after a boost</td>
+                <td>Up 30%</td>
+              </tr>
+              <tr>
+                <td>Answers in the app</td>
+                <td>Share of invites answered on the timeline</td>
+                <td>To track. The target is a majority in the first month</td>
+              </tr>
+              <tr>
+                <td>Unlocks that lead somewhere</td>
+                <td>Unlocked profiles that reach an interview</td>
+                <td>To track. Curiosity clicks don’t count</td>
+              </tr>
+              <tr>
+                <td>Guardrail</td>
+                <td>Flipflop entries disputed by the candidate</td>
+                <td>To track. The record has to be fair to both sides</td>
+              </tr>
+            </table>
+          </div>
+          <div class="gap">
+            <h3>Looking back</h3>
+            <p class="lead" style="max-width: 760px; margin-top: 14px">
+              The brief asked for a job portal. Both sides of the table wanted something narrower and harder: to know
+              what happens next. A timeline instead of a status label, and invites you can answer instead of messages
+              you might miss.
+            </p>
+            <p class="p" style="margin-top: 18px">
+              What I’d do differently: test with real candidates before handover, not after it.
+            </p>
+          </div>
+          <div class="meet">
+            <img
+              src="images/interview-table.webp"
+              width="960"
+              height="640"
+              loading="lazy"
+              alt="Three people laughing together at a meeting table"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="next">
+      <div class="wrap">
+        <h2>More case studies</h2>
+        <div class="nx-g">
+          <a class="nx nx-fl" href="../fleetly/index.html"
+            ><b>Fleetly</b><span class="q">The dashboard that answers back</span></a
+          ><a class="nx nx-ke" href="../kestrel/index.html"><b>Kestrel</b><span class="q">Where is it stuck?</span></a
+          ><a class="nx nx-lynx" href="../lynx/index.html"
+            ><b>Lynx</b><span class="q">Is this car clear to move?</span></a
+          ><a class="nx nx-ib" href="../ibis/index.html"><b>Ibis</b><span class="q">Who has the file?</span></a
+          ><a class="nx nx-pg" href="../../playground/index.html"
+            ><b>Playground</b><span class="q">Seven small ones you can play with</span></a
+          >
+        </div>
+      </div>
+    </footer>
+    <a class="dock" id="dock" href="prototype.html" data-proto aria-label="Use prototype"
+      ><span>Prototype</span
+      ><approach-app wide shot="invite" aria-hidden="true" style="border-radius: 5px"></approach-app
+    ></a>
+    <script src="../../shared/js/paths.js"></script>
+    <script src="../../shared/vendor/gsap.min.js"></script>
+    <script src="../../shared/js/scroll-effects.js"></script>
+    <script src="../../shared/js/prototype-base.js"></script>
+    <script src="prototype.js"></script>
+    <script src="../../shared/js/case-study.js"></script>
+    <script src="page.js"></script>
+    <script src="logbook.js"></script>
+    <script src="../../shared/js/vehicle-art.js"></script>
+    <script src="../../shared/js/next-project.js"></script>
+    <script src="../../shared/js/section-trail.js"></script>
+  </body>
+</html>

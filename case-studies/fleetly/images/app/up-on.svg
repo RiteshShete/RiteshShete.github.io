@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="thumb_up">
+<mask id="mask0_0_29" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+<rect id="Bounding box" width="24" height="24" fill="#0A0A5F"/>
+</mask>
+<g mask="url(#mask0_0_29)">
+<path id="thumb_up_2" d="M18.0016 20.4002H6.60156V8.4002L13.8016 1.2002L14.6016 1.7502C14.8849 1.9502 15.1016 2.20436 15.2516 2.5127C15.4016 2.82103 15.4432 3.14186 15.3766 3.4752L15.3516 3.6002L14.4016 8.4002H21.0016C21.5016 8.4002 21.9266 8.57519 22.2766 8.92519C22.6266 9.2752 22.8016 9.70019 22.8016 10.2002V11.6252C22.8016 11.7585 22.7891 11.8794 22.7641 11.9877C22.7391 12.096 22.7016 12.2085 22.6516 12.3252L19.6748 19.3052C19.526 19.6352 19.3016 19.9002 19.0016 20.1002C18.7016 20.3002 18.3682 20.4002 18.0016 20.4002Z" fill="#0A0A5F"/>
+<path id="thumb_up_3" d="M5.60156 8.40021V10.2002V18.6002V20.4002H1.10156V8.40021H5.60156Z" fill="#0A0A5F"/>
+</g>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chowki prototype, Ritesh Shete</title>
+    <link rel="icon" href="../../shared/images/favicon.svg" />
+    <meta
+      name="description"
+      content="A clickable black-and-white wireframe of Chowki, an idea for a watchman who guards the property you own."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../shared/css/site.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="../../shared/css/phone-dialog.css" />
+  </head>
+  <body>
+    <main class="solo">
+      <chowki-app id="app" start role="group"></chowki-app>
+      <div class="pside">
+        <p class="pcue" aria-live="polite"></p>
+        <button type="button" class="btn aw" data-c="away">Put the phone away</button>
+      </div>
+      <div class="proto-c">
+        <button type="button" class="btn" data-c="re">Restart</button><a class="btn" href="index.html">The research</a>
+      </div>
+    </main>
+    <script src="../../shared/js/paths.js"></script>
+    <script src="../../shared/vendor/gsap.min.js"></script>
+    <script src="../../shared/js/prototype-base.js"></script>
+    <script src="prototype.js"></script>
+  </body>
+</html>

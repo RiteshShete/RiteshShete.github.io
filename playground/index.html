@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Playground, Ritesh Shete</title>
+    <link rel="icon" href="../shared/images/favicon.svg" />
+    <meta
+      name="description"
+      content="Small projects by Ritesh Shete, laid out on a work table. Seven you can play with, three landing pages and one night on guard."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/css/site.css" />
+    <link rel="stylesheet" href="../shared/css/scroll-effects.css" />
+    <link rel="stylesheet" href="playground.css" />
+    <link rel="stylesheet" href="table.css" />
+    <link rel="stylesheet" href="../shared/css/phone-dialog.css" />
+    <link rel="stylesheet" href="../shared/css/next-project.css" />
+  </head>
+  <body>
+    <section class="tbl" id="table">
+      <header>
+        <nav>
+          <a href="../index.html"><b>Ritesh Shete</b></a
+          ><button type="button" id="tidy">Tidy up</button>
+        </nav>
+        <h1 class="poster-h">Playground</h1>
+        <p class="play"><b>Try it</b><span>Tap anything to go to it. Drag it if something’s in the way.</span></p>
+      </header>
+      <a class="ob" href="#t-loop" style="--x: 56; --y: 335; --w: 420; --t: -4deg; --mx: 12; --my: 250; --mw: 196"
+        ><span class="mon2"
+          ><span><img src="images/loop-page.webp" alt="" /></span></span
+        ><span class="std"></span><span class="nm">Loop<small>Web design</small></span></a
+      ><a
+        class="ob"
+        href="#t-dreamvault"
+        style="--x: 850; --y: 105; --w: 390; --t: -8deg; --mx: 14; --my: 478; --mw: 215"
+        ><svg class="pad" viewBox="0 0 400 270" aria-hidden="true"></svg
+        ><span class="nm">DreamVault<small>Research</small></span></a
+      ><a
+        class="ob"
+        href="#t-fastcred"
+        style="--x: 1195; --y: 330; --w: 200; --t: 8deg; --mx: 216; --my: 236; --mw: 158"
+        ><span class="tagp"><u></u><s>₹4,499</s><b>₹1,500</b><em>a month. Still comfortable?</em></span
+        ><span class="nm">FastCred<small>Research</small></span></a
+      ><a class="ob" href="#t-sellbook" style="--x: 520; --y: 308; --w: 165; --t: -4deg; --mx: 22; --my: 690; --mw: 132"
+        ><span class="hw"><img src="sellbook/images/phone-today.webp" width="494" height="1039" alt="" /></span
+        ><span class="nm">Sellbook<small>Vibe coding</small></span></a
+      ><a class="ob" href="#t-pal" style="--x: 706; --y: 330; --w: 165; --t: 5deg; --mx: 226; --my: 862; --mw: 132"
+        ><span class="hw"><img src="pal/images/phone-lock.webp" width="494" height="1039" alt="" /></span
+        ><span class="nm">Pal<small>My own assistant</small></span></a
+      ><a
+        class="ob"
+        href="#t-walletpay"
+        style="--x: 930; --y: 490; --w: 200; --t: -5deg; --mx: 240; --my: 520; --mw: 136"
+        ><span class="phn"
+          ><span
+            ><span>Wallet balance<b>SAR 10,000</b></span
+            ><i>Slide to send</i></span
+          ></span
+        ><span class="nm">Wallet Pay<small>App design</small></span></a
+      ><a
+        class="ob"
+        href="chowki/index.html"
+        style="--x: 1180; --y: 765; --w: 215; --t: 4deg; --mx: 14; --my: 1060; --mw: 180"
+        ><span class="fold"><b>Chowki, night round</b><em>14 ways to lose a property while you’re asleep</em></span
+        ><span class="nm">Chowki<small>Research, with a prototype</small></span></a
+      ><a
+        class="ob"
+        href="landing-pages/dreamvault.html"
+        style="--x: 75; --y: 765; --w: 195; --t: -5deg; --mx: 208; --my: 1218; --mw: 165"
+        ><span class="print"
+          ><span><img src="images/dreamvault-page.webp" alt="" /></span></span
+        ><span class="nm">DreamVault<small>Landing page</small></span></a
+      ><a
+        class="ob"
+        href="landing-pages/fastcred.html"
+        style="--x: 345; --y: 745; --w: 195; --t: 3deg; --mx: 14; --my: 1278; --mw: 165"
+        ><span class="print"
+          ><span><img src="images/fastcred-page.webp" alt="" /></span></span
+        ><span class="nm">FastCred<small>Landing page</small></span></a
+      ><a
+        class="ob"
+        href="landing-pages/walletpay.html"
+        style="--x: 620; --y: 770; --w: 195; --t: -2deg; --mx: 204; --my: 1466; --mw: 165"
+        ><span class="print"
+          ><span><img src="images/walletpay-page.webp" alt="" /></span></span
+        ><span class="nm">Wallet Pay<small>Landing page</small></span></a
+      >
+    </section>
+    <header class="wrap">
+      <h2>Play with them</h2>
+      <p class="lead" style="margin: 12px 0 0">
+        Seven small projects, each built around one idea. Press things first, then open the story.
+      </p>
+      <div class="flt" role="group" aria-label="Show">
+        <button type="button" data-f="" aria-pressed="true">All<i>7</i></button
+        ><button type="button" data-f="web" aria-pressed="false">Web design<i>1</i></button
+        ><button type="button" data-f="app" aria-pressed="false">App design<i>1</i></button
+        ><button type="button" data-f="res" aria-pressed="false">Research<i>3</i></button
+        ><button type="button" data-f="vibe" aria-pressed="false">Vibe coding<i>2</i></button>
+      </div>
+    </header>
+    <main class="wrap grid" id="grid">
+      <article class="tile dv" data-c="res" id="t-dreamvault">
+        <div class="toy">
+          <p class="try">Put some money in</p>
+          <svg
+            id="pad"
+            viewBox="0 0 400 270"
+            role="img"
+            aria-label="A game controller that builds itself as money is saved"
+          >
+            <g class="ghost"></g>
+            <g class="real"></g>
+          </svg>
+          <div class="dvN"><b id="dvA">₹0</b><span>of ₹1,20,000</span></div>
+          <div class="bar"><i id="dvP"></i></div>
+          <div class="chips" id="dvB">
+            <button type="button" data-v="5000">+ ₹5,000</button><button type="button" data-v="20000">+ ₹20,000</button
+            ><button type="button" data-v="40000">+ ₹40,000</button>
+          </div>
+          <p class="msg" id="dvM" aria-live="polite">The outline is already there. It just needs building.</p>
+        </div>
+        <footer>
+          <div>
+            <h2>DreamVault</h2>
+            <p>Saving, made visible</p>
+          </div>
+          <button type="button" class="open" data-s="dreamvault">Read the story</button>
+        </footer>
+      </article>
+      <article class="tile fc" data-c="res" id="t-fastcred">
+        <div class="toy">
+          <p class="try">Pick how long to pay</p>
+          <div class="prod"><b>Wireless earbuds</b><span>₹4,499</span></div>
+          <div class="chips" id="fcB"></div>
+          <div class="fcN"><b id="fcA"></b><span>a month</span></div>
+          <div class="lim" aria-hidden="true"><i id="fcI"></i><i id="fcJ"></i><em></em></div>
+          <label
+            >Already due this month <output id="fcO"></output
+            ><input type="range" id="fcR" min="0" max="8000" step="250" value="5000"
+          /></label>
+          <p class="msg" id="fcM" aria-live="polite"></p>
+        </div>
+        <footer>
+          <div>
+            <h2>FastCred</h2>
+            <p>Credit you can feel before you take it</p>
+          </div>
+          <button type="button" class="open" data-s="fastcred">Read the story</button>
+        </footer>
+      </article>
+      <article class="tile lp wide" data-c="web" id="t-loop">
+        <div class="toy">
+          <div class="mon">
+            <div class="scr" id="lpS" tabindex="0" role="region" aria-label="Loop landing page, scrolls">
+              <img
+                src="images/loop-page.webp"
+                width="1100"
+                height="3685"
+                alt="The Loop landing page: Support that feels human, even when AI is helping"
+              />
+            </div>
+            <i></i>
+          </div>
+          <div class="tk">
+            <p class="try">You’re the support agent</p>
+            <div class="cu"><b>Mark S.</b>I got the wrong item. Can this be replaced before Friday?</div>
+            <div class="dr">
+              <header>Loop draft<span id="lpC"></span></header>
+              <p id="lpT" aria-live="polite"></p>
+              <div class="chips" id="lpB"></div>
+            </div>
+            <div class="act" id="lpA">
+              <button type="button" class="k" data-a="send">Approve and send</button
+              ><button type="button" data-a="esc">Escalate to a human</button>
+            </div>
+          </div>
+        </div>
+        <footer>
+          <div>
+            <h2>Loop</h2>
+            <p>AI drafts. A person decides</p>
+          </div>
+          <button type="button" class="open" data-s="loop">Read the story</button>
+        </footer>
+      </article>
+      <article class="tile wp" data-c="app" id="t-walletpay">
+        <video
+          id="wpV"
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster="images/walletpay-home.webp"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <source src="images/walletpay-film.mp4" type="video/mp4" />
+        </video>
+        <div class="toy">
+          <div class="wc">
+            <div class="wb"><span>Wallet balance</span><b id="wpA">SAR 10,000</b></div>
+            <div class="sl" id="wpS">
+              <span>Slide to send SAR 100</span
+              ><input type="range" min="0" max="100" value="0" aria-label="Slide to send SAR 100" /><i
+                aria-hidden="true"
+              ></i>
+            </div>
+            <p class="msg" id="wpM" aria-live="polite">Reward points: 120 of 500</p>
+          </div>
+        </div>
+        <footer>
+          <div>
+            <h2>Wallet Pay</h2>
+            <p>One place for everyday money, Saudi Arabia</p>
+          </div>
+          <button type="button" class="open" data-s="walletpay">Read the story</button>
+        </footer>
+      </article>
+      <article class="tile sb" data-c="vibe" id="t-sellbook">
+        <div class="toy">
+          <p class="try">Move the order along</p>
+          <svg id="trk" viewBox="0 0 560 300" role="img" aria-label="An order moving from new, to ready, to delivered">
+            <g fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M30 232q250-5 500 1M30 243q250-3 500 0" />
+              <path
+                d="M52 229l-1 17M92 229v17M132 228l1 17M172 229v17M212 229l-1 17M252 229v17M292 229v17M332 229l1 17M372 229v17M412 229v17M452 229l-1 17M492 229v17"
+                stroke-width="1.4"
+              />
+              <path d="M95 228v-62l26 8-26 9M280 228v-62l26 8-26 9M465 228v-62l26 8-26 9" />
+            </g>
+            <g class="hand" font-size="27" text-anchor="middle">
+              <text x="98" y="280">new</text>
+              <text x="283" y="280">ready</text>
+              <text x="468" y="280">delivered</text>
+            </g>
+            <path id="und" d="" fill="none" stroke="#1f5fd0" stroke-width="2.4" stroke-dasharray="7 7" />
+            <g id="guy">
+              <g id="sbG" transform="translate(-36 229)scale(.93)" stroke-linecap="round" stroke-linejoin="round"></g>
+              <g fill="#fff" stroke="#111" stroke-width="2.4" stroke-linejoin="round">
+                <path d="M2 180l34-1v34l-34 1zM2 180l12-11 34-1-12 11zM36 179l12-11v33l-12 12z" />
+                <path d="M-4 214h62v8h-62z" />
+                <circle cx="9" cy="227" r="6" />
+                <circle cx="45" cy="227" r="6" />
+              </g>
+            </g>
+            <g id="bil" class="hand" transform="translate(420 14)" opacity="0">
+              <path
+                d="M0 0h92v112l-9-7-10 7-9-7-10 7-9-7-10 7-9-7-10 7-9-7-10 7-7-6z"
+                fill="#fff"
+                stroke="#111"
+                stroke-width="2.4"
+                stroke-linejoin="round"
+              />
+              <text x="14" y="28" font-size="22">bill 0007</text>
+              <path d="M14 40h50M14 50h38" stroke="#999" stroke-width="2" />
+              <path d="M14 62h26v26h-26zM46 62h10v10h-10zM62 62h14v14h-14zM46 78h14v10h-14z" fill="#111" />
+            </g>
+          </svg>
+          <div class="chips">
+            <button type="button" id="sbU" disabled>Undo</button
+            ><button type="button" id="sbN" class="k">Pack it</button>
+          </div>
+          <p class="msg hand" id="sbM" aria-live="polite">Two boxes of soap for Mrs. Rao</p>
+        </div>
+        <footer>
+          <div>
+            <h2>Sellbook</h2>
+            <p>A shop’s back office, vibe coded</p>
+          </div>
+          <div class="bts">
+            <button type="button" class="open" data-proto="sellbook">Use the prototype</button
+            ><button type="button" class="open alt" data-s="sellbook">Read the story</button>
+          </div>
+        </footer>
+      </article>
+      <article class="tile pl wide" data-c="vibe" id="t-pal">
+        <div class="toy">
+          <div class="plL">
+            <p class="try">Answer the reminder</p>
+            <pal-lock card id="plN"></pal-lock>
+            <p class="msg" id="plM" aria-live="polite">The app stays closed. The reminder is enough.</p>
+          </div>
+          <div class="plR">
+            <img
+              src="pal/images/phone-today.webp"
+              width="494"
+              height="1039"
+              alt="Today in Pal, with three tasks"
+              loading="lazy"
+            /><img
+              src="pal/images/phone-ask.webp"
+              width="494"
+              height="1039"
+              alt="A question to Pal, answered from saved articles"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <footer>
+          <div>
+            <h2>Pal</h2>
+            <p>The assistant I’m building for myself</p>
+          </div>
+          <div class="bts">
+            <button type="button" class="open" data-proto="pal">Use the prototype</button
+            ><button type="button" class="open alt" data-s="pal">Read the story</button>
+          </div>
+        </footer>
+      </article>
+      <article class="tile ck wide" data-c="res" id="t-chowki">
+        <div class="ckS" aria-hidden="true">
+          <img src="chowki/images/watchman.webp" width="2208" height="1242" alt="" /><img
+            class="ckE"
+            src="chowki/images/field-empty.webp"
+            width="1472"
+            height="828"
+            alt=""
+          />
+          <div class="ckN"><i></i></div>
+          <svg class="ckL"></svg>
+        </div>
+        <div class="toy">
+          <p class="try">Leave your properties for a night</p>
+          <p class="q">Is everything alright with my properties, and would I know if it wasn’t?</p>
+          <p id="ckM" aria-live="polite"></p>
+          <button type="button" class="k" id="ckB"></button>
+          <p class="ckT" id="ckT">7:00 pm</p>
+          <ul id="ckU"></ul>
+        </div>
+        <footer>
+          <div>
+            <h2>Chowki</h2>
+            <p>An idea: a watchman for the property you own</p>
+          </div>
+          <div class="bts">
+            <a class="open" href="chowki/index.html">Walk the night round</a
+            ><button type="button" class="open alt" data-s="chowki">Read the story</button>
+          </div>
+        </footer>
+      </article>
+    </main>
+    <p class="wrap note">Numbers, names and records inside the toys are samples.</p>
+    <footer class="next">
+      <div class="wrap">
+        <h2>The full case studies</h2>
+        <div class="nx-g">
+          <a class="nx nx-ap" href="../case-studies/approach/index.html"
+            ><b>Approach</b><span class="q">What happens after Apply?</span></a
+          ><a class="nx nx-fl" href="../case-studies/fleetly/index.html"
+            ><b>Fleetly</b><span class="q">The dashboard that answers back</span></a
+          ><a class="nx nx-ke" href="../case-studies/kestrel/index.html"
+            ><b>Kestrel</b><span class="q">Where is it stuck?</span></a
+          ><a class="nx nx-lynx" href="../case-studies/lynx/index.html"
+            ><b>Lynx</b><span class="q">Is this car clear to move?</span></a
+          ><a class="nx nx-ib" href="../case-studies/ibis/index.html"
+            ><b>Ibis</b><span class="q">Who has the file?</span></a
+          >
+        </div>
+      </div>
+    </footer>
+    <dialog id="st" aria-labelledby="stH"></dialog>
+    <script src="../shared/js/paths.js"></script>
+    <script src="../shared/vendor/gsap.min.js"></script>
+    <script src="../home/mascot.js"></script>
+    <script src="stories.js"></script>
+    <script src="art.js"></script>
+    <script src="story-sheet.js"></script>
+    <script src="playground.js"></script>
+    <script src="table.js"></script>
+    <script src="../shared/js/prototype-base.js"></script>
+    <script src="../shared/js/phone-app.js"></script>
+    <script src="../shared/js/pal-widgets.js"></script>
+    <script src="sellbook/prototype.js"></script>
+    <script src="pal/prototype.js"></script>
+    <script src="../shared/js/vehicle-art.js"></script>
+    <script src="../shared/js/next-project.js"></script>
+  </body>
+</html>

@@ -1,0 +1,149 @@
+/* The window a phone prototype opens in (Chowki, Sellbook, Pal), over the page or on its own shareable page. */
+.proto {
+  border: 0;
+  padding: 0;
+  background: none;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+}
+.proto[open],
+.solo {
+  display: grid;
+  place-items: center;
+}
+.solo {
+  position: relative;
+  min-height: 100dvh;
+  background: radial-gradient(circle at 50% 40%, #2a3a66, #0b1224 70%);
+}
+.proto::backdrop {
+  background: #0b1224f8;
+  animation: fd 0.25s;
+}
+.proto.bye::backdrop {
+  background: transparent;
+  transition: background 0.2s;
+}
+@keyframes fd {
+  from {
+    opacity: 0;
+  }
+}
+:is(.proto, .solo) > [role='group'] {
+  --ah: min(100dvh - 60px, 844px);
+  height: var(--ah);
+  width: calc(var(--ah) * 0.5);
+  max-width: 390px;
+  aspect-ratio: auto;
+}
+@media (min-height: 860px) {
+  :is(.proto, .solo) > [role='group'] {
+    width: calc(var(--ah) * 0.462);
+  }
+}
+.proto-c {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 8px;
+}
+:is(.proto-c, .pside) .btn {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 99px;
+  border: 1.5px solid #51607f;
+  background: #0b1224;
+  color: #f3ead7;
+  font: 500 16px/1.2 inherit;
+  font-family: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pside {
+  position: absolute;
+  left: calc(50% + min(195px, (100dvh - 60px) * 0.25) + 44px);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(280px, 50vw - 270px);
+  display: grid;
+  gap: 18px;
+  justify-items: start;
+}
+.pcue {
+  color: #f3ead7;
+  font-size: 21px;
+  line-height: 1.35;
+  min-height: 4.05em;
+  display: flex;
+  align-items: end;
+}
+.pside .aw {
+  min-height: 52px;
+  background: #ffc65c;
+  border-color: #ffc65c;
+  color: #16130a;
+}
+.aw:disabled {
+  background: none !important;
+  color: #8a97b3 !important;
+  border-color: #33405f !important;
+  cursor: default;
+}
+.aw.fresh {
+  animation: aw 1.9s infinite;
+}
+@keyframes aw {
+  0% {
+    box-shadow: 0 0 0 0 #ffc65c99;
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 16px #ffc65c00;
+  }
+}
+@media (max-width: 1000px) {
+  :is(.proto, .solo) {
+    align-content: start;
+    padding-top: 72px;
+  }
+  :is(.proto, .solo) > [role='group'] {
+    --ah: min(100dvh - 168px, 844px);
+    width: min(100vw - 32px, var(--ah) * 0.62) !important;
+    max-width: 390px;
+  }
+  .proto-c {
+    top: 8px;
+    right: 10px;
+  }
+  .pside {
+    left: 16px;
+    right: 16px;
+    top: auto;
+    bottom: 12px;
+    transform: none;
+    width: auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+  }
+  .pcue {
+    font-size: 15px;
+    line-height: 1.3;
+    min-height: 0;
+    max-height: 3.9em;
+    overflow: hidden;
+  }
+  .pside .aw {
+    min-height: 48px;
+    font-size: 15px;
+    padding: 0 16px;
+  }
+}

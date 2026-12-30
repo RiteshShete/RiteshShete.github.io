@@ -1,0 +1,602 @@
+/* The walk through the case studies. Sizes are in --k, so a scene keeps its proportions on every screen */
+.pt[data-k='cases'] {
+  display: block;
+  padding: 0;
+  max-width: none;
+}
+.vw {
+  --k: min(0.112svh, 1.3px);
+  --g: 13svh;
+  --pad: max(32px, calc((100vw - 1360px) / 2 + 32px));
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+}
+.trk {
+  display: flex;
+  height: 100%;
+  width: max-content;
+  will-change: transform;
+}
+.wd {
+  position: relative;
+  flex: none;
+  width: 116vw;
+  height: 100%;
+  overflow: clip;
+  color: #111;
+  background: #fff;
+}
+.w-in {
+  width: 72vw;
+}
+.wd .gr {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--g);
+  background-color: var(--gc, #fff);
+  background-image:
+    linear-gradient(90deg, var(--tk, #111) 1.5px, #0000 0), linear-gradient(90deg, var(--tk, #111) 1.5px, #0000 0);
+  background-size:
+    70px 26px,
+    14px 13px;
+  background-repeat: repeat-x;
+  box-shadow: inset 0 3px var(--tk, #111);
+}
+/* the words stay where they are on the screen while their world moves */
+.wd .tx {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: clamp(28px, 10svh, 104px);
+  width: min(100vw - 40px, 720px);
+  padding-left: var(--pad);
+  transform: translateX(var(--wl, 0px));
+}
+.wd .tx > b {
+  display: block;
+  font-size: 20px;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+.wd .tx :is(b, h2, h3) {
+  color: inherit;
+}
+.wd h2,
+.wd h3 {
+  font-size: clamp(36px, min(5.2vw, 9svh), 80px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  margin: 0;
+  max-width: 9.5em;
+}
+.wd .tx p {
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.42;
+  max-width: 25em;
+  margin: 16px 0 22px;
+  color: inherit;
+}
+.wd .btn1 {
+  background: #111;
+  color: #fff;
+  box-shadow: none;
+  min-height: 50px;
+  font-size: 17px;
+  border-radius: 14px;
+}
+.wd .btn1 small {
+  color: inherit;
+  opacity: 0.75;
+}
+.wd .sc {
+  position: absolute;
+  inset: 0 0 var(--g);
+}
+.wd .sc > * {
+  position: absolute;
+}
+.fix {
+  inset: 0;
+  width: 100vw;
+  transform: translateX(var(--wl, 0px));
+}
+/* the names, to go straight to one */
+.hop {
+  position: absolute;
+  z-index: 4;
+  top: 26px;
+  right: var(--pad);
+  display: flex;
+  background: #fff;
+  border-radius: 99px;
+  padding: 4px;
+  box-shadow: 0 0 0 1px #1111111f;
+}
+.hop button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  color: #111;
+  padding: 8px 14px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.hop button:hover {
+  background: #eef1f6;
+}
+.hop [aria-current] {
+  background: #111;
+  color: #fff;
+}
+/* a phone or a screen that stands on the ground */
+.fr,
+.fa {
+  bottom: 0;
+  border: calc(var(--k) * 7) solid #15131f;
+  border-bottom: 0;
+  background: #fff;
+  overflow: hidden;
+}
+.fp {
+  width: calc(var(--k) * 190);
+  height: calc(var(--k) * 372);
+  border-radius: calc(var(--k) * 26) calc(var(--k) * 26) 0 0;
+}
+.fw {
+  width: calc(var(--k) * 520);
+  height: calc(var(--k) * 296);
+  border-radius: calc(var(--k) * 14) calc(var(--k) * 14) 0 0;
+}
+.fr img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+/* Approach: the mascot carries the invite from one side to the other */
+.w-approach {
+  --gc: #fff7ea;
+  background: linear-gradient(90deg, #dcefea 50%, #fde6cd 50%);
+}
+.inv2 {
+  left: 0;
+  bottom: 0;
+  width: calc(var(--k) * 236);
+  background: #fff;
+  border-radius: calc(var(--k) * 16);
+  padding: calc(var(--k) * 14) calc(var(--k) * 16);
+  box-shadow: 0 16px 34px -14px #16202e80;
+  font-size: calc(var(--k) * 16.5);
+  line-height: 1.25;
+  z-index: 2;
+}
+.inv2 b {
+  display: block;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.inv2 span {
+  display: inline-block;
+  margin-top: calc(var(--k) * 8);
+  padding: calc(var(--k) * 4) calc(var(--k) * 10);
+  border-radius: calc(var(--k) * 8);
+  background: #0b6f61;
+  color: #fff;
+  font-size: calc(var(--k) * 15);
+}
+.inv2.ok span {
+  background: #a84704;
+}
+/* Fleetly: the question types itself, and the trucks it is about light up */
+.w-fleetly {
+  --gc: #cfc5fb;
+  background: var(--glow-l), #dcd5fd;
+}
+.fa {
+  z-index: 1;
+  width: calc(var(--k) * 236);
+  height: calc(var(--k) * 392);
+  background: linear-gradient(#fff 0 34%, #8f86f4 34%);
+  padding: calc(var(--k) * 18) calc(var(--k) * 12);
+  font-size: calc(var(--k) * 16);
+  line-height: 1.35;
+}
+.fa .ask {
+  background: #17105c;
+  color: #fff;
+  border-radius: calc(var(--k) * 12);
+  padding: calc(var(--k) * 11) calc(var(--k) * 13);
+  min-height: calc(var(--k) * 66);
+}
+.fa .ans {
+  background: #fff;
+  border-radius: calc(var(--k) * 12);
+  padding: calc(var(--k) * 11) calc(var(--k) * 13);
+  margin-top: calc(var(--k) * 12);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.35s,
+    transform 0.45s var(--out);
+}
+.fa .ans b {
+  display: block;
+  color: #b42318;
+  font-weight: 600;
+}
+.done .ans {
+  opacity: 1;
+  transform: none;
+}
+.tr {
+  bottom: calc(var(--k) * -8);
+  width: calc(var(--k) * 330);
+}
+.tr img {
+  display: block;
+  width: 100%;
+}
+.tr i {
+  display: inline-block;
+  font-style: normal;
+  font-weight: 500;
+  font-size: calc(var(--k) * 16);
+  padding: calc(var(--k) * 5) calc(var(--k) * 12);
+  margin: 0 0 calc(var(--k) * 10) calc(var(--k) * 60);
+  border-radius: 99px;
+  background: #fff;
+  color: #0d6b34;
+  opacity: 0;
+  transform: translateY(12px) scale(0.8);
+  transition:
+    opacity 0.25s,
+    transform 0.4s var(--out);
+}
+.tr.bad i {
+  background: #b42318;
+  color: #fff;
+}
+.done .tr i {
+  opacity: 1;
+  transform: none;
+}
+/* Kestrel: it hovers over the plant and finds the shop that is stuck */
+.w-kestrel {
+  --gc: #1a0d4a;
+  --tk: #fff;
+  color: #fff;
+  background:
+    linear-gradient(#24106bf5, #3a2496a6 52%, #1a0d4acc),
+    url(../case-studies/kestrel/images/plant-overview.webp) 50% 78% / cover;
+}
+.w-kestrel .btn1 {
+  background: #fff;
+  color: #2a1670;
+}
+.fix svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fix line {
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-dasharray: 2 9;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.fix line.on {
+  opacity: 0.95;
+}
+.fix line.bad {
+  stroke: #ff8a7f;
+}
+.brd {
+  position: absolute;
+  left: 62vw;
+  top: 13svh;
+  width: calc(var(--k) * 300);
+  animation: hov 3.4s ease-in-out infinite alternate;
+}
+@keyframes hov {
+  to {
+    transform: translateY(-14px) rotate(-2deg);
+  }
+}
+.shp {
+  padding: calc(var(--k) * 8) calc(var(--k) * 16);
+  transform: translateX(-50%);
+  border-radius: 99px;
+  background: #ffffff2e;
+  font-size: calc(var(--k) * 18);
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    scale 0.3s var(--out);
+}
+.shp.at {
+  background: #fff;
+  color: #2a1670;
+  scale: 1.18;
+}
+.shp.bad.at {
+  background: #d92d20;
+  color: #fff;
+}
+.wd .cr {
+  position: absolute;
+  z-index: 2;
+  right: 24px;
+  bottom: 12px;
+  margin: 0;
+  font-size: 13px;
+  color: #cfc6f5;
+}
+.cr a {
+  color: inherit;
+}
+/* Lynx: the gate opens, and the car drives off beside the mascot */
+.w-lynx {
+  --gc: #3a4448;
+  --tk: #ffdf1f;
+  background: linear-gradient(#eef2f3, #cdd6da);
+}
+.gate {
+  bottom: calc(var(--k) * -16);
+  width: calc(var(--k) * 830);
+  height: auto;
+  overflow: visible;
+}
+.gate .arm {
+  transform-origin: 492px 262px;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.on .gate .arm {
+  transform: rotate(78deg);
+}
+.gate .lamp {
+  fill: #d8210f;
+  transition: fill 0.3s;
+}
+.on .gate .lamp {
+  fill: #0d7a3a;
+}
+.gate text {
+  transition: opacity 0.25s;
+}
+.gate .ok,
+.on .gate .no {
+  opacity: 0;
+}
+.on .gate .ok {
+  opacity: 1;
+}
+/* Ibis: one file, five doors */
+.door,
+.fil {
+  left: calc(36% + var(--i) * 13%);
+}
+.w-ibis {
+  --gc: #c9d2f6;
+  background: var(--glow-l), #dfe5fb;
+  color: #12123f;
+}
+.door {
+  bottom: 0;
+  width: calc(var(--k) * 150);
+  transform: translateX(-50%);
+  text-align: center;
+  font-size: calc(var(--k) * 17);
+}
+.door img {
+  display: block;
+  width: 100%;
+  height: calc(var(--k) * 214);
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: calc(var(--k) * 7) solid #12123f;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  background: #fff;
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition:
+    filter 0.3s,
+    opacity 0.3s;
+}
+.door b {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--k) * 10);
+  transform: translateX(-50%);
+  background: #fff;
+  border-radius: 99px;
+  padding: calc(var(--k) * 3) calc(var(--k) * 12);
+  font-weight: 500;
+}
+.door.at img {
+  filter: none;
+  opacity: 1;
+}
+.fil {
+  bottom: calc(var(--k) * 236);
+  width: calc(var(--k) * 104);
+  margin-left: calc(var(--k) * -52);
+  text-align: center;
+  transition: left 0.55s cubic-bezier(0.5, -0.2, 0.3, 1.2);
+}
+.fil svg {
+  display: block;
+  width: 100%;
+}
+.fil b {
+  position: relative;
+  left: 50%;
+  display: inline-block;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: calc(var(--k) * 18);
+  margin-bottom: calc(var(--k) * 8);
+}
+.fil.ok b {
+  color: #0d6b34;
+}
+/* a thin white edge, so black clothes stay visible on the dark floors */
+:is(.wk.wlkn, .wk.mine) svg {
+  filter: drop-shadow(1.5px 0 #fff) drop-shadow(-1.5px 0 #fff) drop-shadow(0 1.5px #fff) drop-shadow(0 -1.5px #fff);
+}
+/* About has no ruler, so the mascot is part of the walk there */
+.wk.mine {
+  position: absolute;
+  z-index: 5;
+}
+@media (max-width: 1099px) {
+  .vw {
+    --pad: 32px;
+  }
+  .hop {
+    display: none;
+  }
+  .wd .tx {
+    top: 88px;
+  }
+}
+@media (max-width: 860px) {
+  .vw {
+    --k: min(0.1svh, 1.1px);
+    --pad: 20px;
+  }
+  .wd {
+    width: 190vw;
+  }
+  .w-in {
+    width: 104vw;
+  }
+  .wd .tx {
+    top: clamp(74px, 11svh, 96px);
+  }
+  .wd .tx p {
+    margin: 12px 0 16px;
+  }
+  .wd h2,
+  .wd h3 {
+    font-size: clamp(34px, 10vw, 60px);
+  }
+  .fw {
+    width: calc(var(--k) * 370);
+    height: calc(var(--k) * 212);
+  }
+  /* less room, so fewer trucks and narrower doors */
+  .tr {
+    width: calc(var(--k) * 250);
+  }
+  .tr:not(.bad) {
+    display: none;
+  }
+  .gate {
+    width: calc(var(--k) * 540);
+    margin-left: -10%;
+  }
+  .door {
+    width: calc(var(--k) * 104);
+    font-size: calc(var(--k) * 15);
+  }
+  .door img {
+    height: calc(var(--k) * 168);
+    border-width: calc(var(--k) * 5);
+  }
+  .fil {
+    bottom: calc(var(--k) * 188);
+  }
+  .brd {
+    left: 56vw;
+    top: auto;
+    bottom: calc(var(--k) * 250);
+    width: calc(var(--k) * 180);
+  }
+}
+/* low windows: the words and the scene share the height */
+@media (max-height: 560px) {
+  .wd .tx p {
+    display: none;
+  }
+  .wd .tx .btn1 {
+    margin-top: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vw {
+    position: static;
+    height: auto;
+  }
+  .trk {
+    display: block;
+    width: auto;
+  }
+  .wd {
+    width: auto;
+    height: max(100svh, 640px);
+  }
+  .w-in {
+    height: auto;
+    padding: 64px 0 24px;
+  }
+  .w-in .tx {
+    position: static;
+  }
+  .w-in .gr,
+  .hop,
+  .mine.mine {
+    display: none;
+  }
+}
+/* standing still, a phone shows each scene in one screen */
+@media (prefers-reduced-motion: reduce) and (max-width: 860px) {
+  .w-approach .fp,
+  .w-fleetly .fa {
+    left: 20px !important;
+  }
+  .w-approach .fw {
+    left: 48% !important;
+  }
+  .w-approach .inv2 {
+    margin-left: -12vw;
+  }
+  .w-fleetly .tr {
+    left: 60% !important;
+  }
+  .w-fleetly .tr ~ .tr,
+  .w-kestrel .shp:not(.bad) {
+    display: none;
+  }
+  .gate {
+    left: 0 !important;
+    margin-left: 0;
+    width: 88%;
+  }
+  .door {
+    width: 17vw;
+    font-size: 12px;
+  }
+  .door b {
+    padding: 2px 6px;
+  }
+  .door,
+  .fil {
+    left: calc(10% + var(--i) * 20%);
+  }
+  .fil {
+    left: min(10% + var(--i) * 20%, 85%);
+  }
+}

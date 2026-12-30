@@ -1,0 +1,1415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Lynx case study, Ritesh Shete</title>
+    <link rel="icon" href="../../shared/images/favicon.svg" />
+    <meta
+      name="description"
+      content="Lynx case study: the kiosk that decides whether an electric car is clear to leave the plant."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&family=Caveat:wght@500&family=Open+Sans:wght@400;600&family=Plus+Jakarta+Sans:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../shared/css/scroll-effects.css" />
+    <link rel="stylesheet" href="../../shared/css/case-study.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="../../shared/css/summary-cards.css" />
+    <link rel="stylesheet" href="../../shared/css/next-project.css" />
+    <link rel="stylesheet" href="../../shared/css/section-trail.css" />
+    <link rel="stylesheet" href="logbook.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <nav class="top">
+          <a href="../../index.html" style="color: inherit; text-decoration: none"><b>Ritesh Shete</b></a>
+        </nav>
+        <h1>Is this car clear to move?</h1>
+        <p class="lead">
+          Lynx is the last stop before an electric car leaves the plant. I designed the kiosk that answers this question
+          at every gate.
+        </p>
+        <div class="acts" id="use">
+          <a class="btn k" href="prototype.html" data-proto>Use prototype</a
+          ><button type="button" class="btn" id="share" data-url="prototype.html">Copy prototype link</button>
+        </div>
+      </div>
+      <div class="scene">
+        <div class="pic">
+          <img
+            src="images/assembly-line.webp"
+            width="2200"
+            height="1408"
+            alt="An inspector beside a white electric SUV on the line. The kiosk next to it says: not clear to move, paint."
+          /><i class="scanl"></i
+          ><svg viewBox="0 0 1000 640" aria-hidden="true">
+            <path class="lead-l" d="M352 262L292 168" stroke="#d8210f" stroke-width="2.4" fill="none" />
+            <circle class="ring" cx="352" cy="262" r="8" fill="none" stroke="#d8210f" stroke-width="2" opacity="0" />
+            <circle class="dot" cx="352" cy="262" r="8" fill="#d8210f" stroke="#fff" stroke-width="2" />
+          </svg>
+          <div class="tag"><b>Bonnet, scratch</b>Raised. Not verified.</div>
+        </div>
+      </div>
+    </header>
+    <div class="tk">
+      <div class="wrap ticket">
+        <div><span>Role</span>Product design lead</div>
+        <div><span>Timeline</span>4 months</div>
+        <div><span>Team</span>I led 1 designer, with 1 PM and 8 engineers</div>
+        <div><span>Client</span>Leading EV manufacturer</div>
+        <div><span>Platform</span>Kiosk and desktop</div>
+        <div><span>Name</span>Lynx, the cat with the sharpest eyes</div>
+      </div>
+    </div>
+    <nav class="rail" aria-label="Case study sections">
+      <div class="wrap">
+        <div class="gates">
+          <a href="#brief" aria-label="Brief"><i></i><span>Brief</span></a
+          ><a href="#floor" aria-label="Floor"><i></i><span>Floor</span></a
+          ><a href="#people" aria-label="People"><i></i><span>People</span></a
+          ><a href="#gap" aria-label="Gap"><i></i><span>Gap</span></a
+          ><a href="#kiosk" aria-label="Kiosk"><i></i><span>Kiosk</span></a
+          ><a href="#calls" aria-label="Decisions"><i></i><span>Decisions</span></a
+          ><a href="#log" aria-label="Logbook"><i></i><span>Logbook</span></a
+          ><a href="#proof" aria-label="Tests"><i></i><span>Tests</span></a
+          ><a href="#release" aria-label="Release"><i></i><span>Release</span></a>
+        </div>
+        <div class="stat">Hold: 9 gates open</div>
+      </div>
+    </nav>
+    <main>
+      <section
+        class="bf"
+        aria-label="The 60-second version"
+        style="--b1: #c91d0c; --b2: #ffdf1f; --b3: #0d7a3a; --f2: #111; --bw: 500"
+      >
+        <div class="wrap">
+          <div class="bf-h">
+            <h2>The 60-second version</h2>
+            <p>Three cards hold the whole story. Everything after them is the detail.</p>
+          </div>
+          <div class="bf-d">
+            <article class="bf-c">
+              <div class="bf-t"><b>The problem</b><span>Paper sheets taped to the car</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>Defects were written on paper, and nobody confirmed the fix.</h3>
+                  <p>
+                    Sheets got lost, and rework teams guessed the spot from a hand-drawn arrow. A car could leave with a
+                    defect no one had closed.
+                  </p>
+                </div>
+                <div class="bf-q">
+                  <span><i class="hw">brk line not clampd</i></span
+                  ><span><i class="hw">scrach near here</i></span
+                  ><span><i class="hw">ok ??</i></span
+                  ><strong>7 in 10<small>needed an arrow</small></strong>
+                </div>
+              </div>
+            </article>
+            <article class="bf-c">
+              <div class="bf-t"><b>The call</b><span>From a form to a handover</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>A defect isn’t closed until someone checks the fix.</h3>
+                  <p>
+                    The brief covered raising a defect and stopped there. I designed the rest of the loop, and moved
+                    analytics to Phase 2 to pay for it.
+                  </p>
+                </div>
+                <div class="bf-x">
+                  Asked for<s>Put the checklist on a tablet</s>Designed instead
+                  <ol>
+                    <li>Raised, with a pin on the car</li>
+                    <li>Seen by a named Maker</li>
+                    <li>Fixed, under the Maker’s name</li>
+                    <li>Verified, then released</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+            <article class="bf-c">
+              <div class="bf-t"><b>The outcome</b><span>Live and paper-free on the pilot line</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>No car moves until the screen says so.</h3>
+                  <p>Live updates and defect prediction gave way to simpler versions, so the launch date held.</p>
+                </div>
+                <div class="bf-s">
+                  <lynx-app wide shot="under" aria-label="Lynx kiosk: a defect pinned on the underbody"></lynx-app>
+                </div>
+                <div class="bf-n">
+                  <div>
+                    <div class="num">100%</div>
+                    of inspections off paper on the pilot line
+                  </div>
+                  <div>
+                    <div class="num">80%</div>
+                    better traceability: a zone, a person, a time
+                  </div>
+                  <div>
+                    <div class="num">50%</div>
+                    faster from defect raised to defect closed
+                  </div>
+                  <div>
+                    <div class="num">4</div>
+                    roles working from one vehicle record
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="band" aria-label="How it works" style="padding-top: 0">
+        <div class="wrap">
+          <div class="wlk" id="hw">
+            <div class="wlk-h">
+              <h3>How it works</h3>
+              <a class="btn" id="howGo" href="prototype.html" data-proto>Try this step in the prototype</a>
+            </div>
+            <div class="steps" id="how"></div>
+            <div class="walk">
+              <div class="stand">
+                <div class="bz"><lynx-app id="howApp" shot="scan" aria-label="Lynx kiosk screen"></lynx-app></div>
+              </div>
+              <div aria-live="polite">
+                <h3 id="howT"></h3>
+                <p id="howP" style="margin-top: 8px"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band bay" id="brief">
+        <div class="wrap">
+          <div class="head">
+            <h2>They asked for a form. The handover was broken.</h2>
+            <p>
+              Every car passes a fixed run of quality gates. Makers build, inspectors check, the car moves on. The
+              record of all that was a sheet of paper taped to a door.
+            </p>
+          </div>
+          <div class="g c2" data-rise>
+            <div>
+              <h3>The brief as given</h3>
+              <p style="margin-top: 8px">
+                <s>“Put the inspection checklist on a tablet.”</s> Every paper form becomes a digital form, and success
+                is counted in forms replaced.
+              </p>
+            </div>
+            <div>
+              <h3>The problem underneath</h3>
+              <p style="margin-top: 8px">
+                Information died at every handover: inspector to Maker, shift to shift, station to rework. Success is
+                how fast a defect reaches the person who can close it.
+              </p>
+            </div>
+          </div>
+          <div class="gap g c2 cols">
+            <div>
+              <h3>What broke every day</h3>
+              <div class="tw">
+                <table>
+                  <tr>
+                    <th>Who</th>
+                    <th>What happened</th>
+                  </tr>
+                  <tr>
+                    <td>Supervisors</td>
+                    <td>Couldn’t see which station was holding the line until the shift ended</td>
+                  </tr>
+                  <tr>
+                    <td>Inspectors</td>
+                    <td>Wrote the same defects again, car after car</td>
+                  </tr>
+                  <tr>
+                    <td>Rework teams</td>
+                    <td>Guessed the spot from an arrow on a printed outline</td>
+                  </tr>
+                  <tr>
+                    <td>Customers</td>
+                    <td>Found the defects nobody closed, and told the dealer</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h3>Questions nobody could answer quickly</h3>
+              <ul class="kill">
+                <li style="grid-template-columns: 1fr">Has this car cleared every gate?</li>
+                <li style="grid-template-columns: 1fr">Which defects are still open?</li>
+                <li style="grid-template-columns: 1fr">What did the inspector actually write?</li>
+                <li style="grid-template-columns: 1fr">Which station is holding the line right now?</li>
+                <li style="grid-template-columns: 1fr">Has this car been re-inspected already?</li>
+              </ul>
+            </div>
+          </div>
+          <figure class="split gap">
+            <img
+              src="images/paint-lamp.webp"
+              width="1060"
+              height="795"
+              loading="lazy"
+              alt="A person holding a lamp close to dark car paint, looking for marks"
+            />
+            <figcaption class="big">
+              I didn’t redesign how the factory works. I redesigned how inspection information moves between people.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="band" id="floor">
+        <div class="wrap">
+          <div class="head">
+            <h2>What the paper was trying to say</h2>
+            <p>
+              I collected 120 completed sheets and coded what people wrote against what the form asked for. The gap
+              between the two became the product.
+            </p>
+          </div>
+          <div class="floor">
+            <div
+              class="sheet"
+              role="img"
+              aria-label="An inspection sheet with handwritten notes and an arrow pointing at a drawing of a car"
+            >
+              <h4>Inspection sheet 00486</h4>
+              <div>Bonnet<span class="hw">scrach near here</span></div>
+              <div>Doors<span class="hw">ok</span></div>
+              <div>Underbody<span class="hw">brk line not clampd</span></div>
+              <div>Charging port<span class="hw">ok ??</span></div>
+              <svg viewBox="0 0 420 130" style="margin-top: 14px">
+                <path
+                  d="M10 76l-2-22q2-10 14-12 14-28 44-30h62q24 2 46 28l32 4q12 4 10 32z"
+                  fill="none"
+                  stroke="#111"
+                  stroke-width="3"
+                />
+                <path
+                  d="M40 40q10-18 28-19h36v19zM112 21h16q14 2 30 19h-46z"
+                  fill="none"
+                  stroke="#111"
+                  stroke-width="2.5"
+                />
+                <path d="M108 42v32" stroke="#111" stroke-width="2.5" />
+                <circle cx="54" cy="76" r="15" fill="#111" />
+                <circle cx="54" cy="76" r="6" fill="#dfe5e8" />
+                <circle cx="176" cy="76" r="15" fill="#111" />
+                <circle cx="176" cy="76" r="6" fill="#dfe5e8" />
+                <path
+                  d="M330 14q-46-6-94 26l20 1M236 40l12-17"
+                  fill="none"
+                  stroke="#2440a0"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  transform="translate(-22 0)"
+                />
+                <text x="312" y="40" class="hw" fill="#2440a0">here!!</text>
+              </svg>
+            </div>
+            <div class="facts3" data-rise>
+              <div>
+                <div class="num">7 in 10</div>
+                sheets carried a hand-drawn arrow. Location was what people most wanted to record, and the form had no
+                field for it.
+              </div>
+              <div>
+                <div class="num">40 sec</div>
+                of writing per car. That is about a fifth of the time at the gate, spent looking at paper.
+              </div>
+              <div>
+                <div class="num">20</div>
+                phrases made up most of the notes, each spelled a dozen ways. Nobody could count them.
+              </div>
+            </div>
+          </div>
+          <div class="gap">
+            <div class="head" style="margin-bottom: 24px">
+              <h3 style="font-size: clamp(28px, 3vw, 40px)">Your turn at the gate</h3>
+              <p>Three defects are hiding on this body.</p>
+            </div>
+            <p class="play"><b>Play</b><span>Move the lamp across the car. Tap each defect you find.</span></p>
+            <div class="torch" tabindex="-1">
+              <div id="torch">
+                <img
+                  src="images/car-body.webp"
+                  width="1620"
+                  height="620"
+                  loading="lazy"
+                  alt="A bare silver car body on the line, seen from the side"
+                /><svg viewBox="0 0 1620 620" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="dn" cx=".42" cy=".36">
+                      <stop offset="0" stop-color="#fff" stop-opacity=".75" />
+                      <stop offset=".3" stop-color="#222" stop-opacity=".55" />
+                      <stop offset="1" stop-color="#222" stop-opacity="0" />
+                    </radialGradient>
+                  </defs>
+                  <ellipse cx="560" cy="318" rx="42" ry="30" fill="url(#dn)" />
+                  <path d="M880 372q50-14 108-34M902 378q30-6 62-20" stroke="#fff" stroke-width="3.500" fill="none" />
+                  <path d="M880 375q50-14 108-34" stroke="#3a3f42" stroke-width="1.500" fill="none" />
+                  <path
+                    d="M1216 232q3 34-2 52-7 12-13 0 4-22 3-50z"
+                    fill="#c9b27a"
+                    stroke="#8d7a4c"
+                    stroke-width="1.500"
+                  />
+                </svg>
+                <div class="dk"></div>
+                <button type="button" style="left: 34.6%; top: 51.3%" aria-label="Rear door"><span>Dent</span></button
+                ><button type="button" style="left: 57.6%; top: 58%" aria-label="Front door">
+                  <span>Scratch</span></button
+                ><button type="button" style="left: 74.6%; top: 41.5%" aria-label="Front wing">
+                  <span>Sealant run</span>
+                </button>
+              </div>
+            </div>
+            <div class="torch-t" aria-live="polite">
+              <p id="tT">0 of 3 found.</p>
+              <button type="button" class="btn" id="tL">Lights on</button>
+            </div>
+          </div>
+          <div class="gap">
+            <h3>Try counting them</h3>
+            <div class="sort" id="sortW">
+              <div class="pile" id="pile"></div>
+              <div class="acts">
+                <button type="button" class="btn k nudge" id="sortB">Sort the notes</button>
+                <p id="sortT" aria-live="polite">Twelve notes from the floor. How many different defects are there?</p>
+              </div>
+            </div>
+          </div>
+          <div class="gap">
+            <h3>How I found out</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Method</th>
+                  <th>Sample</th>
+                  <th>Why this method</th>
+                </tr>
+                <tr>
+                  <td>Contextual inquiry</td>
+                  <td>3 full shifts at 6 stations across 2 plants</td>
+                  <td>Shows what people do under time pressure, which they rarely mention</td>
+                </tr>
+                <tr>
+                  <td>Interviews</td>
+                  <td>14 people: 6 inspectors, 4 Makers, 2 rework operators, 2 supervisors</td>
+                  <td>Shows the reason behind each workaround</td>
+                </tr>
+                <tr>
+                  <td>Artefact audit</td>
+                  <td>120 completed paper checklists</td>
+                  <td>Shows what the form should have asked</td>
+                </tr>
+                <tr>
+                  <td>Process mapping</td>
+                  <td>One car’s journey through 8 gates, timed at each handover</td>
+                  <td>Shows where information waits</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="gap g c2 cols">
+            <div>
+              <h3>From the office</h3>
+              <p>
+                Supervisors rebuilt the same defect summary every morning, always a day old. Naming the top three
+                defects at a station took a week of counting. Rework was signed with an initial, so defects closed
+                without anyone confirming the fix.
+              </p>
+            </div>
+            <div>
+              <h3>What this research can’t tell you</h3>
+              <p>
+                I saw one night shift, not three, so tired mistakes are under-counted. Rework operators are represented
+                by two people from one plant. A month-long diary study was cut for time.
+              </p>
+            </div>
+          </div>
+          <p class="big gap">
+            Workers don’t want more software. They want to be certain the car in front of them is clear before it moves.
+          </p>
+        </div>
+      </section>
+
+      <section class="band bay" id="people">
+        <div class="wrap">
+          <div class="head">
+            <h2>Three people, pulling in different directions</h2>
+            <p>
+              The inspector wants to record less. The supervisor wants to record more. The Maker only wants to know what
+              is left.
+            </p>
+          </div>
+          <div class="crew" data-rise style="--bay: #fff">
+            <article class="per">
+              <img
+                src="images/person-ravi.webp"
+                width="800"
+                height="600"
+                loading="lazy"
+                alt="An inspector in a yellow helmet and safety glasses"
+              />
+              <div>
+                <h3>Ravi Deshmukh</h3>
+                Quality gate inspector, 44<q
+                  >My job isn’t finding problems. It’s making sure they never leave the factory.</q
+                >
+                <h4>Job to be done</h4>
+                <span>When something looks wrong, record it without looking away from the car.</span>
+                <h4>In the way</h4>
+                Writes the same note twenty times a shift, and never hears if it was fixed.
+              </div>
+              <div class="so"><b>So</b>Two taps and a pin, using the twenty phrases Ravi already says.</div>
+            </article>
+            <article class="per">
+              <img
+                src="images/person-sandeep.webp"
+                width="800"
+                height="600"
+                loading="lazy"
+                alt="A line worker with crossed arms and work gloves"
+              />
+              <div>
+                <h3>Sandeep Pawar</h3>
+                Maker on the trim line, 29<q>Tell me what’s left. I’ll fix it right now.</q>
+                <h4>Job to be done</h4>
+                <span>When a defect is mine, show me the exact spot while the car is still here.</span>
+                <h4>In the way</h4>
+                Feedback arrives late, as an arrow with no context.
+              </div>
+              <div class="so">
+                <b>So</b>The defect shows up on Sandeep’s own kiosk, on the same picture Ravi tapped.
+              </div>
+            </article>
+            <article class="per">
+              <img
+                src="images/person-meera.webp"
+                width="800"
+                height="600"
+                loading="lazy"
+                alt="A supervisor at a desk"
+              />
+              <div>
+                <h3>Meera Kulkarni</h3>
+                Plant quality supervisor, 39<q>By the time a report reaches me, production has already moved on.</q>
+                <h4>Job to be done</h4>
+                <span>When a defect repeats, tell me this week, not at month end.</span>
+                <h4>In the way</h4>
+                Every morning starts with rebuilding yesterday by hand.
+              </div>
+              <div class="so">
+                <b>So</b>Trends that build themselves out of Ravi’s taps, with nothing extra to fill in.
+              </div>
+            </article>
+          </div>
+          <p class="small" style="margin-top: 14px">Stock photos. The names are changed.</p>
+          <div class="tens">
+            <p class="big">Every field Meera wants</p>
+            <svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true">
+              <path
+                d="M8 30H292M22 18L8 30l14 12M278 18l14 12-14 12"
+                fill="none"
+                stroke="#111"
+                stroke-width="1.5"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <p class="big">costs Ravi a second at the gate</p>
+          </div>
+          <p class="p" style="margin-top: 24px">
+            That one constraint decided almost every screen. The structure Meera needs has to be a side effect of the
+            shortcut Ravi takes.
+          </p>
+          <div class="gap">
+            <h3>What the category already solves</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Player</th>
+                  <th>Does well</th>
+                  <th>The gap</th>
+                </tr>
+                <tr>
+                  <td>Enterprise quality suites</td>
+                  <td>Audit trail, compliance reports, deep ERP links</td>
+                  <td>Built for the quality office. Weeks of training before an inspector is useful</td>
+                </tr>
+                <tr>
+                  <td>Shop-floor app builders</td>
+                  <td>Quick to set up, usable on a tablet</td>
+                  <td>Every plant builds its own version, so nothing adds up across lines</td>
+                </tr>
+                <tr>
+                  <td>Generic form tools</td>
+                  <td>Free, instant, familiar</td>
+                  <td>No location, no rework loop, no roles. The same lost sheet, on a screen</td>
+                </tr>
+                <tr>
+                  <td>Field-inspection apps</td>
+                  <td>Photo notes and location pins done well</td>
+                  <td>Made for one person working alone, not a chain of people</td>
+                </tr>
+                <tr>
+                  <td>Paper</td>
+                  <td>Works in gloves, needs no training, survives a power cut</td>
+                  <td>Can’t be searched, counted, routed or held to account</td>
+                </tr>
+              </table>
+            </div>
+            <p class="p" style="margin-top: 20px">
+              <b>The white space:</b> pinning a defect to a place, one shared list of defects, and a rework loop that
+              closes. On a device a gloved worker can use in eight seconds.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band yel" id="gap">
+        <div class="wrap">
+          <div class="head">
+            <h2>The scope had no way to close a defect</h2>
+            <div class="signhold">Hold</div>
+          </div>
+          <div class="links" data-rise>
+            <div class="in">
+              <h3>Raised</h3>
+              <p>In the brief. Inspector, station, time.</p>
+            </div>
+            <div>
+              <h3>Seen</h3>
+              <p>Missing. Sent to a named Maker, who says so.</p>
+            </div>
+            <div>
+              <h3>Fixed</h3>
+              <p>Missing. What was done and how long it took.</p>
+            </div>
+            <div>
+              <h3>Verified</h3>
+              <p>Missing. Checked again before the car leaves.</p>
+            </div>
+          </div>
+          <div class="g c2" style="margin-top: 36px; gap: 48px">
+            <p>
+              Halfway through, I laid the approved flow over the paper audit and found the hole. The brief covered
+              raising a defect and looking at one. Closing it was assumed to happen offline, later, by someone. We would
+              have built a growing list that nobody trusted.
+            </p>
+            <p>
+              I asked for a rework loop in version one and moved analytics to Phase 2 to pay for it. The argument that
+              landed wasn’t about design. Without a verified fix, the client couldn’t report defects to their own
+              auditors, which was why the project was funded.
+            </p>
+          </div>
+          <div class="gap">
+            <h3>What made version one, sorted with MoSCoW</h3>
+            <div class="mos">
+              <div>
+                <h3>Must</h3>
+                <ul>
+                  <li>VIN scan</li>
+                  <li>Vehicle card</li>
+                  <li>Checklist</li>
+                  <li>Pin on the car</li>
+                  <li>Rework loop</li>
+                  <li>Verify and release</li>
+                  <li>Hold</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Should</h3>
+                <ul>
+                  <li>History card</li>
+                  <li>Live line status</li>
+                  <li>Open defects by station</li>
+                  <li>Quality reports</li>
+                  <li>Repeat-defect flag</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Could</h3>
+                <ul>
+                  <li>Work instructions</li>
+                  <li>Defect list management</li>
+                  <li>Roles and audit log</li>
+                </ul>
+                <p class="small" style="margin-top: 8px">Mapped, not designed in detail.</p>
+              </div>
+              <div>
+                <h3>Not yet</h3>
+                <ul>
+                  <li><s>Trend analytics</s></li>
+                  <li><s>Prediction</s></li>
+                </ul>
+                <p class="small" style="margin-top: 8px">
+                  It needs a year of clean data, and that starts on launch day.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band dark" id="kiosk">
+        <div class="wrap">
+          <div class="head">
+            <h2>Point at the problem, don’t describe it</h2>
+            <p>
+              Ravi taps the spot on the car. The part, zone, name and time fill themselves in. What’s left is one
+              question: what is wrong with it?
+            </p>
+          </div>
+          <div class="onfloor">
+            <div class="stand">
+              <div class="bz">
+                <lynx-app
+                  shot="under"
+                  aria-label="Kiosk showing the underbody with a red box around the brake line and a defect card beside it"
+                ></lynx-app>
+              </div>
+            </div>
+          </div>
+          <div class="pair">
+            <figure>
+              <lynx-app shot="rework" aria-label="Rework view on the Maker’s kiosk"></lynx-app>
+              <figcaption>
+                <b>Same picture, next person</b>Sandeep sees the exact spot, and each step is saved under the name of
+                whoever did it.
+              </figcaption>
+            </figure>
+            <figure>
+              <lynx-app shot="cardx" aria-label="Vehicle card saying not clear to move"></lynx-app>
+              <figcaption>
+                <b>One screen answers the question</b>Clear or not clear, without scrolling. Every step comes back here,
+                and “Move to next line” stays shut while anything is open.
+              </figcaption>
+            </figure>
+          </div>
+          <div class="gap">
+            <h3 style="margin-bottom: 44px">A loop around the vehicle card</h3>
+            <div class="drill" id="drill">
+              <div class="pinned">
+                <ol class="loop">
+                  <li>
+                    <b>Scan the VIN</b>The car identifies itself. This replaced a list of near-identical numbers, the
+                    top cause of misfiled paper.
+                  </li>
+                  <li><b>Read the card</b>Know where things stand in under five seconds.</li>
+                  <li>
+                    <b>Work the list</b>Pass a whole section, such as the rear, in one tap. Or mark the defect by part
+                    and side.
+                  </li>
+                  <li><b>Pin the defect</b>The hand-drawn arrow becomes a coordinate.</li>
+                  <li>
+                    <b>Fix here, or hold</b>Small defects are fixed at the station. For a serious one, a supervisor
+                    confirms a hold on that car only.
+                  </li>
+                  <li>
+                    <b>Verify, release</b>Any inspector signed in at that gate can check the fix. Closing always takes
+                    two people.
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+          <div class="gap">
+            <h3>Twelve screens, one kiosk</h3>
+            <p class="p" style="margin-bottom: 20px">
+              The same kiosk serves the stations before the gate too, where labels are printed and parts are scanned
+              onto the car. Pick any screen to use it.
+            </p>
+            <div class="reports" id="reports"></div>
+          </div>
+          <div class="gap">
+            <h3>Six rules, written before the first screen</h3>
+            <div class="demo">
+              <div>
+                <h3>Sized for gloves</h3>
+                <p style="margin: 6px 0 14px">Can a gloved finger press only the red button?</p>
+                <p class="play"><b>Try it</b><span>Move your finger or mouse over the pad.</span></p>
+                <div
+                  class="pad"
+                  id="pad"
+                  role="img"
+                  aria-label="Two sets of buttons under a gloved fingertip: small ones on the left, large ones on the right"
+                ></div>
+                <p id="padT" class="small" style="background: none">
+                  Left: 44px buttons, 4px apart. Right: 64px buttons, 16px apart, as shipped.
+                </p>
+              </div>
+              <div>
+                <h3>Readable at two metres</h3>
+                <p style="margin: 6px 0 14px">Step back from the kiosk, under yellow plant light.</p>
+                <p class="play"><b>Try it</b><span>Drag the distance slider.</span></p>
+                <div class="signs" id="signs">
+                  <div>
+                    <i style="background: #2f8f4e"></i><i style="background: #a8902a"></i
+                    ><i style="background: #b5552a"></i>
+                  </div>
+                  <div>
+                    <p style="background: #0d6b34">
+                      <svg width="22" height="22" viewBox="0 0 22 22" fill="#fff">
+                        <path d="M11 0l11 11-11 11L0 11z" /></svg
+                      >Approved
+                    </p>
+                    <p style="background: #111; color: #ffdf1f">
+                      <svg width="22" height="22" viewBox="0 0 22 22">
+                        <circle cx="11" cy="11" r="8" fill="none" stroke="#ffdf1f" stroke-width="4" /></svg
+                      >Pending
+                    </p>
+                    <p style="background: #c01c0c">
+                      <svg width="22" height="22" viewBox="0 0 22 22" fill="#fff"><path d="M1 1h20v20H1z" /></svg>Failed
+                    </p>
+                  </div>
+                </div>
+                <label class="small" style="display: block; margin-top: 14px"
+                  >Your distance: <output id="mO"></output><input type="range" id="mR" min="5" max="40" value="20"
+                /></label>
+                <p class="small">Left: colour alone. Right: a colour, a shape and a word.</p>
+              </div>
+            </div>
+            <div class="mech" style="margin-top: 36px">
+              <div><b>Recognise, don’t recall</b>The plant’s own words, in the same order as the sheet.</div>
+              <div><b>Typing is a failure</b>If a screen needs a keyboard, the screen is wrong.</div>
+              <div><b>Mirror the paper</b>Drop only what people were doing twice.</div>
+              <div>
+                <b>Never lose an inspection</b>Entries save on the kiosk first and sync when the network returns.
+              </div>
+            </div>
+          </div>
+          <div class="acts gap">
+            <a
+              class="btn k"
+              href="prototype.html"
+              data-proto
+              style="background: var(--yel); color: #111; border-color: var(--yel)"
+              >Inspect a car yourself</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="calls">
+        <div class="wrap">
+          <div class="head">
+            <h2>Three calls I’d defend again</h2>
+            <p>Each one turned down a more obvious answer.</p>
+          </div>
+          <div class="dec">
+            <div>
+              <h3>Chips, not free text</h3>
+              <p><s>A notes field, like the blank box on the paper sheet.</s></p>
+              <p>
+                Free text is faster for one person and useless to everyone after them. It can’t be counted, routed or
+                compared. An “Other” chip with a note stays as the way out. If it goes above 10%, the list is wrong and
+                needs a new chip, not a lecture.
+              </p>
+              <p class="rule">Structure the input where it is created, or pay for it forever after.</p>
+            </div>
+            <div class="see">
+              <div class="tally">
+                <div>
+                  <span class="hw">brk line not clampd</span><span class="hw">pipe out of clip</span
+                  ><span class="hw">brake ln loose from clamp</span><span class="hw">clamp ?? brk</span>
+                </div>
+                <svg
+                  width="54"
+                  height="20"
+                  viewBox="0 0 54 20"
+                  fill="none"
+                  stroke="#111"
+                  stroke-width="2"
+                  aria-hidden="true"
+                >
+                  <path d="M0 10h50M42 2l9 8-9 8" />
+                </svg>
+                <div>
+                  <div class="num">4×</div>
+                  Brake line, not parked in clamp
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="dec">
+            <div>
+              <h3>Two surfaces, not one responsive app</h3>
+              <p><s>One app for everyone, at half the engineering.</s></p>
+              <p>
+                The kiosk is used standing, in gloves, in a hurry. The console is used sitting down with a mouse, for
+                twenty minutes at a time. One responsive layout would have made the kiosk a compromised desktop screen,
+                and the kiosk is where this product works or doesn’t.
+              </p>
+              <p class="rule">Share the data, not the layout.</p>
+            </div>
+            <div class="see">
+              <div class="two">
+                <lynx-app wide shot="console" aria-label="Supervisor console with line status"></lynx-app
+                ><lynx-app wide shot="part" aria-label="Station kiosk"></lynx-app>
+              </div>
+            </div>
+          </div>
+          <div class="dec">
+            <div>
+              <h3>Hold stops one car, not the line</h3>
+              <p><s>Stop the whole line until the defect is fixed.</s></p>
+              <p>
+                A serious defect has to stop the car it is on. It doesn’t have to stop the cars behind it. The inspector
+                asks for the hold, and a supervisor confirms it on their own screen. The car goes to the rework area,
+                and the line keeps running.
+              </p>
+              <p class="rule">Stop the problem, not everyone around it.</p>
+            </div>
+            <div class="see">
+              <p class="play">
+                <b>Play</b><span>One car has a serious defect. Stop the whole line, then hold only that car.</span>
+              </p>
+              <div class="race" id="race"></div>
+            </div>
+          </div>
+          <div class="gap">
+            <h3>What each mechanic is for</h3>
+            <div class="mech">
+              <div><b>Scan handshake</b>Ties the session to a car, so writing on the wrong record is hard to do.</div>
+              <div><b>Zone pin</b>Rework stops interpreting and starts locating.</div>
+              <div><b>Pass by section</b>One tap passes a whole section, so the effort goes to the exceptions.</div>
+              <div><b>Release gate</b>The policy is a button that won’t open.</div>
+              <div>
+                <b>Second pair of eyes</b>Any inspector at the gate can check a fix, so a shift change never blocks it.
+              </div>
+              <div><b>Repeat flag</b>The third time a defect shows up at a station, Meera hears about it.</div>
+              <div>
+                <b>Shift handover</b>One person logs out, the next taps in, and the open items are still there with
+                names attached.
+              </div>
+              <div><b>Defect list</b>The real asset. It makes every later count possible.</div>
+            </div>
+          </div>
+          <div class="gap">
+            <h3>One record, two platforms</h3>
+            <p class="p" style="margin-bottom: 20px">
+              A car is a timeline of gates, defects and checks. Every screen is a view of that timeline, filtered by who
+              is looking.
+            </p>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Platform</th>
+                  <th>For</th>
+                  <th>Designed in detail</th>
+                  <th>Mapped only</th>
+                </tr>
+                <tr>
+                  <td>Station kiosk</td>
+                  <td>Makers, inspectors, rework operators</td>
+                  <td>
+                    ID tap-in, plan of vehicles, vehicle card, checklist, visual inspection, history card, rework queue,
+                    hold and release
+                  </td>
+                  <td>Work instructions</td>
+                </tr>
+                <tr>
+                  <td>Desktop console</td>
+                  <td>Supervisors, line managers, shop head</td>
+                  <td>
+                    Live line status, hold requests, vehicle search, open defects by station, checklist setup, reports
+                    and export
+                  </td>
+                  <td>Defect list, roles, audit log. Trend analytics in Phase 2</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band logb" id="log">
+        <div class="wrap">
+          <div class="head">
+            <h2>Six ideas that didn’t pass</h2>
+            <p>
+              The finished screens look obvious now. These pages show how they got there: what I believed, what
+              happened, and what I changed. Redrawn from my project notes.
+            </p>
+          </div>
+          <div class="lgs">
+            <article class="lg" data-i="swipe" style="--i: 0; --st: #c01c0c">
+              <span class="lg-t" aria-hidden="true">1</span>
+              <div class="lg-h"><span>Page 1 of 6</span><b class="stamp">Cut after testing</b></div>
+              <div class="lg-p">
+                <h3><s>Swipe to pass an item</s><span class="hw">Pass a whole section</span></h3>
+                <dl>
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>Passing an item could be one light swipe. At a desk, it felt elegant.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      Our team tried it in the plant’s nitrile gloves before inspectors saw it. The screen read the
+                      swipe only some of the time, and nobody could tell if it had counted.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>
+                      One large button passes a whole section, such as the rear. If something is wrong, you mark the
+                      part and the side.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>Nobody has to guess whether something passed.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="lg-b">
+                <p class="play"><b>Try it</b><span>Swipe the row to the right to pass it.</span></p>
+                <div class="steps">
+                  <button type="button" aria-pressed="false">Bare hand, at a desk</button
+                  ><button type="button" aria-pressed="true">In a glove, on the line</button>
+                </div>
+                <div class="swp">
+                  <i>Passed</i><button type="button">Brake line seated in clamps<em aria-hidden="true">›››</em></button
+                  ><span class="tip"></span>
+                </div>
+                <p class="res" aria-live="polite">With a glove on, does the swipe count?</p>
+                <p class="lab">What shipped: one section at a time</p>
+                <div class="pas"><span>Rear</span><button type="button">Pass section</button></div>
+                <div class="mkd">
+                  <p>Or mark a defect</p>
+                  <div role="group" aria-label="Part">
+                    <button type="button" aria-pressed="false">Lamp</button
+                    ><button type="button" aria-pressed="false">Bumper</button
+                    ><button type="button" aria-pressed="false">Tailgate</button>
+                  </div>
+                  <div role="group" aria-label="Side">
+                    <button type="button" aria-pressed="false">Left</button
+                    ><button type="button" aria-pressed="false">Right</button>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="lg" data-i="draw" style="--i: 1; --st: #c01c0c">
+              <span class="lg-t" aria-hidden="true">2</span>
+              <div class="lg-h"><span>Page 2 of 6</span><b class="stamp">Cut after testing</b></div>
+              <div class="lg-p">
+                <h3><s>Draw on the car</s><span class="hw">Tap a fixed zone</span></h3>
+                <dl>
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>
+                      Inspectors drew arrows on paper, so let them draw on the screen. It was also the feature they
+                      asked for most.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      We tried this one in gloves too. A drawing was as unclear on screen as on paper, and it still
+                      couldn’t be counted.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>The car became a set of fixed zones. One tap names the part and the side.</dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>Every defect lands on a named part, so a supervisor can count them.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="lg-b">
+                <p class="play"><b>Try it</b><span>Circle a defect on the car, like on paper.</span></p>
+                <div class="steps">
+                  <button type="button" aria-pressed="true">Draw it</button
+                  ><button type="button" aria-pressed="false">Tap a zone, as shipped</button>
+                </div>
+                <div class="drw"></div>
+                <p class="res" aria-live="polite" style="min-height: 4.4em">Circle a defect, like on paper.</p>
+              </div>
+            </article>
+            <article class="lg" data-i="rework" style="--i: 2; --st: #1b5c9e">
+              <span class="lg-t" aria-hidden="true">3</span>
+              <div class="lg-h"><span>Page 3 of 6</span><b class="stamp">Merged</b></div>
+              <div class="lg-p">
+                <h3><s>A separate app for rework</s><span class="hw">One queue, two places to fix</span></h3>
+                <dl>
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>Rework is its own job, so it needs its own product.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      It depends on the defect. Small ones are fixed right at the station, and serious ones go to a
+                      rework area. Both need the same record.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>Rework became a queue in the same product. How bad the defect is decides where it goes.</dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>One login and one training programme fewer.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="lg-b">
+                <p class="lab" style="margin: 0">Two products, then one</p>
+                <div
+                  class="mrg"
+                  role="img"
+                  aria-label="The rework app folds into the kiosk and becomes one queue. Small defects are fixed at the station, serious ones in the rework area"
+                >
+                  <div class="a">
+                    <h4>Station kiosk</h4>
+                    <p>Check the car</p>
+                    <p>Raise a defect</p>
+                    <p>Verify a fix</p>
+                    <p class="f">Small defect: fix it here</p>
+                    <p class="f">Serious defect: rework area</p>
+                  </div>
+                  <div class="b">
+                    <h4>Rework app</h4>
+                    <p>See what to fix</p>
+                    <p>Mark it fixed</p>
+                    <p class="x">Another login</p>
+                    <p class="x">Another training programme</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+            <article class="lg" data-i="predict" style="--i: 3; --st: #806300">
+              <span class="lg-t" aria-hidden="true">4</span>
+              <div class="lg-h"><span>Page 4 of 6</span><b class="stamp">Moved to phase 2</b></div>
+              <div class="lg-p">
+                <h3><s>Predict defects before they happen</s><span class="hw">Flag the third repeat</span></h3>
+                <dl>
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>This was the most exciting slide in the pitch.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      A prediction needs a year of clean data. The pilot line only starts making that data on launch
+                      day.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>
+                      Analytics moved to phase 2, and the time went into the rework loop. A simple repeat flag shipped
+                      instead.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>Verified fixes, which the client needed for its own audits.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="lg-b">
+                <p class="lab" style="margin: 0">
+                  Clean data a prediction needs: 12 months. On launch day we had none.
+                </p>
+                <div class="mon" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <p class="lab">What shipped</p>
+                <div class="rep"><span></span><span></span><span></span></div>
+                <button type="button" class="btn k nudge">Raise the same defect</button>
+                <p class="res" aria-live="polite">No model needed. It only counts to three.</p>
+              </div>
+            </article>
+            <article class="lg" data-i="live" style="--i: 4; --st: #c01c0c">
+              <span class="lg-t" aria-hidden="true">5</span>
+              <div class="lg-h"><span>Page 5 of 6</span><b class="stamp">Cut during the build</b></div>
+              <div class="lg-p">
+                <h3>
+                  <s>Live updates between kiosks</s><span class="hw">Ask every few seconds, and keep a queue</span>
+                </h3>
+                <dl>
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>A defect should reach the Maker’s kiosk the moment it is saved.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      The plant network couldn’t hold a steady connection. The first build dropped updates during shift
+                      change.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>
+                      Each kiosk checks for news at short intervals and keeps its own queue until the network answers.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>
+                      It is a few seconds slower and never loses an entry. Nobody on the floor noticed the difference.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="lg-b">
+                <p class="play"><b>Try it</b><span>Cut the network at shift change and watch the entries.</span></p>
+                <div class="net">
+                  <div>
+                    <b>Live updates, the first build</b>
+                    <div class="wire"><span>Raised</span><span>Maker</span></div>
+                    <p></p>
+                  </div>
+                  <div>
+                    <b>Short checks with a queue, as shipped</b>
+                    <div class="wire"><span>Raised</span><span>Maker</span><u></u></div>
+                    <p></p>
+                  </div>
+                </div>
+                <button type="button" class="btn k nudge">Cut the network</button>
+              </div>
+            </article>
+            <article class="lg" data-i="badge" style="--i: 5; --st: #1b5c9e">
+              <span class="lg-t" aria-hidden="true">6</span>
+              <div class="lg-h"><span>Page 6 of 6</span><b class="stamp">Fixed before launch</b></div>
+              <div class="lg-p">
+                <h3><s>Type an ID and a password</s><span class="hw">Tap your ID card</span></h3>
+                <dl>
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>Every action needs a name on it, so everyone should sign in as themselves.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      In the first version, people typed their own ID and password, against our own rule of no typing at
+                      the kiosk. The ID readers were different at each station.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>
+                      We kept iterating, and at launch every station had an ID reader. You tap in when you arrive and
+                      log out when you leave.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>A name on every defect marked, fixed or checked, and nobody has to type it.</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="lg-b">
+                <p class="play"><b>Try it</b><span>Sign in both ways, then fix the defect.</span></p>
+                <div class="steps">
+                  <button type="button" aria-pressed="false">First version: type it</button
+                  ><button type="button" aria-pressed="true">At launch: tap your ID</button>
+                </div>
+                <div class="sgn">
+                  <div class="typ off" inert>
+                    <p></p>
+                    <div class="dots" aria-hidden="true"></div>
+                    <div class="keys"></div>
+                  </div>
+                  <div class="ids">
+                    <button type="button" aria-pressed="false" data-w="m">
+                      <img src="images/person-sandeep.webp" alt="" /><span><b>Sandeep</b>Maker</span></button
+                    ><button type="button" aria-pressed="false" data-w="i">
+                      <img src="images/person-ravi.webp" alt="" /><span><b>Ravi</b>Inspector</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="kx">
+                  <header><span></span><button type="button">Log out</button></header>
+                  <p>Brake line, not in clamp</p>
+                  <ol>
+                    <li>Raised<span></span></li>
+                    <li>Fixed<span></span></li>
+                    <li>Verified<span></span></li>
+                  </ol>
+                  <button type="button"></button>
+                </div>
+                <p class="res" aria-live="polite">The kiosk is waiting for someone to tap in.</p>
+              </div>
+            </article>
+          </div>
+          <p class="big lg-e">
+            When the ideal version was blocked, I looked for the smallest thing that still did the job.
+          </p>
+        </div>
+      </section>
+
+      <section class="band bay" id="proof">
+        <div class="wrap">
+          <div class="head">
+            <h2>What I still need to prove</h2>
+            <p>
+              I wrote the decision rule before the test, so the result can’t be argued with later. The baselines are my
+              assumptions, and none of these tests has been run.
+            </p>
+          </div>
+          <div id="exps" style="--tint: #dde2e5"></div>
+          <div class="gap">
+            <h3>How many inspections would a test need?</h3>
+            <p class="play"><b>Try it</b><span>Drag a slider and watch the size of the test change.</span></p>
+            <div class="calc" id="calc" style="--tint: #fff">
+              <div>
+                <div class="steps" id="calcB"></div>
+                <label>Where we are now <output></output><input type="range" min="2" max="90" /></label
+                ><label>Smallest change worth having <output></output><input type="range" min="3" max="30" /></label
+                ><label>Cases a week <output></output><input type="range" min="10" max="400" step="10" /></label>
+              </div>
+              <div>
+                <div class="num" id="cn"></div>
+                <p id="cw"></p>
+                <p class="small" style="margin-top: 12px">Two-sided test, 95% confidence, 80% power.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band rel" id="release">
+        <div class="wrap">
+          <div class="head">
+            <h2>Clear to move</h2>
+            <div class="signgo">Release</div>
+          </div>
+          <div class="north">
+            <div class="num">0</div>
+            <div>
+              <h3>The number that matters most</h3>
+              <p style="margin-top: 8px; max-width: 520px">
+                Dealer complaints that trace back to a defect closed without a check. Traceability is only worth
+                something if it reaches the complaint, and this number should approach zero.
+              </p>
+              <p class="small" style="margin-top: 12px; display: inline-block">
+                Proposed North Star. Not measured yet.
+              </p>
+            </div>
+          </div>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Goal</th>
+                <th>Signal</th>
+                <th>Target</th>
+                <th>Result</th>
+              </tr>
+              <tr>
+                <td>Replace paper</td>
+                <td>Inspections recorded in Lynx</td>
+                <td>100%</td>
+                <td>100% on the pilot line</td>
+              </tr>
+              <tr>
+                <td>Trace every defect</td>
+                <td>Defects tied to a zone, a person and a time</td>
+                <td>To set</td>
+                <td>80% better</td>
+              </tr>
+              <tr>
+                <td>Close faster</td>
+                <td>Time from raised to closed</td>
+                <td>To set</td>
+                <td>50% faster</td>
+              </tr>
+              <tr>
+                <td>Keep the pace</td>
+                <td>Median gate time against paper</td>
+                <td>Within 10%</td>
+                <td>To measure</td>
+              </tr>
+              <tr>
+                <td>Keep data countable</td>
+                <td>Defects logged as “Other”</td>
+                <td>Below 10%</td>
+                <td>To measure</td>
+              </tr>
+              <tr>
+                <td>Guardrail</td>
+                <td>
+                  Checks done in the last hour of a shift. If they bunch up, people are clearing cars, not checking them
+                </td>
+                <td>No spike</td>
+                <td>To measure</td>
+              </tr>
+            </table>
+          </div>
+          <div class="gap g c2" style="gap: 64px">
+            <p class="big">
+              The brief asked me to put paper on a screen. The floor asked for something narrower and harder.
+            </p>
+            <div class="stack-g" style="gap: 14px">
+              <p>
+                It launched with pieces missing. Live push became polling, and prediction became a repeat flag. Each
+                swap kept the behaviour and gave up the polish, which is the right trade when a factory is waiting on a
+                go-live date.
+              </p>
+              <p>
+                If I started again, I’d spend more time with rework operators and on night shifts first. They’re the
+                people I know least about, and the loop depends on them.
+              </p>
+            </div>
+          </div>
+          <svg class="drive" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <path d="M0 204H1200" stroke="#9fb8a9" stroke-width="2" />
+            <path d="M0 214H1200" stroke="#ffdf1f" stroke-width="7" />
+            <g fill="#26302a">
+              <path d="M602 96h16v108h-16zM594 198h32v8h-32zM756 96h16v108h-16zM748 198h32v8h-32z" />
+              <path d="M598 84h24v14h-24z" fill="#d8210f" id="lampR" />
+            </g>
+            <g id="barr">
+              <rect x="604" y="112" width="160" height="12" rx="3" fill="#fff" />
+              <path d="M620 112h24l-8 12h-24zM668 112h24l-8 12h-24zM716 112h24l-8 12h-24z" fill="#d8210f" />
+            </g>
+            <g id="go"></g>
+          </svg>
+        </div>
+      </section>
+    </main>
+    <footer class="next">
+      <div class="wrap">
+        <h2>More case studies</h2>
+        <div class="nx-g">
+          <a class="nx nx-fl" href="../fleetly/index.html"
+            ><b>Fleetly</b><span class="q">The dashboard that answers back</span></a
+          ><a class="nx nx-ke" href="../kestrel/index.html"><b>Kestrel</b><span class="q">Where is it stuck?</span></a
+          ><a class="nx nx-ap" href="../approach/index.html"
+            ><b>Approach</b><span class="q">What happens after Apply?</span></a
+          ><a class="nx nx-ib" href="../ibis/index.html"><b>Ibis</b><span class="q">Who has the file?</span></a
+          ><a class="nx nx-pg" href="../../playground/index.html"
+            ><b>Playground</b><span class="q">Seven small ones you can play with</span></a
+          >
+        </div>
+      </div>
+    </footer>
+    <a class="dock" id="dock" href="prototype.html" data-proto aria-label="Use prototype"
+      ><span>Prototype</span><lynx-app wide shot="under" aria-hidden="true"></lynx-app
+    ></a>
+    <script src="../../shared/js/paths.js"></script>
+    <script src="../../shared/vendor/gsap.min.js"></script>
+    <script src="../../shared/js/scroll-effects.js"></script>
+    <script src="../../shared/js/prototype-base.js"></script>
+    <script src="../../shared/js/vehicle-art.js"></script>
+    <script src="prototype.js"></script>
+    <script src="../../shared/js/case-study.js"></script>
+    <script src="page.js"></script>
+    <script src="logbook.js"></script>
+    <script src="../../shared/js/next-project.js"></script>
+    <script src="../../shared/js/section-trail.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1953 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fleetly case study, Ritesh Shete</title>
+    <link rel="icon" href="../../shared/images/favicon.svg" />
+    <meta
+      name="description"
+      content="Fleetly case study: an AI mode inside an existing fleet app that turns 112 rows of vehicle data into one answer."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Open+Sans:ital,wght@0,400..700;1,500&family=Outfit:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../shared/css/scroll-effects.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="logbook.css" />
+    <link rel="stylesheet" href="prototype-dialog.css" />
+    <link rel="stylesheet" href="../../shared/css/summary-cards.css" />
+    <link rel="stylesheet" href="../../shared/css/next-project.css" />
+    <link rel="stylesheet" href="../../shared/css/section-trail.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="top">
+        <a href="../../index.html" style="color: inherit; text-decoration: none"><b>Ritesh Shete</b></a>
+      </nav>
+
+      <h1>Fleetly: the dashboard that answers back</h1>
+      <p class="lead">
+        An AI mode inside an existing fleet app. It turns 112 rows of vehicle data into one answer, before the fleet
+        owner goes looking for it.
+      </p>
+      <div class="acts" id="use">
+        <a class="btn k" href="prototype.html" data-proto>Use prototype</a
+        ><button class="btn" id="share">Copy prototype link</button>
+      </div>
+      <div class="facts">
+        <div><span>Role</span>Product design lead, with 1 designer</div>
+        <div><span>Timeline</span>3 weeks of design, live in 2 months</div>
+        <div><span>Platform</span>iOS, on top of Fleet</div>
+        <div><span>Methods</span>Interviews, session replays, benchmarking</div>
+      </div>
+      <div class="panel hero">
+        <fleetly-app class="ph dim" shot="setup" aria-label="Fleetly setup screen with focus areas"></fleetly-app
+        ><fleetly-app class="ph" shot="feed" aria-label="Fleet Insights feed with answered questions"></fleetly-app
+        ><fleetly-app class="ph dim" shot="graph" aria-label="Chat answer showing a fuel graph"></fleetly-app>
+      </div>
+      <div
+        class="bf"
+        role="region"
+        aria-label="The 60-second version"
+        style="--g1: var(--glow); --g2: var(--glow); --b1: #0a0a5f; --b2: #5b3df5; --b3: #ffe45c; --f3: #111; --bw: 500"
+      >
+        <div class="bf-h">
+          <h2>The 60-second version</h2>
+          <p>Three cards hold the whole story. Everything after them is the detail.</p>
+        </div>
+        <div class="bf-d">
+          <article class="bf-c">
+            <div class="bf-t"><b>The problem</b><span>Plenty of data, no answer</span></div>
+            <div class="bf-b">
+              <div>
+                <h3>Owners checked all day and still couldn’t name the bad truck.</h3>
+                <p>
+                  The app was opened eight times a day, mostly to check again. The data was there. The answer wasn’t.
+                </p>
+              </div>
+              <div class="bf-q">
+                <span>“I want to know what to fix before Monday.”</span
+                ><span>“Just tell me if GJ08 refuelled or not.”</span><strong>8<small>opens a day</small></strong>
+              </div>
+            </div>
+          </article>
+          <article class="bf-c">
+            <div class="bf-t"><b>The call</b><span>From a chatbot to a briefing</span></div>
+            <div class="bf-b">
+              <div>
+                <h3>The app speaks first, before anyone has to ask.</h3>
+                <p>
+                  Owners didn’t know what to ask, so a blank chat box would have failed them. Fleetly opens on answers
+                  and keeps chat for the follow-up.
+                </p>
+              </div>
+              <div class="bf-x">
+                Asked for<s>Add an AI chatbot</s>Designed instead
+                <ol>
+                  <li>The verdict, in one line</li>
+                  <li>The evidence, on tap</li>
+                  <li>The next thing to do</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+          <article class="bf-c">
+            <div class="bf-t"><b>The outcome</b><span>An answer in 1.4 turns</span></div>
+            <div class="bf-b">
+              <div>
+                <h3>One answer, three times faster than searching.</h3>
+                <p>More than half of users come back to AI mode every week.</p>
+              </div>
+              <div class="bf-s">
+                <fleetly-app shot="feed" aria-label="Fleetly feed with answered questions"></fleetly-app>
+              </div>
+              <div class="bf-n">
+                <div>
+                  <div class="num">−31%</div>
+                  average fuel spend
+                </div>
+                <div>
+                  <div class="num">1.4</div>
+                  turns to an answer
+                </div>
+                <div>
+                  <div class="num">58%</div>
+                  weekly active on AI mode
+                </div>
+                <div>
+                  <div class="num">3×</div>
+                  faster than the dashboard
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <p class="bf-f">Measured eight weeks after the AI mode shipped.</p>
+      </div>
+
+      <div class="wlk" id="hw" style="scroll-margin-top: 24px">
+        <div class="wlk-h">
+          <h2>How it works</h2>
+          <a class="btn" href="prototype.html" data-proto>Try it in the prototype</a>
+        </div>
+        <div class="steps" id="how"></div>
+        <div class="panel stage">
+          <fleetly-app class="ph" id="howImg" shot="setup"></fleetly-app>
+          <div aria-live="polite">
+            <h3 id="howT"></h3>
+            <p id="howP"></p>
+          </div>
+        </div>
+      </div>
+
+      <nav class="jump" aria-label="Chapters"></nav>
+      <div class="body">
+        <aside class="idx" aria-label="Sections"></aside>
+        <main>
+          <div class="chap" data-ch="Discover">
+            <h2>Discover</h2>
+            <p>What owners do all day, and where the old screen lets them down.</p>
+            <div class="art" aria-hidden="true"><fleetly-app shot="classic" aria-hidden="true"></fleetly-app></div>
+          </div>
+          <section id="context">
+            <h2>Context: a mature product nobody had time to read</h2>
+            <p>
+              Fleet is an established telematics platform. Owners use it to track vehicle status, trips, fuel, geofences
+              and service across fleets that can run into the hundreds. The Track tab alone shows live counts, a health
+              chart and a service report at once.
+            </p>
+            <div class="split">
+              <p class="big">One person answers for every vehicle in the yard.</p>
+              <img
+                src="images/fleet-yard.webp"
+                alt="Illustration of a fleet owner checking a phone above a depot full of trucks"
+              />
+            </div>
+            <div class="brief">
+              <h3>The brief</h3>
+              <p style="font-size: 21px; color: #111">“Add an AI assistant to the fleet app.”</p>
+              <p style="margin-top: 8px">
+                Competitors were shipping chatbots and leadership wanted parity. The risk was a search box bolted onto a
+                dashboard nobody had time to read in the first place.
+              </p>
+            </div>
+            <div class="g c2">
+              <div class="box">
+                <h4>What I knew</h4>
+                Owners open the app about eight times a day, mostly to check again. One decision can take five tabs.
+              </div>
+              <div class="box" style="border-style: dashed">
+                <h4>What the brief assumed</h4>
+                That asking was the hard part, and that people would trust what an AI told them.
+              </div>
+            </div>
+            <p>I treated both assumptions as things to test, not facts to build on. Neither held up.</p>
+          </section>
+
+          <section id="cost">
+            <h2>The cost of looking for an answer</h2>
+            <div class="cost">
+              <div class="lead40">
+                <div class="num">40%</div>
+                <p>of a manager’s operational time goes on retrieving data</p>
+              </div>
+              <dl>
+                <div>
+                  <dt class="num">4</dt>
+                  <dd>screens to answer one simple question</dd>
+                </div>
+                <div>
+                  <dt class="num">80+</dt>
+                  <dd>vehicles for one manager to track</dd>
+                </div>
+                <div>
+                  <dt class="num">6</dt>
+                  <dd>manual steps to find overdue services</dd>
+                </div>
+              </dl>
+            </div>
+            <div class="flow">
+              <div class="r">
+                <strong>Before</strong>
+                <div class="n">Open Fleet</div>
+                →
+                <div class="n">Track tab</div>
+                →
+                <div class="n x">Service report</div>
+                →
+                <div class="n x">Filter by date</div>
+                →
+                <div class="n x">Open each vehicle</div>
+                →
+                <div class="n">Note it down</div>
+              </div>
+              <div class="r">
+                <strong>After</strong>
+                <div class="n">Open Fleetly</div>
+                →
+                <div class="n v">“11 overdue”</div>
+                →
+                <div class="n v">See the list</div>
+                →
+                <div class="n">Book service</div>
+                <div style="flex: 1.9"></div>
+              </div>
+            </div>
+            <p class="small">
+              Task analysis for one question: “Are any vehicles overdue for service?”
+              <span
+                >The step names are reconstructed. Pink marks the steps where the owner does the computer’s work.</span
+              >
+            </p>
+          </section>
+
+          <section id="audit">
+            <h2>UX audit: six reasons the old screen didn’t answer</h2>
+            <p>
+              I reviewed the Track tab against Nielsen’s usability heuristics and rated each issue from 0 (not a
+              problem) to 4 (must fix). They step through as you scroll.
+            </p>
+            <div id="audP" class="audP">
+              <div class="steps" id="audB"></div>
+              <div class="panel" style="justify-content: start">
+                <div class="audit">
+                  <div id="old">
+                    <fleetly-app shot="classic" aria-label="Classic Track screen"></fleetly-app>
+                    <div class="spot" id="spot"><b></b></div>
+                  </div>
+                  <div id="audT" aria-live="polite"></div>
+                </div>
+              </div>
+            </div>
+            <p class="small">The classic Track screen from the design file, with sample data.</p>
+          </section>
+
+          <section id="research">
+            <h2>Research: what people say against what they do</h2>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Method</th>
+                  <th>Sample</th>
+                  <th>Why this method</th>
+                  <th>What it showed</th>
+                </tr>
+                <tr>
+                  <td>Session replays</td>
+                  <td>42 sessions over two weeks</td>
+                  <td>Shows behaviour people don’t think to mention</td>
+                  <td>The average check touched 3.7 screens and ended without an action.</td>
+                </tr>
+                <tr>
+                  <td>Contextual interviews</td>
+                  <td>9 people: owners, supervisors, one ops manager</td>
+                  <td>Shows the reason behind the behaviour, where it happens</td>
+                  <td>Everyone described the same three questions in different words.</td>
+                </tr>
+                <tr>
+                  <td>Competitive benchmark</td>
+                  <td>4 platforms, 9 capabilities</td>
+                  <td>Separates a real gap from a missing feature</td>
+                  <td>None offered a chat-based way to ask, with actions on the answer.</td>
+                </tr>
+              </table>
+            </div>
+            <h3 class="sub">What came up in nine interviews</h3>
+            <div class="box">
+              <div class="bar"><span>Asked the same three questions</span><i style="--w: 100%"></i><b>9/9</b></div>
+              <div class="bar">
+                <span>Distrusted “AI numbers”</span><i style="--w: 33.3%; --c: #f0a79e"></i><b>3/9</b>
+              </div>
+              <div class="bar"><span>Asked for a chart</span><i style="--w: 0%"></i><b>0/9</b></div>
+            </div>
+            <h3 class="sub">Pain points</h3>
+            <div class="g c3 notes">
+              <div>Checks all day, still can’t say which trucks are losing money</div>
+              <div>Reopens the same view to feel reassured, not to decide</div>
+              <div>Needs one fact while standing in a depot. A chart is an office luxury</div>
+              <div>Won’t act on a number that can’t be traced</div>
+              <div>Worried an AI “black box” will get them blamed</div>
+              <div>Four screens to answer one simple question</div>
+            </div>
+            <h3 class="sub">Three insights that changed the design</h3>
+            <div class="g c3 ins">
+              <article>
+                <svg viewBox="0 0 280 210" aria-hidden="true">
+                  <rect x="28" y="66" width="44" height="72" rx="8" fill="#fff" stroke="#c9bffb" stroke-width="1.5" />
+                  <rect x="36" y="78" width="28" height="6" rx="3" fill="#c9bffb" />
+                  <rect x="36" y="90" width="20" height="6" rx="3" fill="#e4defd" />
+                  <rect x="36" y="102" width="28" height="24" rx="4" fill="#ece8fe" />
+                  <rect x="88" y="66" width="44" height="72" rx="8" fill="#fff" stroke="#c9bffb" stroke-width="1.5" />
+                  <rect x="96" y="78" width="28" height="6" rx="3" fill="#c9bffb" />
+                  <rect x="96" y="90" width="20" height="6" rx="3" fill="#e4defd" />
+                  <rect x="96" y="102" width="28" height="24" rx="4" fill="#ece8fe" />
+                  <rect x="148" y="66" width="44" height="72" rx="8" fill="#fff" stroke="#c9bffb" stroke-width="1.5" />
+                  <rect x="156" y="78" width="28" height="6" rx="3" fill="#c9bffb" />
+                  <rect x="156" y="90" width="20" height="6" rx="3" fill="#e4defd" />
+                  <rect x="156" y="102" width="28" height="24" rx="4" fill="#ece8fe" />
+                  <rect x="208" y="66" width="44" height="72" rx="8" fill="#fff" stroke="#c9bffb" stroke-width="1.5" />
+                  <rect x="216" y="78" width="28" height="6" rx="3" fill="#c9bffb" />
+                  <rect x="216" y="90" width="20" height="6" rx="3" fill="#e4defd" />
+                  <rect x="216" y="102" width="28" height="24" rx="4" fill="#ece8fe" />
+                  <path d="M72 102h14M132 102h14M192 102h14" stroke="#5b3df5" stroke-width="2" stroke-linecap="round" />
+                  <path
+                    d="M230 148v10a14 14 0 01-14 14H64a14 14 0 01-14-14v-8m-6 6l6-7 6 7"
+                    fill="none"
+                    stroke="#5b3df5"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <rect x="86" y="160" width="108" height="24" rx="12" fill="#5b3df5" />
+                  <text
+                    x="140"
+                    y="176.500"
+                    text-anchor="middle"
+                    font-size="13"
+                    fill="#fff"
+                    font-family="Instrument Sans,system-ui,sans-serif"
+                    font-weight="600"
+                  >
+                    Check again
+                  </text>
+                  <text
+                    x="140"
+                    y="44"
+                    text-anchor="middle"
+                    font-size="15"
+                    fill="#111"
+                    font-family="Instrument Sans,system-ui,sans-serif"
+                    font-weight="600"
+                  >
+                    3.7 screens, 0 decisions
+                  </text>
+                </svg>
+                <h3>People check, but they don’t decide</h3>
+                <p>They reopened the same view to feel reassured, and left without an action.</p>
+                <p class="so"><b>So I decided to</b>end every answer with a next step.</p>
+              </article>
+              <article>
+                <svg viewBox="0 0 280 210" aria-hidden="true">
+                  <rect x="22" y="34" width="58" height="13" rx="6.5" fill="#fff" stroke="#c9bffb" stroke-width="1.5" />
+                  <path d="M84 40.5C110 40.5 106 56 134 56" fill="none" stroke="#b9adff" stroke-width="1.5" />
+                  <rect x="22" y="56" width="42" height="13" rx="6.5" fill="#fff" stroke="#c9bffb" stroke-width="1.5" />
+                  <path d="M68 62.5C110 62.5 106 56 134 56" fill="none" stroke="#b9adff" stroke-width="1.5" />
+                  <rect x="22" y="78" width="66" height="13" rx="6.5" fill="#fff" stroke="#c9bffb" stroke-width="1.5" />
+                  <path d="M92 84.5C110 84.5 106 56 134 56" fill="none" stroke="#b9adff" stroke-width="1.5" />
+                  <rect
+                    x="22"
+                    y="100"
+                    width="50"
+                    height="13"
+                    rx="6.5"
+                    fill="#fff"
+                    stroke="#c9bffb"
+                    stroke-width="1.5"
+                  />
+                  <path d="M76 106.5C110 106.5 106 105 134 105" fill="none" stroke="#b9adff" stroke-width="1.5" />
+                  <rect
+                    x="22"
+                    y="122"
+                    width="62"
+                    height="13"
+                    rx="6.5"
+                    fill="#fff"
+                    stroke="#c9bffb"
+                    stroke-width="1.5"
+                  />
+                  <path d="M88 128.5C110 128.5 106 105 134 105" fill="none" stroke="#b9adff" stroke-width="1.5" />
+                  <rect
+                    x="22"
+                    y="144"
+                    width="44"
+                    height="13"
+                    rx="6.5"
+                    fill="#fff"
+                    stroke="#c9bffb"
+                    stroke-width="1.5"
+                  />
+                  <path d="M70 150.5C110 150.5 106 154 134 154" fill="none" stroke="#b9adff" stroke-width="1.5" />
+                  <rect
+                    x="22"
+                    y="166"
+                    width="56"
+                    height="13"
+                    rx="6.5"
+                    fill="#fff"
+                    stroke="#c9bffb"
+                    stroke-width="1.5"
+                  />
+                  <path d="M82 172.5C110 172.5 106 154 134 154" fill="none" stroke="#b9adff" stroke-width="1.5" />
+                  <rect x="136" y="39" width="126" height="34" rx="17" fill="#5b3df5" />
+                  <text
+                    x="199"
+                    y="61"
+                    text-anchor="middle"
+                    font-size="14"
+                    fill="#fff"
+                    font-family="Instrument Sans,system-ui,sans-serif"
+                    font-weight="600"
+                  >
+                    Is it normal?
+                  </text>
+                  <rect x="136" y="88" width="126" height="34" rx="17" fill="#5b3df5" />
+                  <text
+                    x="199"
+                    y="110"
+                    text-anchor="middle"
+                    font-size="14"
+                    fill="#fff"
+                    font-family="Instrument Sans,system-ui,sans-serif"
+                    font-weight="600"
+                  >
+                    What changed?
+                  </text>
+                  <rect x="136" y="137" width="126" height="34" rx="17" fill="#5b3df5" />
+                  <text
+                    x="199"
+                    y="159"
+                    text-anchor="middle"
+                    font-size="14"
+                    fill="#fff"
+                    font-family="Instrument Sans,system-ui,sans-serif"
+                    font-weight="600"
+                  >
+                    What do I fix?
+                  </text>
+                </svg>
+                <h3>Dozens of phrasings, three questions</h3>
+                <p>The AI didn’t need to understand everything. It needed to do three jobs well.</p>
+                <p class="so"><b>So I decided to</b>build around three question types.</p>
+              </article>
+              <article>
+                <svg viewBox="0 0 280 210" aria-hidden="true">
+                  <g fill="#5b3df5">
+                    <circle cx="44" cy="62" r="10" />
+                    <path d="M27 95a17 17 0 0134 0z" />
+                  </g>
+                  <g fill="#5b3df5">
+                    <circle cx="92" cy="62" r="10" />
+                    <path d="M75 95a17 17 0 0134 0z" />
+                  </g>
+                  <g fill="#5b3df5">
+                    <circle cx="140" cy="62" r="10" />
+                    <path d="M123 95a17 17 0 0134 0z" />
+                  </g>
+                  <g fill="#cfc6fc">
+                    <circle cx="188" cy="62" r="10" />
+                    <path d="M171 95a17 17 0 0134 0z" />
+                  </g>
+                  <g fill="#cfc6fc">
+                    <circle cx="236" cy="62" r="10" />
+                    <path d="M219 95a17 17 0 0134 0z" />
+                  </g>
+                  <g fill="#cfc6fc">
+                    <circle cx="68" cy="122" r="10" />
+                    <path d="M51 155a17 17 0 0134 0z" />
+                  </g>
+                  <g fill="#cfc6fc">
+                    <circle cx="116" cy="122" r="10" />
+                    <path d="M99 155a17 17 0 0134 0z" />
+                  </g>
+                  <g fill="#cfc6fc">
+                    <circle cx="164" cy="122" r="10" />
+                    <path d="M147 155a17 17 0 0134 0z" />
+                  </g>
+                  <g fill="#cfc6fc">
+                    <circle cx="212" cy="122" r="10" />
+                    <path d="M195 155a17 17 0 0134 0z" />
+                  </g>
+                  <text
+                    x="140"
+                    y="188"
+                    text-anchor="middle"
+                    font-size="15"
+                    fill="#111"
+                    font-family="Instrument Sans,system-ui,sans-serif"
+                    font-weight="600"
+                  >
+                    3 of 9 trusted it less
+                  </text>
+                </svg>
+                <h3>A confident answer can lower trust</h3>
+                <p>With no visible source, a confident answer made three people less likely to act.</p>
+                <p class="so"><b>So I decided to</b>show the evidence with every answer.</p>
+              </article>
+            </div>
+            <div class="box">
+              <h4>Limits of this research</h4>
+              Nine interviews are enough to find patterns, not to size them. All nine people already used Fleet, so new
+              customers are not represented. That is why the open questions below are framed as tests.
+            </div>
+          </section>
+
+          <section id="users">
+            <h2>Users: one job, seen from three seats</h2>
+            <div class="g c3">
+              <div class="box persona">
+                <img src="images/person-rahul.webp" alt="Bearded man smiling, holding a coffee" />
+                <div>
+                  <h4>Rahul Menon</h4>
+                  Fleet owner, 112 vehicles
+                </div>
+                <q>I don’t want more graphs. I want to know what to fix before Monday.</q>
+                <dl>
+                  <dt>Feels</dt>
+                  <dd>Quiet dread of the numbers out of sight</dd>
+                  <dt>Pain</dt>
+                  <dd>In the app all day, still can’t say which trucks are losing money</dd>
+                  <dt>Job to be done</dt>
+                  <dd>
+                    When I open the app, I want to see what broke pattern, so I can fix it before it costs me the week.
+                  </dd>
+                  <dt>Design response</dt>
+                  <dd>Surface the one vehicle that is off, not 112 healthy rows</dd>
+                </dl>
+              </div>
+              <div class="box persona">
+                <img src="images/person-sana.webp" alt="Woman outdoors reading her phone" />
+                <div>
+                  <h4>Sana Kapoor</h4>
+                  Dispatcher, usually on the yard
+                </div>
+                <q>Just tell me if GJ08 refuelled or not. I’m on the road.</q>
+                <dl>
+                  <dt>Feels</dt>
+                  <dd>Always mid-crisis, thumbs faster than patience</dd>
+                  <dt>Pain</dt>
+                  <dd>Needs one fact while standing in a depot</dd>
+                  <dt>Job to be done</dt>
+                  <dd>When I’m in the yard, I want one fact, so I can make the call and move on.</dd>
+                  <dt>Design response</dt>
+                  <dd>One-handed answers with the verdict in the first line</dd>
+                </dl>
+              </div>
+              <div class="box persona">
+                <img src="images/person-imran.webp" alt="Older man with a white beard, arms folded" />
+                <div>
+                  <h4>Imran Sheikh</h4>
+                  Operations manager, 24 years in
+                </div>
+                <q>Show me the raw table. I’ll decide.</q>
+                <dl>
+                  <dt>Feels</dt>
+                  <dd>Guarded, and proud of their own numbers</dd>
+                  <dt>Pain</dt>
+                  <dd>Won’t act on a number without a source</dd>
+                  <dt>Job to be done</dt>
+                  <dd>When I’m given a number, I want to trace it, so I don’t get blamed for a black box.</dd>
+                  <dt>Design response</dt>
+                  <dd>Evidence with every answer, and the classic app one swipe away</dd>
+                </dl>
+              </div>
+            </div>
+            <p class="small">Photos are stock models (CC0, StockSnap), not the people I interviewed.</p>
+            <p class="aside">
+              Rahul wants depth, Sana wants brevity, Imran wants proof.
+              <span>The whole design is the negotiation between them.</span>
+            </p>
+          </section>
+
+          <div class="chap" data-ch="Define">
+            <h2>Define</h2>
+            <p>Which problem to solve, and which ideas to leave out.</p>
+            <div class="art" aria-hidden="true">
+              <img src="images/person-rahul.webp" alt="" /><img src="images/person-sana.webp" alt="" /><img
+                src="images/person-imran.webp"
+                alt=""
+              />
+            </div>
+          </div>
+          <section id="market">
+            <h2>Competitive audit: built to store data, not deliver it</h2>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Capability</th>
+                  <th>Verizon Connect</th>
+                  <th>Samsara</th>
+                  <th>Geotab</th>
+                  <th>Fleetio</th>
+                  <th>Fleetly</th>
+                </tr>
+                <tr>
+                  <td>Ask in plain language</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td class="y">Yes</td>
+                </tr>
+                <tr>
+                  <td>Chat always within reach</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td class="y">Yes</td>
+                </tr>
+                <tr>
+                  <td>Focus areas set at onboarding</td>
+                  <td>No</td>
+                  <td>Partial</td>
+                  <td>Partial</td>
+                  <td>No</td>
+                  <td class="y">Yes</td>
+                </tr>
+                <tr>
+                  <td>Preferences editable later</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td class="y">Yes</td>
+                </tr>
+                <tr>
+                  <td>Copy an insight</td>
+                  <td>Partial</td>
+                  <td>Partial</td>
+                  <td>Yes</td>
+                  <td>Partial</td>
+                  <td class="y">Yes</td>
+                </tr>
+                <tr>
+                  <td>Pin or save an answer</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td class="y">Yes</td>
+                </tr>
+                <tr>
+                  <td>Turn an answer into a graph</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td class="y">Yes</td>
+                </tr>
+                <tr>
+                  <td>Native integration</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                  <td>Yes</td>
+                  <td class="y">Yes</td>
+                </tr>
+                <tr>
+                  <td>Return to the classic view anytime</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td>No</td>
+                  <td class="y">Yes</td>
+                </tr>
+              </table>
+            </div>
+            <p class="small">
+              As benchmarked during the sprint. Partial means static reports or manual export only.
+              <span
+                >The market has moved since: Geotab Ace and Samsara Assistant now answer plain-language questions
+                too.</span
+              >
+            </p>
+            <p>
+              Everyone captured data richly. None of the four handed it over as an answer, in context, with something to
+              do next. That was the gap.
+            </p>
+          </section>
+
+          <section id="strategy">
+            <h2>Strategy: a briefing, not a chatbot</h2>
+            <div class="g c2">
+              <div class="brief" style="background: var(--rose)">
+                <h4>The brief as given</h4>
+                <p style="font-size: 20px; line-height: 1.45; color: #111; margin-top: 6px">
+                  “Add an AI chatbot so users can query their fleet data.”
+                </p>
+              </div>
+              <div class="brief" style="background: var(--grn)">
+                <h4>The real problem</h4>
+                <p style="font-size: 20px; line-height: 1.45; color: #111; margin-top: 6px">
+                  Owners were short on judgement at a glance: what changed, and what to do while it still matters.
+                </p>
+              </div>
+            </div>
+            <p class="aside">
+              A chatbot lets you ask a dashboard. The job was to build something that <em>answers before you ask.</em>
+            </p>
+            <div class="g c3">
+              <div class="box">
+                <h4>Vision</h4>
+                An owner starts the day knowing the one thing to fix.
+              </div>
+              <div class="box">
+                <h4>Core bet</h4>
+                If the app speaks first and shows its working, people will act on it instead of checking it.
+              </div>
+              <div class="box">
+                <h4>What it won’t do</h4>
+                Replace the classic app, answer without a source, or need a new tab in the navigation.
+              </div>
+            </div>
+            <h3 class="sub">Design principles</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Principle</th>
+                  <th>In practice</th>
+                  <th>For whom</th>
+                </tr>
+                <tr>
+                  <td>Verdict first</td>
+                  <td>The first line is the answer</td>
+                  <td>Sana</td>
+                </tr>
+                <tr>
+                  <td>Exceptions over inventory</td>
+                  <td>One vehicle coloured, everything normal quiet</td>
+                  <td>Rahul</td>
+                </tr>
+                <tr>
+                  <td>Always show the working</td>
+                  <td>The source table sits under every answer</td>
+                  <td>Imran</td>
+                </tr>
+                <tr>
+                  <td>Easy to leave</td>
+                  <td>The classic app is one swipe away</td>
+                  <td>All three</td>
+                </tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="priority">
+            <h2>Prioritisation: eight ideas, four shipped first</h2>
+            <p>
+              I mapped each pain point to an idea and placed it by operational impact and integration effort. The
+              high-impact, low-effort group became the MVP.
+            </p>
+            <div class="panel" style="justify-content: start">
+              <svg
+                viewBox="0 0 400 370"
+                style="width: 400px; max-width: 100%; flex: 0 0 auto"
+                role="img"
+                aria-label="Impact and effort matrix. Ideas 1 to 4 are high impact and low effort."
+              >
+                <rect x="1" y="1" width="398" height="338" fill="#fff" stroke="#111" stroke-width="1.5" />
+                <rect x="200" y="140" width="199" height="199" fill="#d9d1fd" />
+                <path d="M200 1V339M1 140H399" stroke="#999" />
+                <g font-family="Instrument Sans" font-size="15" font-weight="600" fill="#111">
+                  <text x="12" y="24">More effort</text>
+                  <text x="388" y="362" text-anchor="end">More impact</text>
+                  <g text-anchor="middle">
+                    <g fill="#5b3df5">
+                      <circle cx="350" cy="214" r="18" />
+                      <circle cx="322" cy="166" r="18" />
+                      <circle cx="276" cy="262" r="18" />
+                      <circle cx="229" cy="196" r="18" />
+                    </g>
+                    <g fill="#fff" stroke="#111" stroke-width="1.5">
+                      <circle cx="156" cy="262" r="18" />
+                      <circle cx="136" cy="172" r="18" />
+                      <circle cx="222" cy="82" r="18" />
+                      <circle cx="170" cy="50" r="18" />
+                    </g>
+                    <g fill="#fff">
+                      <text x="350" y="219">1</text>
+                      <text x="322" y="171">2</text>
+                      <text x="276" y="267">3</text>
+                      <text x="229" y="201">4</text>
+                    </g>
+                    <text x="156" y="267">5</text>
+                    <text x="136" y="177">6</text>
+                    <text x="222" y="87">7</text>
+                    <text x="170" y="55">8</text>
+                  </g>
+                </g>
+              </svg>
+              <div>
+                <h4>Purple shipped in the MVP</h4>
+                <p style="font-size: 16px">
+                  Cards, chat, personalisation and graphs. Together they cover all three questions. Anything that only
+                  made answers easier to store could wait.
+                </p>
+              </div>
+            </div>
+            <h3 class="sub">RICE check <span class="as">Estimated scores</span></h3>
+            <p>
+              The matrix is a quick sort. RICE is the second opinion: reach × impact × confidence ÷ effort. The scores
+              are estimates, and the four MVP ideas still come out on top.
+            </p>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Idea</th>
+                  <th>Reach (% of users)</th>
+                  <th>Impact (0.5–3)</th>
+                  <th>Confidence</th>
+                  <th>Effort (weeks)</th>
+                  <th>RICE</th>
+                  <th>When</th>
+                </tr>
+                <tr>
+                  <td>1. Proactive insight cards</td>
+                  <td>100</td>
+                  <td>3</td>
+                  <td>80%</td>
+                  <td>3</td>
+                  <td class="y">80</td>
+                  <td>MVP</td>
+                </tr>
+                <tr>
+                  <td>3. Insights tuned to your focus</td>
+                  <td>100</td>
+                  <td>2</td>
+                  <td>80%</td>
+                  <td>2</td>
+                  <td class="y">80</td>
+                  <td>MVP</td>
+                </tr>
+                <tr>
+                  <td>2. Fleet questions in chat</td>
+                  <td>80</td>
+                  <td>3</td>
+                  <td>80%</td>
+                  <td>3</td>
+                  <td class="y">64</td>
+                  <td>MVP</td>
+                </tr>
+                <tr>
+                  <td>4. Answers turned into graphs</td>
+                  <td>60</td>
+                  <td>2</td>
+                  <td>80%</td>
+                  <td>1.5</td>
+                  <td class="y">64</td>
+                  <td>MVP</td>
+                </tr>
+                <tr>
+                  <td>5. Copy, pin and like</td>
+                  <td>50</td>
+                  <td>1</td>
+                  <td>80%</td>
+                  <td>1</td>
+                  <td>40</td>
+                  <td>Later</td>
+                </tr>
+                <tr>
+                  <td>7. Alerts ranked by severity</td>
+                  <td>90</td>
+                  <td>2</td>
+                  <td>50%</td>
+                  <td>3</td>
+                  <td>30</td>
+                  <td>Later</td>
+                </tr>
+                <tr>
+                  <td>6. Library of pinned answers</td>
+                  <td>30</td>
+                  <td>1</td>
+                  <td>80%</td>
+                  <td>1.5</td>
+                  <td>16</td>
+                  <td>Later</td>
+                </tr>
+                <tr>
+                  <td>8. Plain-language filters</td>
+                  <td>40</td>
+                  <td>1</td>
+                  <td>80%</td>
+                  <td>2</td>
+                  <td>16</td>
+                  <td>Later</td>
+                </tr>
+              </table>
+            </div>
+          </section>
+
+          <div class="chap" data-ch="Design">
+            <h2>Design</h2>
+            <p>Four problems, the screens that answer them, and the reasons behind each choice.</p>
+            <div class="art" aria-hidden="true">
+              <fleetly-app shot="graph" aria-hidden="true"></fleetly-app
+              ><fleetly-app shot="feed" aria-hidden="true"></fleetly-app>
+            </div>
+          </div>
+          <section id="model">
+            <h2>Information architecture: two modes, one module</h2>
+            <p>
+              Fleetly lives inside Fleet. There is no new tab to learn. It splits into two views that work as a pair.
+            </p>
+            <div class="panel" style="display: grid; gap: 0; justify-content: stretch">
+              <div class="box" style="justify-self: center; text-align: center; padding: 12px 28px">
+                <b>Fleet app</b><br />No new tab
+              </div>
+              <div style="width: 2px; height: 26px; background: #111; justify-self: center"></div>
+              <div class="g c2" style="border-top: 2px solid #111; padding-top: 20px">
+                <div class="box">
+                  <h3>Insights feed</h3>
+                  <b>The fleet briefs you.</b>
+                  <p>
+                    Coded as critical, warning or information. Ranked by severity, not recency. Tuned by the focus areas
+                    you pick.
+                  </p>
+                </div>
+                <div class="box">
+                  <h3>AI chat</h3>
+                  <b>You brief the fleet.</b>
+                  <p>
+                    Plain language in, verdict out, evidence on tap. Copy it, pin it, save it or turn it into a graph.
+                  </p>
+                </div>
+              </div>
+            </div>
+            <h3 class="sub">The answer model</h3>
+            <p>
+              Three questions across six focus areas. This grid became the spec for both the model’s tasks and the feed.
+            </p>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Focus area</th>
+                  <th>Is it normal?</th>
+                  <th>What changed?</th>
+                  <th>What do I fix?</th>
+                </tr>
+                <tr>
+                  <td>Fuel efficiency</td>
+                  <td>Average 4.1 km/L, on target</td>
+                  <td>GJ08 down 34% this week</td>
+                  <td>Inspect injectors on 2 units</td>
+                </tr>
+                <tr>
+                  <td>Vehicle health</td>
+                  <td>60 good, 38 warning</td>
+                  <td>7 slipped to critical</td>
+                  <td>Book the 7 before trips</td>
+                </tr>
+                <tr>
+                  <td>Safety and maintenance</td>
+                  <td>28 not due</td>
+                  <td>11 now overdue</td>
+                  <td>Prioritise the 3 on active trips</td>
+                </tr>
+                <tr>
+                  <td>Driving behaviour</td>
+                  <td>0–1 harsh events a day</td>
+                  <td>2 harsh-braking events</td>
+                  <td>Flag the driver for coaching</td>
+                </tr>
+                <tr>
+                  <td>Utilisation</td>
+                  <td>55 moving, 45 idling</td>
+                  <td>Idling up 12% on last week</td>
+                  <td>Re-route 4 idle vehicles</td>
+                </tr>
+                <tr>
+                  <td>Live location</td>
+                  <td>All within geofence</td>
+                  <td>5 geofence exits logged</td>
+                  <td>Confirm the exits with dispatch</td>
+                </tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="solution">
+            <h2>The solution, one problem at a time</h2>
+            <div class="prob">
+              <h3>Problem 1: owners don’t know what to ask</h3>
+              <p class="st">A blank prompt hands the dashboard’s problem straight back to the owner.</p>
+              <p>
+                So the AI mode opens on answers. Each card carries one verdict for a focus area the owner picked, and
+                the worst problem comes first.
+              </p>
+              <div class="panel s-violet mk-hand">
+                <div class="shell hand">
+                  <fleetly-app
+                    bare
+                    shot="feed"
+                    aria-label="A hand holding a phone with the Fleet Insights feed open"
+                  ></fleetly-app
+                  ><img src="images/mock-hand.webp" alt="" />
+                </div>
+                <div class="vars">
+                  <div class="ui">
+                    <header>Vehicle health<span class="tag crit">Critical</span></header>
+                    7 vehicles slipped to critical. Book them before trips.
+                  </div>
+                  <div class="ui">
+                    <header>Fuel efficiency<span class="tag warn">Warning</span></header>
+                    GJ08 is down 34% this week. Inspect the injectors.
+                  </div>
+                  <div class="ui">
+                    <header>Fleet average<span class="tag ok">On target</span></header>
+                    4.1 km/L across the fleet.
+                  </div>
+                  <p class="small">
+                    Every card carries a status in words, so colour is never the only signal.
+                    <span
+                      >Tap a status in the prototype to see the reason and jump to the classic screen behind it.</span
+                    >
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="prob">
+              <h3>Problem 2: typing a question is work</h3>
+              <p class="st">Nobody typed a paragraph. Every query had three slots.</p>
+              <p>
+                That pattern became the input design. Suggested and trending prompts fill the slots. If a plate number
+                is wrong, you tap your own message and edit it.
+              </p>
+              <figure class="desk">
+                <div>
+                  <div class="shell">
+                    <fleetly-app
+                      bare
+                      shot="home"
+                      aria-label="Two hands holding a phone at a desk, with Fleetly home and its suggested questions"
+                    ></fleetly-app
+                    ><img src="images/mock-desk.webp" alt="" />
+                  </div>
+                </div>
+                <figcaption>
+                  <div class="slots">
+                    <span><small>Vehicle</small>GJ08AU0000</span><span><small>Metric</small>refuelling</span
+                    ><span><small>Time</small>December</span>
+                  </div>
+                  <p>
+                    “How much refuelling was done for vehicle GJ08AU0000 in December?” The model only has to fill three
+                    blanks, and so does the owner.
+                  </p>
+                </figcaption>
+              </figure>
+            </div>
+            <div class="prob">
+              <h3>Problem 3: people don’t believe “AI numbers”</h3>
+              <p class="st">Every answer has to carry its own evidence.</p>
+              <p>
+                The verdict takes one line. The source rows open on tap. A thumb rates the answer, and every action can
+                be undone.
+              </p>
+              <div class="panel s-navy mk-pair">
+                <div class="pair">
+                  <fleetly-app shot="table" aria-label="The same answer as a table"></fleetly-app
+                  ><fleetly-app shot="graph" aria-label="Answer with a fuel graph and rating buttons"></fleetly-app>
+                </div>
+                <div class="vars">
+                  <div class="ui" id="evi">
+                    <b>GJ08AU0000 is 34% below fleet average this week.</b>2 harsh-braking events flagged.
+                    <details style="margin-top: 10px">
+                      <summary
+                        class="nudge"
+                        style="border-radius: 8px; cursor: pointer; font-weight: 600; color: var(--v); padding: 8px 0"
+                      >
+                        Show the evidence
+                      </summary>
+                      <table style="font-size: 15px">
+                        <tr>
+                          <th>Date</th>
+                          <th>km/L</th>
+                        </tr>
+                        <tr>
+                          <td>Dec 01</td>
+                          <td>0.0</td>
+                        </tr>
+                        <tr>
+                          <td>Dec 02</td>
+                          <td>4.0</td>
+                        </tr>
+                        <tr>
+                          <td>Dec 03</td>
+                          <td>6.0</td>
+                        </tr>
+                        <tr>
+                          <td>Dec 04</td>
+                          <td>4.0</td>
+                        </tr>
+                      </table>
+                    </details>
+                  </div>
+                  <p class="small">Tap “Show the evidence”, as Imran would.</p>
+                </div>
+              </div>
+            </div>
+            <div class="prob">
+              <h3>Problem 4: nobody bets their working day on a new mode</h3>
+              <p class="st">The classic app stays exactly where it was, one swipe away.</p>
+              <p>Swipe left for the AI mode, right for the dashboard.</p>
+              <p class="play"><b>Try it</b><span>Drag the slider to compare them.</span></p>
+              <div class="panel">
+                <div style="display: grid; gap: 12px; justify-items: center">
+                  <div class="ba" id="ba" style="--p: 50%">
+                    <fleetly-app class="oldc" shot="classic" aria-label="Classic Track screen"></fleetly-app
+                    ><fleetly-app class="new" shot="feed" aria-label="The new insights feed"></fleetly-app>
+                    <div class="ln"></div>
+                  </div>
+                  <input
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50"
+                    style="max-width: 300px"
+                    aria-label="Compare the classic view with Fleetly"
+                    id="baR"
+                  />
+                </div>
+                <div class="vars">
+                  <div class="box">
+                    <h4>Classic</h4>
+                    Everything at once. The owner works out what matters.
+                  </div>
+                  <div class="box" style="background: var(--vm)">
+                    <h4>Fleetly</h4>
+                    What matters first. Everything else is one swipe away.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <h3 class="sub">One visual for each kind of truth</h3>
+            <p>
+              Fleet already had plenty of charts. I gave each one a single job, so its shape tells you what kind of
+              answer you’re reading.
+            </p>
+            <div class="g c4 vis">
+              <div class="box">
+                <svg viewBox="0 0 160 110">
+                  <text x="0" y="72" font-size="46" font-weight="700" font-family="Instrument Sans" fill="#5b3df5">
+                    4.1
+                  </text>
+                  <text x="74" y="72" font-size="18" fill="#444">km/L</text>
+                </svg>
+                <h4>Single fact</h4>
+                A verdict on one line. For Sana.
+              </div>
+              <div class="box">
+                <svg viewBox="0 0 160 110" stroke="#111" fill="none">
+                  <rect x="1" y="12" width="156" height="86" rx="5" />
+                  <path d="M1 36h156M1 57h156M1 78h156M84 12v86" />
+                  <rect x="2" y="13" width="154" height="22" fill="#d9d1fd" stroke="none" />
+                </svg>
+                <h4>Evidence table</h4>
+                Proof on demand. For Imran.
+              </div>
+              <div class="box">
+                <svg viewBox="0 0 160 110">
+                  <g transform="translate(80 55) rotate(-90)" fill="none" stroke-width="15">
+                    <circle r="40" stroke="#3b9b63" />
+                    <circle r="40" stroke="#e0a32e" stroke-dasharray="91 160.3" stroke-dashoffset="-143.6" />
+                    <circle r="40" stroke="#c22f1f" stroke-dasharray="16.7 234.6" stroke-dashoffset="-234.6" />
+                  </g>
+                  <text x="80" y="63" text-anchor="middle" font-size="24" font-weight="700" fill="#111">105</text>
+                </svg>
+                <h4>Composition</h4>
+                60 good, 38 warning, 7 critical.
+              </div>
+              <div class="box">
+                <svg viewBox="0 0 160 110">
+                  <rect y="38" width="63" height="32" fill="#5b3df5" />
+                  <rect x="65" y="38" width="50" height="32" fill="#a899fa" />
+                  <rect x="117" y="38" width="20" height="32" fill="#8c8c8c" />
+                  <rect x="139" y="38" width="21" height="32" fill="#cfcfcf" />
+                </svg>
+                <h4>Split</h4>
+                Moving, idling, stopped, offline.
+              </div>
+            </div>
+            <h3 class="sub">Designed for the bad moments too</h3>
+            <p>
+              An AI feature waits, fails and gets interrupted. Each of those has its own screen, so the owner always
+              knows what is happening and what to do next.
+            </p>
+            <div class="panel mocks">
+              <figure>
+                <fleetly-app class="ph" shot="load" aria-label="Loader with a fuel pump filling up"></fleetly-app>
+                <figcaption><b>Waiting</b>A pump fills while Fleetly says which step it is on.</figcaption>
+              </figure>
+              <figure>
+                <fleetly-app class="ph" shot="stop" aria-label="Message saying the response was aborted"></fleetly-app>
+                <figcaption><b>Interrupted</b>Stop is one tap. The chat says so and stays usable.</figcaption>
+              </figure>
+              <figure>
+                <fleetly-app
+                  class="ph"
+                  shot="fail"
+                  aria-label="Insight card that could not load, with a retry button"
+                ></fleetly-app>
+                <figcaption><b>Failed</b>Only the broken card changes. Retry sits inside it.</figcaption>
+              </figure>
+            </div>
+            <h3 class="sub">Keeping answers, and changing your mind</h3>
+            <p>
+              A good answer shouldn’t need asking twice. Pin it and it moves to the home screen. Focus areas picked at
+              setup can be changed at any time.
+            </p>
+            <div class="panel mocks">
+              <figure>
+                <fleetly-app class="ph" shot="pinned" aria-label="Home screen with a pinned answer"></fleetly-app>
+                <figcaption><b>Pinned</b>The question becomes a card at the front of the feed.</figcaption>
+              </figure>
+              <figure>
+                <fleetly-app class="ph" shot="metric" aria-label="Feed cards as big numbers"></fleetly-app>
+                <figcaption>
+                  <b>Big numbers</b>One tap turns sentences into figures you can read at arm’s length.
+                </figcaption>
+              </figure>
+              <figure>
+                <fleetly-app class="ph" shot="prefs" aria-label="Preferences screen with focus areas"></fleetly-app>
+                <figcaption><b>Preferences</b>Remove an area or add one, then save.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <section id="tradeoff">
+            <h2>The trade-off: brevity against proof</h2>
+            <p>The faster an answer reads, the less it proves.</p>
+            <p class="play"><b>Try it</b><span>Move the slider to see what each version would have cost.</span></p>
+            <div class="panel" id="trW" style="display: grid; justify-content: stretch; gap: 20px">
+              <div
+                style="
+                  min-height: 300px;
+                  display: grid;
+                  gap: 18px;
+                  align-content: center;
+                  max-width: 480px;
+                  width: 100%;
+                  justify-self: center;
+                "
+              >
+                <div class="card" id="trC"></div>
+                <p id="trT" aria-live="polite"></p>
+              </div>
+              <div>
+                <input type="range" min="0" max="4" value="2" id="trR" aria-label="Brevity to proof" />
+                <div
+                  style="display: flex; justify-content: space-between; font-weight: 600; color: #111; font-size: 16px"
+                >
+                  <span>Brief</span><span>Shipped</span><span>Proven</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="flow">
+            <h2>User flow: a loop, not a funnel</h2>
+            <div class="tw" id="flowT">
+              <table>
+                <tr>
+                  <th>Step</th>
+                  <th>What the owner does</th>
+                  <th>Its behavioural job</th>
+                </tr>
+                <tr>
+                  <td>1. Enter the mode</td>
+                  <td>The “Ask Fleetly” pill turns into the orb. Swipe left to cross over.</td>
+                  <td>Low-risk opt-in</td>
+                </tr>
+                <tr>
+                  <td>2. Set your focus</td>
+                  <td>Pick at least three areas. “Select 3 more to continue” asks for just enough.</td>
+                  <td>Personalise the feed</td>
+                </tr>
+                <tr>
+                  <td>3. Land on insights</td>
+                  <td>The feed opens on answered cards for those areas.</td>
+                  <td>Answer proactively</td>
+                </tr>
+                <tr>
+                  <td>4. Ask in your words</td>
+                  <td>Type, or tap a suggested prompt.</td>
+                  <td>Lower the cost of a question</td>
+                </tr>
+                <tr>
+                  <td>5. Get verdict and evidence</td>
+                  <td>One line, a table on demand, a thumb to rate it.</td>
+                  <td>Build trust</td>
+                </tr>
+                <tr>
+                  <td>6. Act, then return</td>
+                  <td>Swipe back to book service, re-route or coach a driver.</td>
+                  <td>Close the loop</td>
+                </tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="decisions">
+            <h2>Design decisions</h2>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Decision</th>
+                  <th>Considered</th>
+                  <th>Shipped</th>
+                  <th>Why, and the principle behind it</th>
+                </tr>
+                <tr>
+                  <td>What opens first</td>
+                  <td>A chat box, as briefed</td>
+                  <td>A feed, with chat behind it</td>
+                  <td>Tapping a question is easier than composing one. <b>Recognition over recall.</b></td>
+                </tr>
+                <tr>
+                  <td>What stands out</td>
+                  <td>A sortable list of every vehicle</td>
+                  <td>The vehicle that broke pattern</td>
+                  <td>The item that differs is the one remembered. <b>Von Restorff effect.</b></td>
+                </tr>
+                <tr>
+                  <td>How much to show</td>
+                  <td>Chart and table every time</td>
+                  <td>One line that expands</td>
+                  <td>One component serves ten seconds or ten minutes. <b>Progressive disclosure.</b></td>
+                </tr>
+                <tr>
+                  <td>Where it lives</td>
+                  <td>Replace the Track tab</td>
+                  <td>A second mode, one swipe away</td>
+                  <td>The dashboard they know is unchanged. <b>Jakob’s law.</b></td>
+                </tr>
+                <tr>
+                  <td>How it waits</td>
+                  <td>A spinner</td>
+                  <td>A living orb and partial answers</td>
+                  <td>A quick first response keeps attention. <b>Doherty threshold.</b></td>
+                </tr>
+                <tr>
+                  <td>How it’s corrected</td>
+                  <td>Ask again from scratch</td>
+                  <td>Thumbs, Undo, editable questions</td>
+                  <td>Every mistake is cheap to fix. <b>Feedback loops.</b></td>
+                </tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="log">
+            <h2>Logbook: five doubts, and what each one changed</h2>
+            <p>
+              An AI in a fleet app has to survive the people who don’t believe in it. Here is the thread of doubts I
+              designed against. The words are mine, put together from nine interviews and sent by the three personas.
+            </p>
+            <div class="thr">
+              <article class="tn" data-i="type">
+                <div class="db">
+                  <img src="images/person-sana.webp" width="96" height="96" alt="" loading="lazy" />
+                  <div>
+                    <span>Sana, dispatcher</span>
+                    <h3>I’m standing in the yard. I’m not typing all that.</h3>
+                  </div>
+                  <span class="tk">Answered</span>
+                </div>
+                <div class="at">
+                  <p class="play">
+                    <b>Try it</b><span>Tap the keys to write the question. Or tap the card under it.</span>
+                  </p>
+                  <div class="msg" aria-hidden="true"></div>
+                  <div class="kb" role="group" aria-label="Keyboard"></div>
+                  <p class="or">or</p>
+                  <button type="button" class="ask1 nudge">How much fuel did GJ08AU0000 use in December?</button>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+                <dl class="rp">
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>The brief was right. My first version was a chat, and it opened on an empty question box.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      The interviews changed it. Every real question was a vehicle, a measure and a date, and writing
+                      even a short one takes dozens of taps.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>
+                      The usual questions come ready to tap, and the feed answers most of them before anyone asks.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>A model that has to understand three things well, and not everything a person could say.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="tn" data-i="true">
+                <div class="db">
+                  <img src="images/person-imran.webp" width="96" height="96" alt="" loading="lazy" />
+                  <div>
+                    <span>Imran, operations manager</span>
+                    <h3>It sounds very sure of itself. So does a wrong answer.</h3>
+                  </div>
+                  <span class="tk">Answered</span>
+                </div>
+                <div class="at">
+                  <p class="play">
+                    <b>Try it</b><span>One of these two answers is wrong. Tap the one you think it is.</span>
+                  </p>
+                  <div class="two"></div>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+                <dl class="rp">
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>A clear, confident sentence would earn trust.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      Three of the nine people I interviewed didn’t believe “AI numbers”, and they told me before seeing
+                      a single screen. Confidence with no source was a reason not to act.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>Every answer carries the rows it came from, one tap away.</dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>A way to check the model that anyone can use: open the rows and add them up.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="tn" data-i="glance">
+                <div class="db">
+                  <img src="images/person-sana.webp" width="96" height="96" alt="" loading="lazy" />
+                  <div>
+                    <span>Sana, dispatcher</span>
+                    <h3>Don’t show me a chart. Tell me which truck.</h3>
+                  </div>
+                  <span class="tk">Answered</span>
+                </div>
+                <div class="at">
+                  <p class="play">
+                    <b>Try it</b><span>You get one second to look. Then say which truck needs help.</span>
+                  </p>
+                  <div class="steps">
+                    <button type="button" class="nudge">Show me the chart</button
+                    ><button type="button">Show me the line</button>
+                  </div>
+                  <div class="glc" aria-live="polite"></div>
+                  <div class="pk" role="group" aria-label="Which truck needs help?"></div>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+                <dl class="rp">
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>A complete answer needs a chart and a table every time.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>None of the nine asked for a chart. They asked for a verdict.</dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>One line comes first. The chart or the table opens under it, for whoever wants more.</dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>One answer card to build, for the person in a hurry and the person with a doubt.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="tn" data-i="fix">
+                <div class="db">
+                  <img src="images/person-imran.webp" width="96" height="96" alt="" loading="lazy" />
+                  <div>
+                    <span>Imran, operations manager</span>
+                    <h3>If it gets it wrong, I’m the one who answers for it.</h3>
+                  </div>
+                  <span class="tk">Answered</span>
+                </div>
+                <div class="at">
+                  <p class="play">
+                    <b>Try it</b><span>You meant GJ11, not GJ08. Tap the plate in your message to fix it.</span>
+                  </p>
+                  <div class="cv"></div>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+                <dl class="rp">
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>The new mode could take the place of the Track tab.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>To some people the AI was a black box, and they would carry the blame for its mistakes.</dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>
+                      The old app stays as it was, one swipe away. A question can be edited, and a dismissed card can be
+                      brought back.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>A launch with a safe way out: switch it off, and nobody loses anything they had.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="tn" data-i="three">
+                <div class="db">
+                  <i class="orb" aria-hidden="true">R</i>
+                  <div>
+                    <span>Me</span>
+                    <h3>Is three focus areas the right number to ask for?</h3>
+                  </div>
+                  <span class="tk op">Still open</span>
+                </div>
+                <div class="at">
+                  <p class="play">
+                    <b>Try it</b><span>Pick what matters to you, one area at a time, and watch the feed.</span>
+                  </p>
+                  <div class="fa" role="group" aria-label="Focus areas"></div>
+                  <div class="fd" aria-hidden="true"></div>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+                <dl class="rp">
+                  <div>
+                    <dt>I believed</dt>
+                    <dd>Three areas give the feed enough to say on the first morning.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      Nothing has proved it. Setup also asks people to do some work before they have seen any value.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>I changed</dt>
+                    <dd>
+                      Nothing yet. I wrote down <a href="#experiments">the test that would settle it</a>, and the result
+                      that would prove me wrong.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>The team got</dt>
+                    <dd>An open question they can see, and a fair way to close it.</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+            <p class="big">Four of these doubts came from other people. The one I still can’t answer is my own.</p>
+          </section>
+
+          <div class="chap" data-ch="Prove">
+            <h2>Prove</h2>
+            <p>What was measured, what wasn’t, and the tests that would settle it.</p>
+            <div class="art" aria-hidden="true">
+              <svg viewBox="0 0 300 150" fill="none" stroke-linecap="round">
+                <path d="M170 14v122" stroke="#c9c5d8" stroke-dasharray="4 6" stroke-width="1.5" />
+                <path d="M102 50h122" stroke="#a9a3c4" stroke-width="5" stroke-dasharray="1 11" />
+                <circle cx="163" cy="50" r="10" fill="#fff" stroke="#8b84ab" stroke-width="4" />
+                <path d="M116 102h122" stroke="#5b3df5" stroke-width="5" stroke-dasharray="1 11" />
+                <circle cx="177" cy="102" r="10" fill="#fff" stroke="#5b3df5" stroke-width="4" />
+                <g font-family="Instrument Sans" font-size="17" font-weight="600" stroke="none" fill="#444">
+                  <text x="14" y="56">A</text>
+                  <text x="14" y="108">B</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+          <section id="evals">
+            <h2>AI quality: what “good” has to mean</h2>
+            <p>
+              A usable interface on top of a wrong answer is worse than no answer. These are the checks I would hold the
+              model to, before and after launch. <span class="as">Proposed bars</span>
+            </p>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Check</th>
+                  <th>How it’s tested</th>
+                  <th>Bar</th>
+                  <th>If it fails</th>
+                </tr>
+                <tr>
+                  <td>Answer matches the source</td>
+                  <td>200 fixed questions compared with the raw table</td>
+                  <td>98% or more</td>
+                  <td>Don’t ship that answer type</td>
+                </tr>
+                <tr>
+                  <td>Understands the question</td>
+                  <td>Vehicle, metric and time each read correctly</td>
+                  <td>95% or more</td>
+                  <td>Ask the owner to confirm the missing slot</td>
+                </tr>
+                <tr>
+                  <td>Admits what it doesn’t know</td>
+                  <td>40 questions the data can’t answer</td>
+                  <td>No invented numbers</td>
+                  <td>Say so and link to the classic view</td>
+                </tr>
+                <tr>
+                  <td>Right visual for the answer</td>
+                  <td>Two designers review 100 answers</td>
+                  <td>90% agreement</td>
+                  <td>Fall back to a single fact and a table</td>
+                </tr>
+                <tr>
+                  <td>First response</td>
+                  <td>Time until the orb reacts</td>
+                  <td>Under 400 ms</td>
+                  <td>Show partial text sooner</td>
+                </tr>
+                <tr>
+                  <td>Rated wrong</td>
+                  <td>Thumbs-down rate by answer type, weekly</td>
+                  <td>Under 5%</td>
+                  <td>Review the transcripts and fix the worst type first</td>
+                </tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="experiments">
+            <h2>Experiments: how I’d prove it, or prove myself wrong</h2>
+            <p>
+              Three questions were still open when the case closed: does trust hold at scale, do cards get read, and is
+              three focus areas the right floor?
+              <span>I turned them into A/B tests, and added a fourth for the biggest claim.</span>
+            </p>
+            <p>
+              <span class="as">Not run yet</span> Baselines and targets below are planning assumptions. None of them is
+              a result.
+            </p>
+            <div id="exps" style="display: grid; gap: 32px"></div>
+            <h3 class="sub">Sample size calculator</h3>
+            <p>Test plans fail when there aren’t enough users to see a difference.</p>
+            <p class="play"><b>Try it</b><span>Load a test, or drag the sliders to set your own numbers.</span></p>
+            <div class="steps" id="calcB"></div>
+            <div class="calc">
+              <div>
+                <label>Baseline rate <output id="o1"></output><input type="range" id="c1" min="5" max="95" /></label
+                ><label
+                  >Smallest change worth shipping <output id="o2"></output
+                  ><input type="range" id="c2" min="3" max="25" /></label
+                ><label
+                  >Eligible users a week <output id="o3"></output
+                  ><input type="range" id="c3" min="20" max="600" step="10" value="120"
+                /></label>
+              </div>
+              <div aria-live="polite">
+                <div class="num" id="cn"></div>
+                <p>users in each group</p>
+                <p id="cw" style="margin-top: 10px"></p>
+                <p class="small" style="margin-top: 10px">Two-sided test, 95% confidence, 80% power.</p>
+              </div>
+            </div>
+            <h3 class="sub">How I’d read the result</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Primary metric</th>
+                  <th>Guardrail</th>
+                  <th>What I’d do</th>
+                </tr>
+                <tr>
+                  <td>Improves</td>
+                  <td>Holds</td>
+                  <td>Ship it to everyone</td>
+                </tr>
+                <tr>
+                  <td>Improves</td>
+                  <td>Gets worse</td>
+                  <td>Don’t ship. Redesign the part that hurt trust, then test again</td>
+                </tr>
+                <tr>
+                  <td>No clear change</td>
+                  <td>Holds</td>
+                  <td>Keep whichever version is simpler to use</td>
+                </tr>
+                <tr>
+                  <td>Gets worse</td>
+                  <td>Either</td>
+                  <td>Roll back and go through the session replays</td>
+                </tr>
+              </table>
+            </div>
+            <div class="g c3">
+              <div class="box">
+                <h4>No early peeking</h4>
+                The end date is fixed before launch. A good-looking first week doesn’t end the test.
+              </div>
+              <div class="box">
+                <h4>Check the split</h4>
+                If a 50/50 split comes out uneven, something is broken and the result doesn’t count.
+              </div>
+              <div class="box">
+                <h4>Wait out the novelty</h4>
+                New things get tapped. I’d compare week one with the last week before believing a lift.
+              </div>
+            </div>
+          </section>
+
+          <section id="metrics">
+            <h2>Success metrics</h2>
+            <div class="tree">
+              <div class="ns s-yel">
+                <div>North Star: turns to an answer</div>
+                <div class="num dec">1.4</div>
+                <div style="font-size: 16px">
+                  Messages between opening AI mode and reaching a verdict. Lower is better.
+                </div>
+              </div>
+              <div class="stem"></div>
+              <div class="g c4">
+                <div class="box">
+                  <h4>Adoption</h4>
+                  Do people finish setup?
+                </div>
+                <div class="box">
+                  <h4>Task success</h4>
+                  Do they get the answer?
+                </div>
+                <div class="box">
+                  <h4>Trust</h4>
+                  Do they believe it?
+                </div>
+                <div class="box">
+                  <h4>Retention</h4>
+                  Do they come back?
+                </div>
+              </div>
+            </div>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Metric</th>
+                  <th>How it’s calculated</th>
+                  <th>Type</th>
+                  <th>Status</th>
+                </tr>
+                <tr>
+                  <td>Time on task</td>
+                  <td>Time to answer in Fleetly against the dashboard</td>
+                  <td>Task success</td>
+                  <td><span class="me">3× faster</span></td>
+                </tr>
+                <tr>
+                  <td>Weekly active users</td>
+                  <td>Users who open AI mode in a week ÷ all users with access</td>
+                  <td>Retention</td>
+                  <td><span class="me">58%</span></td>
+                </tr>
+                <tr>
+                  <td>Fuel spend</td>
+                  <td>Average spend after eight weeks against before</td>
+                  <td>Business</td>
+                  <td><span class="me">−31%</span></td>
+                </tr>
+                <tr>
+                  <td>Setup completion rate</td>
+                  <td>Users who reach the feed ÷ users who start setup</td>
+                  <td>Adoption</td>
+                  <td><span class="as">To track</span></td>
+                </tr>
+                <tr>
+                  <td>Card dwell and expand rate</td>
+                  <td>Cards opened ÷ cards seen, with time on each</td>
+                  <td>Engagement</td>
+                  <td><span class="as">To track</span></td>
+                </tr>
+                <tr>
+                  <td>Task success rate</td>
+                  <td>Questions that end in a verdict without a retry ÷ all questions</td>
+                  <td>Task success</td>
+                  <td><span class="as">To track</span></td>
+                </tr>
+                <tr>
+                  <td>Error recovery rate</td>
+                  <td>Edited questions that then succeed ÷ all edited questions</td>
+                  <td>Task success</td>
+                  <td><span class="as">To track</span></td>
+                </tr>
+                <tr>
+                  <td>Thumbs-down rate</td>
+                  <td>Answers rated down ÷ answers rated, by type</td>
+                  <td>Trust</td>
+                  <td><span class="as">To track</span></td>
+                </tr>
+                <tr>
+                  <td>Swipe-back-to-verify rate</td>
+                  <td>Answers followed by a check in the classic app ÷ all answers</td>
+                  <td>Guardrail</td>
+                  <td><span class="as">To track</span></td>
+                </tr>
+                <tr>
+                  <td>SUS score</td>
+                  <td>Ten-question System Usability Scale, out of 100. The industry average is 68</td>
+                  <td>Satisfaction</td>
+                  <td><span class="as">To track</span></td>
+                </tr>
+              </table>
+            </div>
+            <div class="box">
+              <h4>What −31% can’t tell us</h4>
+              It compares before with after. Fuel prices, routes and seasons also move in eight weeks, so some of that
+              drop may not belong to the design. Test 4 is there to find out how much does.
+            </div>
+            <h3 class="sub">Usability test plan <span class="as">Planned</span></h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Task</th>
+                  <th>Success looks like</th>
+                  <th>Target</th>
+                </tr>
+                <tr>
+                  <td>“Which truck should you worry about today?”</td>
+                  <td>Names the vehicle from the feed, without opening chat</td>
+                  <td>Under 10 seconds</td>
+                </tr>
+                <tr>
+                  <td>“Did GJ08 refuel this week?”</td>
+                  <td>Gets a one-line answer with one hand</td>
+                  <td>2 turns or fewer</td>
+                </tr>
+                <tr>
+                  <td>“Prove that number to your boss.”</td>
+                  <td>Opens the evidence unprompted</td>
+                  <td>4 of 5 people</td>
+                </tr>
+                <tr>
+                  <td>“You typed the wrong plate. Fix it.”</td>
+                  <td>Edits the message instead of retyping it</td>
+                  <td>4 of 5 people</td>
+                </tr>
+                <tr>
+                  <td>“Go back to the screen you know.”</td>
+                  <td>Swipes to classic without help</td>
+                  <td>5 of 5 people</td>
+                </tr>
+              </table>
+            </div>
+          </section>
+
+          <section id="next">
+            <h2>What comes next</h2>
+            <div class="g c3">
+              <div class="box" style="background: var(--grn)">
+                <h4>Now</h4>
+                Track trust: thumbs-down rate and swipe-backs. <span>Run test 3.</span>
+              </div>
+              <div class="box" style="background: var(--yel)">
+                <h4>Next</h4>
+                Copy, pin and like. Alerts ranked by severity. <span>Tests 1 and 2.</span>
+              </div>
+              <div class="box">
+                <h4>Later</h4>
+                A library of pinned answers and plain-language status filters.
+              </div>
+            </div>
+          </section>
+
+          <section id="reflection">
+            <h2>Reflection</h2>
+            <div class="slide s-violet">
+              <p class="say">
+                The win wasn’t a smarter chatbot. It was refusing to build a search box, and
+                <em>designing a briefing instead.</em>
+              </p>
+            </div>
+            <div class="g c3">
+              <div class="box">
+                <h4>The brief is a hypothesis</h4>
+                “Add a chatbot” was a solution. Tracing it back to the cause changed the product.
+              </div>
+              <div class="box">
+                <h4>Trust is a feature</h4>
+                Three sceptics out of nine is a loud signal. Next time I’d test for trust from the first interview.
+              </div>
+              <div class="box">
+                <h4>Plan the measurement early</h4>
+                I’d hold back a comparison group from day one, so the result speaks for itself.
+              </div>
+            </div>
+            <p>
+              Fleet told owners everything. Fleetly tells them the one thing that matters, and keeps the proof a swipe
+              away for the day they don’t believe it.
+            </p>
+            <div class="acts"><a class="btn k" href="prototype.html" data-proto>Use prototype</a></div>
+          </section>
+        </main>
+      </div>
+      <footer class="next">
+        <div class="wrap">
+          <h2>More case studies</h2>
+          <div class="nx-g">
+            <a class="nx nx-ke" href="../kestrel/index.html"><b>Kestrel</b><span class="q">Where is it stuck?</span></a
+            ><a class="nx nx-lynx" href="../lynx/index.html"
+              ><b>Lynx</b><span class="q">Is this car clear to move?</span></a
+            ><a class="nx nx-ap" href="../approach/index.html"
+              ><b>Approach</b><span class="q">What happens after Apply?</span></a
+            ><a class="nx nx-ib" href="../ibis/index.html"><b>Ibis</b><span class="q">Who has the file?</span></a
+            ><a class="nx nx-pg" href="../../playground/index.html"
+              ><b>Playground</b><span class="q">Seven small ones you can play with</span></a
+            >
+          </div>
+        </div>
+      </footer>
+    </div>
+    <a class="dock" id="dock" href="prototype.html" data-proto aria-label="Use prototype"
+      ><span>Prototype</span><fleetly-app shot="intro" aria-hidden="true"></fleetly-app
+    ></a>
+    <script src="../../shared/js/paths.js"></script>
+    <script src="../../shared/vendor/gsap.min.js"></script>
+    <script src="../../shared/js/scroll-effects.js"></script>
+    <script src="prototype.js"></script>
+    <script src="page.js"></script>
+    <script src="logbook.js"></script>
+    <script src="../../shared/js/vehicle-art.js"></script>
+    <script src="../../shared/js/next-project.js"></script>
+    <script src="../../shared/js/section-trail.js"></script>
+  </body>
+</html>

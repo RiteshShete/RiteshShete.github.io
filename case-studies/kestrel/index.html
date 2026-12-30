@@ -1,0 +1,1303 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Kestrel case study, Ritesh Shete</title>
+    <link rel="icon" href="../../shared/images/favicon.svg" />
+    <meta name="description" content="Kestrel case study: one map of five plants that shows where work is stuck." />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500&family=Roboto+Condensed:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../shared/css/scroll-effects.css" />
+    <link rel="stylesheet" href="../../shared/css/case-study.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="logbook.css" />
+    <link rel="stylesheet" href="../../shared/css/summary-cards.css" />
+    <link rel="stylesheet" href="../../shared/css/next-project.css" />
+    <link rel="stylesheet" href="../../shared/css/section-trail.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <nav class="top">
+          <a href="../../index.html" style="color: inherit; text-decoration: none"><b>Ritesh Shete</b></a>
+        </nav>
+        <h1>Where is it stuck?</h1>
+        <p class="lead">
+          Kestrel turns five truck plants’ worth of scattered scan data into one live picture. Any number on it opens
+          into the vehicles behind it.
+        </p>
+        <div class="acts" id="use">
+          <a class="btn k" href="prototype.html" data-proto>Use prototype</a
+          ><button type="button" class="btn" id="share" data-url="prototype.html">Copy prototype link</button>
+        </div>
+      </div>
+      <div class="view">
+        <img
+          src="images/plant-overview.webp"
+          width="1830"
+          height="1220"
+          alt="A manufacturing plant in a valley, seen from a rocky ledge above it"
+        /><span class="bird"
+          ><img
+            src="images/kestrel.webp"
+            width="900"
+            height="906"
+            alt="A kestrel hovering above the plant, looking down at it" /></span
+        ><svg viewBox="0 0 150 100" aria-hidden="true">
+          <path />
+          <path />
+          <path />
+          <path class="st" />
+          <path />
+          <path />
+          <path /></svg
+        ><a class="pin" href="#vendor" style="left: 52%; top: 87%" title="The brief comes in"><i></i>Vendor gate</a
+        ><a class="pin" href="#stores" style="left: 15%; top: 36%" title="What research put on the shelf"
+          ><i></i>Stores</a
+        ><a class="pin" href="#frame" style="left: 28%; top: 54%" title="One structure, four people"
+          ><i></i>Frame shop</a
+        ><a class="pin st" href="#paint" style="left: 50%; top: 70%" title="Stuck. The gap in the scope"
+          ><i></i>Paint shop<b>61%</b></a
+        ><a class="pin" href="#trim" style="left: 54%; top: 41%" title="The design decisions"><i></i>Trim line</a
+        ><a class="pin" href="#chassis" style="left: 80%; top: 60%" title="The product, end to end"
+          ><i></i>Chassis line</a
+        ><a class="pin" href="#dispatch" style="left: 86%; top: 31%" title="Tests and results"><i></i>Dispatch</a>
+        <p>The kestrel watches every shop at once. Tap one to open its part of the story.</p>
+      </div>
+    </header>
+    <div class="wrap ticket">
+      <div><span>Role</span>Product design lead</div>
+      <div><span>Timeline</span>12 months</div>
+      <div><span>Team</span>I led the designers, with 1 PM and 8 engineers</div>
+      <div><span>Client</span>Leading truck maker, India</div>
+      <div><span>Platform</span>Web and PWA</div>
+    </div>
+    <nav class="line" aria-label="Case study sections">
+      <div class="wrap">
+        <ol>
+          <li><a href="#vendor">Vendor gate</a></li>
+          <li><a href="#stores">Stores</a></li>
+          <li><a href="#frame">Frame shop</a></li>
+          <li><a href="#paint">Paint shop</a></li>
+          <li><a href="#trim">Trim line</a></li>
+          <li><a href="#chassis">Chassis line</a></li>
+          <li><a href="#log">Logbook</a></li>
+          <li><a href="#dispatch">Dispatch</a></li>
+        </ol>
+        <div class="track" aria-hidden="true">
+          <div class="roll"></div>
+          <svg id="truck" viewBox="0 0 134 50">
+            <g class="p1">
+              <path d="M6 38h52M10 38v6M32 38v6M54 38v6" stroke="#b7a7f2" stroke-width="4" />
+              <path d="M14 18h36v18H14zM32 18v18" fill="#b7a7f2" stroke="#5a43b8" stroke-width="2" />
+            </g>
+            <g class="p2"><path d="M22 38v7M44 38v7M106 38v7" stroke="#a79fc4" stroke-width="5" /></g>
+            <g class="p3"><path d="M4 34h124v6H4z" fill="#8f85b5" /></g>
+            <g class="p4"><path d="M92 6h22q6 0 9 7l7 14v11H92z" fill="#6d4aff" /></g>
+            <g class="p5">
+              <path d="M104 11h10l6 13h-16z" fill="#d9e8ff" />
+              <path d="M126 28h5v6h-5zM92 24h7" stroke="#a995ff" stroke-width="2" fill="#a995ff" />
+            </g>
+            <g class="p6">
+              <circle cx="22" cy="42" r="8" fill="#120b2c" stroke="#cfc6ee" stroke-width="3" />
+              <circle cx="44" cy="42" r="8" fill="#120b2c" stroke="#cfc6ee" stroke-width="3" />
+              <circle cx="108" cy="42" r="8" fill="#120b2c" stroke="#cfc6ee" stroke-width="3" />
+            </g>
+            <g class="p7">
+              <path d="M4 2h84v32H4z" fill="#ffffff" />
+              <path d="M18 2v32M32 2v32M46 2v32M60 2v32M74 2v32" stroke="#d5caf6" stroke-width="2" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <section
+        class="bf"
+        aria-label="The 60-second version"
+        style="
+          --g1: var(--glow);
+          --g2: var(--glow);
+          --g3: var(--glow-l);
+          --b1: #1b1046;
+          --b2: #6d4aff;
+          --b3: #e4dafe;
+          --f3: #1b1436;
+        "
+      >
+        <div class="wrap">
+          <div class="bf-h">
+            <h2>The 60-second version</h2>
+            <p>Three cards hold the whole story. Everything after them is the detail.</p>
+          </div>
+          <div class="bf-d">
+            <article class="bf-c">
+              <div class="bf-t"><b>The problem</b><span>Three desks to explain one stop</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>When the line stopped, nobody could say why.</h3>
+                  <p>
+                    Every handoff was recorded somewhere, and nowhere the next person could find it. So people phoned
+                    around until someone knew.
+                  </p>
+                </div>
+                <div class="bf-q">
+                  <span>“Did the plan change?”</span><span>“Do we have the part?”</span><span>“When did it leave?”</span
+                  ><strong>40<small>minutes</small></strong>
+                </div>
+              </div>
+            </article>
+            <article class="bf-c">
+              <div class="bf-t"><b>The call</b><span>From capturing data to finding the cause</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>Every number opens into the vehicles behind it.</h3>
+                  <p>
+                    Capture was mostly solved. The way back from a number to its cause was missing, so I put that in
+                    version one and deferred analytics to pay for it.
+                  </p>
+                </div>
+                <div class="bf-x">
+                  Asked for<s>Digitalise the chain, end to end</s>Designed instead
+                  <ol>
+                    <li>A number: 61%</li>
+                    <li>Its seven vehicles</li>
+                    <li>The cause, by name</li>
+                    <li>The scan that is missing</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+            <article class="bf-c">
+              <div class="bf-t"><b>The outcome</b><span>Live in five plants, in twelve months</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>Five plants, one live picture.</h3>
+                  <p>Around fifteen modules share one layout, so learning one teaches you all of them.</p>
+                </div>
+                <div class="bf-s">
+                  <kestrel-app
+                    wide
+                    shot="plant"
+                    aria-label="Kestrel: a plant map with Paint holding the line"
+                  ></kestrel-app>
+                </div>
+                <div class="bf-n">
+                  <div>
+                    <div class="num">60%</div>
+                    faster at clearing a line stoppage
+                  </div>
+                  <div>
+                    <div class="num">75%</div>
+                    of alerts closed without escalating
+                  </div>
+                  <div>
+                    <div class="num">80%</div>
+                    faster at finding a part’s history
+                  </div>
+                  <div>
+                    <div class="num">5</div>
+                    plants live on one system
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="band" aria-label="How it works" style="padding-top: 0">
+        <div class="wrap">
+          <div class="wlk" id="hw">
+            <div class="wlk-h">
+              <h3>How it works</h3>
+              <a class="btn" id="howGo" href="prototype.html" data-proto>Try this step in the prototype</a>
+            </div>
+            <div class="steps" id="how"></div>
+            <div class="walk">
+              <div class="scr-f"><kestrel-app id="howApp" shot="net" aria-label="Kestrel screen"></kestrel-app></div>
+              <div aria-live="polite">
+                <h3 id="howT"></h3>
+                <p id="howP" style="margin-top: 8px"></p>
+              </div>
+            </div>
+          </div>
+          <p class="small" style="margin-top: 20px">
+            Rebuilt from the real screens with sample data. The plant names and the map are made up.
+          </p>
+        </div>
+      </section>
+
+      <section class="band lav" aria-label="Where it is used">
+        <div class="wrap">
+          <div class="head">
+            <h2>It’s called Kestrel for a reason</h2>
+            <p>
+              A kestrel hovers high over a field, sees the smallest movement, and drops straight onto it. Kestrel does
+              that for people building trucks: five plants in one view, then straight down to the vehicle that’s stuck.
+            </p>
+            <p class="small">
+              Photo of the kestrel by
+              <a href="https://commons.wikimedia.org/wiki/File:Common_kestrel_hovering.jpg">Alexis Lours</a>,
+              <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, cut out and tinted.
+            </p>
+          </div>
+        </div>
+        <figure class="hall">
+          <div class="wall">
+            <i></i><i></i
+            ><kestrel-app
+              wide
+              shot="wall"
+              aria-label="The plant map on a wall screen: Paint shop, seven vehicles late"
+            ></kestrel-app>
+          </div>
+          <figcaption>
+            <b>On the plant wall</b>The same plant without the menu, the filters or the tables. The shop that’s stuck is
+            the biggest thing on it, so you can read it from across the hall.
+          </figcaption>
+        </figure>
+        <div class="wrap">
+          <div class="spots">
+            <figure>
+              <div class="scr-f tl">
+                <kestrel-app wide shot="net" aria-label="Five plants on one map"></kestrel-app>
+              </div>
+              <figcaption><b>In the boardroom</b>Which of the five plants needs me today?</figcaption>
+            </figure>
+            <figure>
+              <div class="scr-f tr">
+                <kestrel-app wide shot="cause" aria-label="Paint shop vehicles waiting on material"></kestrel-app>
+              </div>
+              <figcaption><b>In the shop office</b>Which vehicles, and whose part?</figcaption>
+            </figure>
+            <figure>
+              <div class="phn"><kestrel-app shot="plant" aria-label="Plant map on a phone"></kestrel-app></div>
+              <figcaption><b>On the line</b>The same map, in a pocket.</figcaption>
+            </figure>
+          </div>
+          <p class="small" style="margin-top: 28px; display: inline-block">Staged scenes, sample data.</p>
+        </div>
+      </section>
+
+      <section class="band con" id="vendor">
+        <div class="wrap">
+          <div class="head">
+            <h2>Fully instrumented, completely unreadable</h2>
+            <p>
+              Scans existed. Dispatch notes existed. Plans existed. There was nowhere to stand and see more than one
+              stage at a time.
+            </p>
+          </div>
+          <div class="calls" tabindex="0" role="region" aria-label="Three phone calls to find one cause">
+            <h3>One stopped line, three desks, forty minutes</h3>
+            <svg
+              id="call"
+              viewBox="0 0 1140 230"
+              style="margin-top: 14px"
+              role="img"
+              aria-label="A shop manager phones planning, then stores, then the vendor desk, before learning the cause forty minutes later"
+            >
+              <g fill="none" stroke="#1b1436" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+                <path
+                  class="cl"
+                  d="M96 118C150 20 280 20 344 112M400 118C460 20 590 20 650 112M706 118C770 20 890 20 950 112"
+                  stroke="#6d4aff"
+                  stroke-width="4"
+                />
+                <g transform="translate(70 118)">
+                  <path d="M-54 74h108M-44 74V44h88v30" fill="#e2d9fa" />
+                  <path d="M-16 44V14h32v30z" fill="#ffffff" />
+                  <path d="M-9 22h18M-9 29h11" />
+                </g>
+                <g transform="translate(372 118)">
+                  <path d="M-54 74h108M-44 74V44h88v30" fill="#e2d9fa" />
+                  <path d="M-16 44V14h32v30z" fill="#ffffff" />
+                  <path d="M-9 22h18M-9 29h11" />
+                </g>
+                <g transform="translate(678 118)">
+                  <path d="M-54 74h108M-44 74V44h88v30" fill="#e2d9fa" />
+                  <path d="M-16 44V14h32v30z" fill="#ffffff" />
+                  <path d="M-9 22h18M-9 29h11" />
+                </g>
+                <g transform="translate(980 118)">
+                  <path d="M-54 74h108M-44 74V44h88v30" fill="#e2d9fa" />
+                  <path d="M-16 44V14h32v30z" fill="#ffffff" />
+                  <path d="M-9 22h18M-9 29h11" />
+                </g>
+              </g>
+              <g font-family="Lexend" font-size="17" fill="#1b1436" text-anchor="middle">
+                <text x="70" y="220">Shop floor</text>
+                <text x="372" y="220">Planning</text>
+                <text x="678" y="220">Stores</text>
+                <text x="980" y="220">Vendor desk</text>
+                <text x="222" y="30">“Did the plan change?”</text>
+                <text x="526" y="30">“Do we have the part?”</text>
+                <text x="830" y="30">“When did it leave?”</text>
+              </g>
+            </svg>
+          </div>
+          <div class="gap g c2 cols">
+            <div>
+              <h3>The brief as given</h3>
+              <p>
+                <s>Digitalise the manufacturing chain end to end.</s> Get every stage out of paper and spreadsheets into
+                one system. Success measured in coverage.
+              </p>
+            </div>
+            <div>
+              <h3>The problem underneath</h3>
+              <p>
+                You could see adherence drop to 61% and have no way to reach the seven vehicles behind it. Success
+                measured in time to answer.
+              </p>
+            </div>
+          </div>
+          <div class="gap g c2 cols">
+            <div>
+              <h3>What broke every day</h3>
+              <div class="tw">
+                <table>
+                  <tr>
+                    <th>Where</th>
+                    <th>What happened</th>
+                  </tr>
+                  <tr>
+                    <td>Bottlenecks</td>
+                    <td>Only visible in the end-of-shift report</td>
+                  </tr>
+                  <tr>
+                    <td>Inbound parts</td>
+                    <td>Sat in the yard uncounted. Nobody measured the hours</td>
+                  </tr>
+                  <tr>
+                    <td>Quality trace</td>
+                    <td>A vehicle’s history was rebuilt by hand</td>
+                  </tr>
+                  <tr>
+                    <td>Leadership</td>
+                    <td>Compared five plants on last night’s figures</td>
+                  </tr>
+                  <tr>
+                    <td>Escalation</td>
+                    <td>Always ended in “show me the list”, and nothing could</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+            <div>
+              <h3>Questions with no fast answer</h3>
+              <ul class="kill">
+                <li style="grid-template-columns: 1fr">Which plant is in trouble right now?</li>
+                <li style="grid-template-columns: 1fr">Which shop is holding the line?</li>
+                <li style="grid-template-columns: 1fr">Which vehicles are short of parts tomorrow?</li>
+                <li style="grid-template-columns: 1fr">What went onto this vehicle, and where?</li>
+                <li style="grid-template-columns: 1fr">Where was a scan skipped?</li>
+                <li style="grid-template-columns: 1fr">How long has that material been in the yard?</li>
+              </ul>
+            </div>
+          </div>
+          <p class="big gap">
+            Nobody on the floor was asking for better charts. They were asking to stop making phone calls.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" id="stores">
+        <div class="wrap">
+          <div class="head">
+            <h2>What the research put on the shelf</h2>
+            <p>The boxes open as you scroll. Each one holds something I heard or saw, and what it turned into.</p>
+          </div>
+          <div id="rackP">
+            <div class="rack">
+              <div class="boxes" id="boxes"></div>
+              <div class="shelf"></div>
+            </div>
+            <div class="open" id="open" aria-live="polite"></div>
+          </div>
+          <div class="gap">
+            <h3>How I found out</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Method</th>
+                  <th>What it covered</th>
+                  <th>Why this method</th>
+                </tr>
+                <tr>
+                  <td>Contextual inquiry</td>
+                  <td>Shadowed the shops and the chassis line</td>
+                  <td>Shows how a problem gets noticed, passed on and solved today</td>
+                </tr>
+                <tr>
+                  <td>Stakeholder interviews</td>
+                  <td>Plant leaders, shop managers, planners, supply chain, inventory</td>
+                  <td>Shows what each level needs to decide</td>
+                </tr>
+                <tr>
+                  <td>Artefact audit</td>
+                  <td>The spreadsheets and shift documents people built for themselves</td>
+                  <td>Shows the modules we were missing</td>
+                </tr>
+                <tr>
+                  <td>Service blueprint</td>
+                  <td>The whole chain, and the data each handoff produced</td>
+                  <td>Shows where the information stops</td>
+                </tr>
+                <tr>
+                  <td>Systems audit</td>
+                  <td>Scanning, dispatch and planning systems</td>
+                  <td>Shows which fields are reliable enough to design on</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="gap g c2 cols">
+            <div>
+              <h3>Out of stock</h3>
+              <p>
+                I spent most time in plants with good scanning, so weaker sites are under-represented. Night shifts were
+                barely covered. Vendors were represented by the client’s supply team and never interviewed, which is the
+                biggest gap.
+              </p>
+            </div>
+            <div>
+              <h3>What I did about it</h3>
+              <p>
+                Vendor screens shipped as reports only. Anything that needed a vendor to act stayed out of version one,
+                because I would have been designing on a guess.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band con" id="frame">
+        <div class="wrap">
+          <div class="head">
+            <h2>One building, four heights to look from</h2>
+            <p>
+              Four people were asking one question from four floors. Only the scope changed. That turned fifteen reports
+              into one structure. Ride the lift down.
+            </p>
+          </div>
+          <div class="bldg">
+            <div class="floors" id="floors">
+              <div class="shaft"></div>
+              <div class="lift"></div>
+              <button type="button" aria-pressed="false">
+                <b>CXO<small>All five plants</small></b
+                ><img
+                  src="images/person-cxo.webp"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  alt="A smiling senior executive with grey hair and a beard, arms crossed, in an office"
+                /></button
+              ><button type="button" aria-pressed="false">
+                <b>Plant head<small>One plant</small></b
+                ><img
+                  src="images/person-plant-head.webp"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  alt="A smiling person in a red hard hat"
+                /></button
+              ><button type="button" aria-pressed="false">
+                <b>Shop manager<small>One shop</small></b
+                ><img
+                  src="images/person-shop-manager.webp"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  alt="A person in a white helmet and safety glasses"
+                /></button
+              ><button type="button" aria-pressed="false">
+                <b>Production planner<small>A list of vehicles</small></b
+                ><img
+                  src="images/person-planner.webp"
+                  width="800"
+                  height="600"
+                  loading="lazy"
+                  alt="A person at a desk with a laptop"
+                />
+              </button>
+            </div>
+            <div class="who" id="who" aria-live="polite"></div>
+          </div>
+          <p class="small" style="margin-top: 14px">Stock photos.</p>
+          <p class="big gap">
+            The figure the CXO compares only exists because someone scanned a part at station eleven. So I designed up
+            from the station, never down from the boardroom.
+          </p>
+          <div class="gap">
+            <h3>What the category already solves</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Player</th>
+                  <th>Does well</th>
+                  <th>The gap</th>
+                </tr>
+                <tr>
+                  <td>Enterprise MES and ERP</td>
+                  <td>A complete record, deeply integrated</td>
+                  <td>Built to store, not to notice. Needs a trained operator and a query</td>
+                </tr>
+                <tr>
+                  <td>BI platforms</td>
+                  <td>Quick and flexible. IT can ship reports alone</td>
+                  <td>A chart is a dead end, and every report invents its own layout</td>
+                </tr>
+                <tr>
+                  <td>Supply chain visibility tools</td>
+                  <td>Real visibility across sites</td>
+                  <td>Stop at the plant gate</td>
+                </tr>
+                <tr>
+                  <td>Shop-floor dashboards</td>
+                  <td>Real-time and accurate</td>
+                  <td>One plant only. Nothing rolls up</td>
+                </tr>
+                <tr>
+                  <td>Phone calls</td>
+                  <td>Always available, no training</td>
+                  <td>Slow, and only as good as whoever picked up</td>
+                </tr>
+              </table>
+            </div>
+            <p class="p" style="margin-top: 20px">
+              <b>The white space:</b> vendor to dispatch in one model, with a path from any total down to a single scan,
+              that a CXO and a shop manager can both use.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="band org" id="paint">
+        <div class="wrap">
+          <div class="head">
+            <h2>Every approved module ended in a chart. None ended in a record.</h2>
+            <div class="sign">Stuck</div>
+          </div>
+          <div class="chain" data-rise>
+            <div class="in">
+              <h3>Number</h3>
+              <p>In scope. Adherence is 61%.</p>
+            </div>
+            <div>
+              <h3>Population</h3>
+              <p>Missing. The seven vehicles behind it.</p>
+            </div>
+            <div>
+              <h3>Records</h3>
+              <p>Missing. Each one, by name, with its cause.</p>
+            </div>
+            <div>
+              <h3>Action</h3>
+              <p>Missing. Export it, save it, or go one level deeper.</p>
+            </div>
+          </div>
+          <div class="g c2" style="margin-top: 36px; gap: 48px">
+            <p>
+              Three months in, I mapped the approved modules against the research questions. The plan assumed that
+              anyone who spotted a problem would go and look it up in the source system, which was exactly what already
+              failed.
+            </p>
+            <p>
+              I argued drill-down into version one for every module, and paid for it by deferring analytics. What won
+              the argument wasn’t design. Without records, the client couldn’t run a quality investigation or an audit.
+            </p>
+          </div>
+          <div class="gap">
+            <h3>What made version one, sorted with MoSCoW</h3>
+            <div class="mos">
+              <div>
+                <h3>Must</h3>
+                <ul>
+                  <li>Five-plant view</li>
+                  <li>Plant twin</li>
+                  <li>Drill-down everywhere</li>
+                  <li>Plan vs Actual</li>
+                  <li>Sequence Adherence</li>
+                  <li>Part Genealogy</li>
+                  <li>ASN Report</li>
+                  <li>Part Shortage</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Should</h3>
+                <ul>
+                  <li>Shift-wise Report</li>
+                  <li>Live vehicle stages</li>
+                  <li>Coverage and Adoption</li>
+                  <li>Saved views</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Could</h3>
+                <ul>
+                  <li>BOM Configuration</li>
+                  <li>Take-in, Take-out</li>
+                  <li>Auto Replenishment</li>
+                </ul>
+                <p class="small" style="margin-top: 8px">Mapped, not designed in detail.</p>
+              </div>
+              <div>
+                <h3>Not yet</h3>
+                <ul>
+                  <li><s>Predictive analytics</s></li>
+                </ul>
+                <p class="small" style="margin-top: 8px">
+                  Traded for drill-down in version one. It needs a year of clean data first, so it came in phase 2.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="trim">
+        <div class="wrap">
+          <div class="head">
+            <h2>Four calls, each one you can try</h2>
+            <p>I lost some speed and some width to these. I’d make all four again.</p>
+          </div>
+          <div class="dec">
+            <div>
+              <h3>Draw the plant, don’t tabulate it</h3>
+              <p><s>A sortable table of shops. Cheaper, and easier to keep accurate.</s></p>
+              <p>
+                People describe problems as places: “Paint is backed up.” A table makes you turn a shop name into a spot
+                in the building. The twin skips that step. It cost the most to build, and it’s the call I defended
+                hardest.
+              </p>
+              <p class="rule">Match how people already picture the world, then tidy the data.</p>
+            </div>
+            <div class="see" id="gW">
+              <p class="play">
+                <b>Play</b
+                ><span>Find the stuck shop twice, once in a table and once on a plan. Compare your times.</span>
+              </p>
+              <div class="steps" id="gB"></div>
+              <p id="gQ" style="margin-bottom: 14px"></p>
+              <div class="gt" id="game"></div>
+              <div class="score" id="gS" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="dec" id="lD">
+            <div>
+              <h3>One layout for fifteen modules</h3>
+              <p><s>Give each report the layout its data wants.</s></p>
+              <p>
+                Fifteen good layouts are fifteen things to learn. Here it’s always number, shape, records, in that
+                order. Your role changes the data and nothing else moves. It also turned later modules into data
+                mapping, which is how the scope fit the year.
+              </p>
+              <p class="rule">Consistency is a budget. Spend it on screens that earn a change.</p>
+            </div>
+            <div class="see">
+              <div class="steps" id="lB"></div>
+              <div class="lay" id="rep"></div>
+              <ol class="lay-k">
+                <li>Number</li>
+                <li>Shape</li>
+                <li>Records</li>
+              </ol>
+            </div>
+          </div>
+          <div class="dec">
+            <div>
+              <h3>Six columns became one chain</h3>
+              <p><s>A status word for each of six assemblies, in six columns.</s></p>
+              <p>
+                Words work for one row and fail at thirty. As a chain, status has a shape you can scan. Marks stacked
+                under one part mean a supply problem. Marks scattered everywhere mean a system problem.
+              </p>
+              <p class="rule">When rows are read in bulk, design the column, not the cell.</p>
+            </div>
+            <div class="see" id="cW">
+              <div class="steps" id="cB"></div>
+              <div id="agg"></div>
+              <p id="cT" style="margin-top: 14px" aria-live="polite"></p>
+            </div>
+          </div>
+          <div class="dec" style="padding-bottom: 0">
+            <div>
+              <h3>Never stack what doesn’t add up</h3>
+              <p><s>Four statuses stacked in one neat bar, as stakeholders sketched.</s></p>
+              <p>
+                Ready, dropped, rolled and short are independent. Their total means nothing, but a stacked bar claims it
+                does, and someone would have acted on it. So it’s four bars, even where that costs width.
+              </p>
+              <p class="rule">A chart is a claim about the data. Don’t claim something untrue.</p>
+            </div>
+            <div class="see" id="bW">
+              <div class="steps" id="bB"></div>
+              <div id="bar"></div>
+            </div>
+          </div>
+          <div class="gap">
+            <h3>House rules</h3>
+            <div class="mech">
+              <div><b>Every number is a door</b>If it can’t be opened, it doesn’t ship.</div>
+              <div>
+                <b>Colour means status</b>On a status, green, amber and red mean healthy, watch and issue. Charts use
+                other colours only to tell plants and shops apart.
+              </div>
+              <div>
+                <b>Never colour alone</b>Every state has a label and a shape. Plant light and projectors break the rest.
+              </div>
+              <div><b>Charts notice, tables act</b>Every module has both, and every table exports.</div>
+              <div><b>The frame never moves</b>Filters that don’t apply are disabled, not removed.</div>
+              <div><b>Legible at two metres</b>Numbers are sized for a wall display.</div>
+              <div>
+                <b>Show how old it is</b>Screens refresh every 5 minutes. A badge says Live right after, and then how
+                old the numbers are. Stale data never looks fresh.
+              </div>
+              <div>
+                <b>Any report can be a KPI</b>Bookmark it, and its number sits on the dashboard. Tomorrow’s check starts
+                there.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band dark" id="chassis">
+        <div class="wrap">
+          <div class="head">
+            <h2>The line never ends, so neither does the flow</h2>
+            <p>
+              Nobody finishes monitoring a factory. You go down as far as the problem needs, act, and come back to live.
+            </p>
+          </div>
+          <div class="drill" id="drill">
+            <div class="pinned">
+              <ol class="loop">
+                <li><b>Arrive</b>Your role picks the first screen.</li>
+                <li><b>Notice</b>Colour and place, before any number.</li>
+                <li><b>Open</b>The card you tap becomes the filter.</li>
+                <li><b>Read</b>The odd one out shows itself.</li>
+                <li><b>Get names</b>Vehicles, parts, trucks.</li>
+                <li><b>Act</b>Export it, or save it as a KPI.</li>
+                <li><b>Return</b>Back to live in one click.</li>
+              </ol>
+              <div class="space">
+                <div class="scr-f tilt">
+                  <kestrel-app
+                    shot="open"
+                    aria-label="Paint shop report. The adherence card is selected and seven vehicles are listed below it"
+                  ></kestrel-app>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="g c2" style="margin-top: 28px; gap: 48px">
+            <p>
+              <b>The card is the filter.</b> Tapping 61% narrows the table to exactly the vehicles that number counts.
+              It’s the cheapest bridge from a number to its records, and it came straight out of the gap in the scope.
+            </p>
+            <p>
+              <b>The slices are the causes.</b> Four of the seven are waiting on one part. The shop manager wanted to
+              know whose fault it was before anyone asked, and this answers it.
+            </p>
+          </div>
+          <div class="gap">
+            <h3>A vehicle is a timeline of stations</h3>
+            <div
+              class="rail25"
+              role="img"
+              aria-label="Twenty-five stations. Ten scanned, the eleventh missing, the rest to come"
+            >
+              <i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i
+              ><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="no"></i><i class="nx"></i
+              ><i class="nx"></i><i class="nx"></i><i class="nx"></i><i class="nx"></i><i class="nx"></i
+              ><i class="nx"></i><i class="nx"></i><i class="nx"></i><i class="nx"></i><i class="nx"></i
+              ><i class="nx"></i><i class="nx"></i><i class="nx"></i>
+            </div>
+            <p class="p">
+              Twenty-five dots, one per station. Finding the skipped scan used to mean reading rows. Now the gap is the
+              thing you see.
+            </p>
+          </div>
+          <div class="duo">
+            <div class="scr-f"><kestrel-app wide shot="plant" aria-label="Plant map on the web"></kestrel-app></div>
+            <div class="phn"><kestrel-app shot="plant" aria-label="Plant map on a phone"></kestrel-app></div>
+          </div>
+          <p class="p" style="margin-top: 22px">
+            The phone version isn’t a smaller desktop. The map holds the screen and the numbers rise over it. The menu
+            keeps the same groups in the same order, so what you learned at the desk still works on the floor.
+          </p>
+          <div class="gap">
+            <h3>Fifteen reports, one frame</h3>
+            <p class="p" style="margin-bottom: 20px">Pick any of them to use it.</p>
+            <div class="reports" id="reports"></div>
+          </div>
+          <div class="gap">
+            <h3>One model, two surfaces</h3>
+            <p class="p" style="margin-bottom: 20px">
+              A plant is a set of shops. A vehicle is a timeline of stations. A part is a scan with a location. Every
+              screen is a view of those three.
+            </p>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Group</th>
+                  <th>Designed in detail</th>
+                  <th>Mapped only</th>
+                </tr>
+                <tr>
+                  <td>Entry</td>
+                  <td>Five-plant view, plant twin, drill-downs for trucks, ageing and WIP</td>
+                  <td>None</td>
+                </tr>
+                <tr>
+                  <td>Planning</td>
+                  <td>Plan vs Actual, Sequence Adherence, Shift-wise Report, ASN Report, Vehicle TAT</td>
+                  <td>None</td>
+                </tr>
+                <tr>
+                  <td>Assembly</td>
+                  <td>Part Genealogy, live vehicle stages</td>
+                  <td>BOM Configuration, Take-in, Take-out</td>
+                </tr>
+                <tr>
+                  <td>Supply</td>
+                  <td>Part Shortage, Material Overview, Coverage and Adoption. In phase 2, Material Forecasting</td>
+                  <td>Auto Replenishment</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <div class="acts gap">
+            <a
+              class="btn k"
+              href="prototype.html"
+              data-proto
+              style="background: #fff; color: #1b1436; border-color: #fff"
+              >Find the stuck part yourself</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="band lav req" id="log">
+        <div class="wrap">
+          <div class="head">
+            <h2>Twelve months of arguments</h2>
+            <p>
+              Six ideas had people behind them, and sometimes that was me. None made it into version one the way it was
+              asked for. Two came back later, and they are live today. Redrawn from my project notes.
+            </p>
+          </div>
+          <div class="rq">
+            <nav class="rq-l" aria-label="Ideas in the logbook">
+              <div class="rq-k">
+                <div>
+                  <div class="num">6</div>
+                  ideas argued
+                </div>
+                <div>
+                  <div class="num">2</div>
+                  came back later
+                </div>
+              </div>
+              <ol>
+                <li>
+                  <a href="#r-build"><span>Dashboard builder</span><span class="sta g">Came back</span></a>
+                </li>
+                <li>
+                  <a href="#r-notes"><span>Notes on records</span><span class="sta r">Cut</span></a>
+                </li>
+                <li>
+                  <a href="#r-predict"><span>Predicted shortages</span><span class="sta g">Live now</span></a>
+                </li>
+                <li>
+                  <a href="#r-push"><span>Live push</span><span class="sta">Replaced</span></a>
+                </li>
+                <li>
+                  <a href="#r-app"><span>A second app for the line</span><span class="sta">Merged</span></a>
+                </li>
+                <li>
+                  <a href="#r-shop"><span>A layout for each shop</span><span class="sta">One map</span></a>
+                </li>
+              </ol>
+            </nav>
+            <div class="rq-r">
+              <article class="rq-c" id="r-build" data-i="build">
+                <header><span>Record 1 of 6</span><b class="sta g">Cut, then came back</b></header>
+                <h3>Let everyone build their own dashboard</h3>
+                <dl class="clx">
+                  <div>
+                    <dt>The ask</dt>
+                    <dd>Pick your charts and arrange them your way. It was a popular idea, and I was for it.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      The client cut it from version one, because there wasn’t the time or the budget. So everyone
+                      started on the same layout, and learned it. The builder came in a later release.
+                    </dd>
+                  </div>
+                </dl>
+                <div class="bch">
+                  <p class="play">
+                    <b>Try it</b><span>Find the shop that is furthest behind, in all three versions.</span>
+                  </p>
+                  <div class="steps"></div>
+                  <div class="bds"></div>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+                <dl class="clx">
+                  <div class="win">
+                    <dt>What shipped</dt>
+                    <dd>
+                      First, one shared layout with filters you can save. Later, an Edit button for a few roles. They
+                      bookmark any report to make it a KPI, then move it or delete it.
+                      <a href="prototype.html#edit" data-proto data-shot="edit">Edit a dashboard</a>
+                    </dd>
+                  </div>
+                  <div class="win">
+                    <dt>The team got</dt>
+                    <dd>One layout that everybody knows, and a builder only where someone needs it.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="rq-c" id="r-notes" data-i="notes">
+                <header><span>Record 2 of 6</span><b class="sta r">Cut by the client</b></header>
+                <h3>Put a notes box on every record</h3>
+                <dl class="clx">
+                  <div>
+                    <dt>The ask</dt>
+                    <dd>
+                      Nearly every group asked for this one, so they could explain a problem in their own words. I liked
+                      it too.
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      The client cut this one as well. Losing it did us a favour. Anyone can read one note, but nobody
+                      can add up a thousand, and adding things up is what this product is for.
+                    </dd>
+                  </div>
+                </dl>
+                <div class="bch">
+                  <p class="play">
+                    <b>Try it</b><span>Nine trucks are stopped. How many are waiting for a part?</span>
+                  </p>
+                  <div class="steps"></div>
+                  <div class="nts"></div>
+                  <div class="gss" role="group" aria-label="Your count">
+                    <span>Your count:</span><button type="button">3</button><button type="button">4</button
+                    ><button type="button">5</button><button type="button">6</button><button type="button">7</button>
+                  </div>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+                <dl class="clx">
+                  <div class="win">
+                    <dt>What shipped</dt>
+                    <dd>
+                      A short, fixed list of causes wherever something has to be counted. People lost some room to
+                      explain, and got numbers they could trust.
+                    </dd>
+                  </div>
+                  <div class="win">
+                    <dt>The team got</dt>
+                    <dd>Causes that add up by themselves, with nobody cleaning up notes first.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="rq-c" id="r-predict" data-i="predict">
+                <header><span>Record 3 of 6</span><b class="sta g">Live since phase 2</b></header>
+                <h3>Predict a shortage before it happens</h3>
+                <dl class="clx">
+                  <div>
+                    <dt>The ask</dt>
+                    <dd>Warn a shop before it runs out of a part, so the line never has to stop.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      On day one there is no history to learn from. A guess that wide would have cost us people’s trust
+                      in every other number, so it waited for phase 2.
+                    </dd>
+                  </div>
+                </dl>
+                <div class="bch">
+                  <p class="play"><b>Try it</b><span>Drag to give the forecast more history.</span></p>
+                  <div class="fan">
+                    <svg
+                      viewBox="0 0 740 236"
+                      role="img"
+                      aria-label="A forecast of when parts run out. The range gets narrower as months of history are added"
+                    ></svg
+                    ><label
+                      ><span>History: <output></output></span
+                      ><input type="range" min="0" max="12" value="0" aria-label="Months of clean scan history"
+                    /></label>
+                  </div>
+                  <div class="sug"><b></b><span></span></div>
+                  <p class="res" aria-live="polite"></p>
+                  <p class="small">An illustration, not real data.</p>
+                </div>
+                <dl class="clx">
+                  <div class="win">
+                    <dt>What shipped</dt>
+                    <dd>
+                      First, a flag when the same shortage kept coming back. Then, in phase 2, a machine learning tool
+                      that warns which parts will run short and suggests what to order or move.
+                      <a href="prototype.html#fcst" data-proto data-shot="fcst">Open the forecast</a>
+                    </dd>
+                  </div>
+                  <div class="win">
+                    <dt>The team got</dt>
+                    <dd>The records an audit asks for in version one, and clean scans for the tool to learn from.</dd>
+                  </div>
+                </dl>
+              </article>
+              <article class="rq-c" id="r-push" data-i="push">
+                <header><span>Record 4 of 6</span><b class="sta">Built, then replaced</b></header>
+                <h3>Push every change to every screen, live</h3>
+                <dl class="clx">
+                  <div>
+                    <dt>The ask</dt>
+                    <dd>The moment something moves on the floor, every screen shows it.</dd>
+                  </div>
+                  <div>
+                    <dt>What happened</dt>
+                    <dd>
+                      We built it first. Across a plant floor connections come and go, and the early builds missed
+                      updates. Worse, a frozen screen looks exactly like a calm one.
+                    </dd>
+                  </div>
+                </dl>
+                <div class="bch">
+                  <p class="play"><b>Try it</b><span>Drop the connection and compare the two screens.</span></p>
+                  <div class="age">
+                    <div class="fl">
+                      <span>Paint, on the floor right now</span>
+                      <div class="num"></div>
+                      <em>Schedule adherence</em>
+                    </div>
+                    <div>
+                      <span>A screen with live push</span>
+                      <div class="num"></div>
+                      <em></em>
+                    </div>
+                    <div>
+                      <span>Kestrel, as shipped</span>
+                      <div class="num"></div>
+                      <b class="sta">Live</b><em></em>
+                    </div>
+                  </div>
+                  <button type="button" class="btn k nudge">Drop the connection</button>
+                  <p class="res" aria-live="polite"></p>
+                </div>
+                <dl class="clx">
+                  <div class="win">
+                    <dt>What shipped</dt>
+                    <dd>
+                      Every screen refreshes by itself every 5 minutes, even when nobody is using it. Then the badge
+                      says Live. After that, it says how old the numbers are.
+                    </dd>
+                  </div>
+                  <div class="win">
+                    <dt>The team got</dt>
+                    <dd>
+                      A badge that turned out to be worth more than the speed. People know when to wait before acting.
+                    </dd>
+                  </div>
+                </dl>
+              </article>
+              <ul class="sml">
+                <li id="r-app">
+                  <b>A second, lighter app for people walking the line</b
+                  ><span
+                    >They were the same people with the same questions, standing somewhere else in the building. One PWA
+                    covers both, so there was one menu to design and not two.</span
+                  ><span class="sta">Merged</span>
+                </li>
+                <li id="r-shop">
+                  <b>A layout of its own for each shop</b
+                  ><span
+                    >We drew one layout for the entire plant instead: a single map, with every shop as a part of it. No
+                    shop has a map of its own.</span
+                  ><span class="sta">One map</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <p class="big">
+            Whenever the ideal version was blocked, I looked for the smallest thing that still did its job. Twice, it
+            held the place until the real one arrived.
+          </p>
+        </div>
+      </section>
+
+      <section class="band con" id="dispatch">
+        <div class="wrap">
+          <div class="head">
+            <h2>Four tests that could prove me wrong</h2>
+            <p>
+              The baselines are my assumptions, and none of these has been run. Each decision rule was written first.
+            </p>
+          </div>
+          <div id="exps" style="--tint: #ebe4fc"></div>
+          <div class="gap">
+            <h3>How many people would a test need?</h3>
+            <p class="play"><b>Try it</b><span>Drag a slider and watch the size of the test change.</span></p>
+            <div class="calc" id="calc" style="--tint: #fff">
+              <div>
+                <div class="steps" id="calcB"></div>
+                <label>Where we are now <output></output><input type="range" min="2" max="90" /></label
+                ><label>Smallest change worth having <output></output><input type="range" min="3" max="40" /></label
+                ><label>Sessions a week <output></output><input type="range" min="10" max="600" step="10" /></label>
+              </div>
+              <div>
+                <div class="num" id="cn"></div>
+                <p id="cw"></p>
+                <p class="small" style="margin-top: 12px">Two-sided test, 95% confidence, 80% power.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band yl" id="out" aria-label="Results">
+        <div class="wrap">
+          <h2 style="margin-bottom: 44px">What left the gate</h2>
+          <div class="north">
+            <div class="num">40<small> min</small></div>
+            <div>
+              <h3>The number to beat</h3>
+              <p style="margin-top: 8px; max-width: 540px">
+                Time to answer: from noticing something is off to naming the cause. It started at forty minutes and
+                three phone calls. Everything in Kestrel exists to shrink it.
+              </p>
+              <p class="small" style="margin-top: 12px; display: inline-block">
+                Proposed North Star. The 60% below measures clearing a stoppage, which isn’t quite the same thing.
+              </p>
+            </div>
+          </div>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Goal</th>
+                <th>Signal</th>
+                <th>Result</th>
+              </tr>
+              <tr>
+                <td>Clear stoppages</td>
+                <td>Time to resolve a line stoppage</td>
+                <td>60% faster</td>
+              </tr>
+              <tr>
+                <td>Solve it where it happens</td>
+                <td>Alerts closed without escalating</td>
+                <td>75%</td>
+              </tr>
+              <tr>
+                <td>Trace any part</td>
+                <td>Time to retrieve a part’s history</td>
+                <td>80% faster</td>
+              </tr>
+              <tr>
+                <td>Open the door</td>
+                <td>Drill-downs per session, by role</td>
+                <td>To track. Under one in three means the doors are in the wrong place</td>
+              </tr>
+              <tr>
+                <td>Stay one product</td>
+                <td>Saved views per user</td>
+                <td>To track. More than a handful means spreadsheets are back</td>
+              </tr>
+              <tr>
+                <td>Guardrail</td>
+                <td>Scan coverage by plant</td>
+                <td>To track. A thinly scanned plant can look healthy because it looks empty</td>
+              </tr>
+            </table>
+          </div>
+          <div class="gap g c2" style="gap: 64px">
+            <p class="big">The brief was to digitalise. The floor wanted to stop making phone calls.</p>
+            <div class="stack-g" style="gap: 14px">
+              <p>
+                That one change in the question produced every decision worth defending here: the plant drawn as a
+                building, a chain instead of columns, four bars instead of one.
+              </p>
+              <p>
+                Version one shipped with pieces missing. Live push became a refresh every 5 minutes, prediction became a
+                flag, and the dashboard builder became saved filters. That is what got five plants onto one system in
+                twelve months. Prediction and the builder came back later.
+              </p>
+            </div>
+          </div>
+          <svg class="leave" viewBox="0 0 1200 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <path d="M0 184H1200" stroke="#1b1436" stroke-width="6" />
+            <path d="M880 184V30h210v154" fill="none" stroke="#1b1436" stroke-width="6" />
+            <path id="door" d="M886 36h198v145H886z" fill="#e2d9fa" stroke="#1b1436" stroke-width="3" />
+            <g id="bye" transform="translate(330 62) scale(2.35)">
+              <g class="p1">
+                <path d="M6 38h52M10 38v6M32 38v6M54 38v6" stroke="#b7a7f2" stroke-width="4" />
+                <path d="M14 18h36v18H14zM32 18v18" fill="#b7a7f2" stroke="#5a43b8" stroke-width="2" />
+              </g>
+              <g class="p2"><path d="M22 38v7M44 38v7M106 38v7" stroke="#a79fc4" stroke-width="5" /></g>
+              <g class="p3"><path d="M4 34h124v6H4z" fill="#8f85b5" /></g>
+              <g class="p4"><path d="M92 6h22q6 0 9 7l7 14v11H92z" fill="#6d4aff" /></g>
+              <g class="p5">
+                <path d="M104 11h10l6 13h-16z" fill="#d9e8ff" />
+                <path d="M126 28h5v6h-5zM92 24h7" stroke="#a995ff" stroke-width="2" fill="#a995ff" />
+              </g>
+              <g class="p6">
+                <circle cx="22" cy="42" r="8" fill="#120b2c" stroke="#cfc6ee" stroke-width="3" />
+                <circle cx="44" cy="42" r="8" fill="#120b2c" stroke="#cfc6ee" stroke-width="3" />
+                <circle cx="108" cy="42" r="8" fill="#120b2c" stroke="#cfc6ee" stroke-width="3" />
+              </g>
+              <g class="p7">
+                <path d="M4 2h84v32H4z" fill="#ffffff" />
+                <path d="M18 2v32M32 2v32M46 2v32M60 2v32M74 2v32" stroke="#d5caf6" stroke-width="2" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+    </main>
+    <footer class="next">
+      <div class="wrap">
+        <h2>More case studies</h2>
+        <div class="nx-g">
+          <a class="nx nx-fl" href="../fleetly/index.html"
+            ><b>Fleetly</b><span class="q">The dashboard that answers back</span></a
+          ><a class="nx nx-lynx" href="../lynx/index.html"
+            ><b>Lynx</b><span class="q">Is this car clear to move?</span></a
+          ><a class="nx nx-ap" href="../approach/index.html"
+            ><b>Approach</b><span class="q">What happens after Apply?</span></a
+          ><a class="nx nx-ib" href="../ibis/index.html"><b>Ibis</b><span class="q">Who has the file?</span></a
+          ><a class="nx nx-pg" href="../../playground/index.html"
+            ><b>Playground</b><span class="q">Seven small ones you can play with</span></a
+          >
+        </div>
+      </div>
+    </footer>
+    <a class="dock" id="dock" href="prototype.html" data-proto aria-label="Use prototype"
+      ><span>Prototype</span><kestrel-app wide shot="plant" aria-hidden="true"></kestrel-app
+    ></a>
+    <script src="../../shared/js/paths.js"></script>
+    <script src="../../shared/vendor/gsap.min.js"></script>
+    <script src="../../shared/js/scroll-effects.js"></script>
+    <script src="../../shared/js/prototype-base.js"></script>
+    <script src="icons.js"></script>
+    <script src="prototype.js"></script>
+    <script src="../../shared/js/case-study.js"></script>
+    <script src="page.js"></script>
+    <script src="logbook.js"></script>
+    <script src="../../shared/js/vehicle-art.js"></script>
+    <script src="../../shared/js/next-project.js"></script>
+    <script src="../../shared/js/section-trail.js"></script>
+  </body>
+</html>

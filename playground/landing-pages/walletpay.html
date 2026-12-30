@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wallet Pay: everyday money, in one place</title>
+    <link rel="icon" href="../../shared/images/favicon.svg" />
+    <meta
+      name="description"
+      content="Landing page concept by Ritesh Shete for Wallet Pay, a payment app redesign for Saudi Arabia."
+    />
+    <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="landing.css" />
+    <link rel="stylesheet" href="../../shared/css/scroll-effects.css" />
+    <style>
+      :root {
+        --bg: #f2f8f9;
+        --ink: #06343f;
+        --text: #3c5b63;
+        --hw: 400;
+      }
+      body {
+        font-family: 'Readex Pro', system-ui, sans-serif;
+        font-weight: 300;
+      }
+      .hero {
+        position: relative;
+        height: 100svh;
+        min-height: 620px;
+        color: #fff;
+        --ink: #fff;
+        --bg: #06343f;
+        background: #0a4a5c;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .hero > img {
+        position: absolute;
+        inset: 0 0 0 auto;
+        width: 74%;
+        z-index: 0;
+        object-position: 50% 50%;
+        -webkit-mask: linear-gradient(90deg, #0000, #000 34%);
+        mask: linear-gradient(90deg, #0000, #000 34%);
+      }
+      .hero:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, #053a49d9, #053a4900 52%);
+      }
+      .hero > * {
+        position: relative;
+        z-index: 1;
+      }
+      .hero .nav {
+        width: 100%;
+      }
+      .hero .bt {
+        margin-top: auto;
+        padding-bottom: 56px;
+      }
+      .hero h1 {
+        font-size: clamp(46px, min(6vw, 11vh), 100px);
+        line-height: 0.98;
+        letter-spacing: -0.045em;
+        max-width: 7em;
+      }
+      .hero p {
+        font-size: 21px;
+        margin: 22px 0 28px;
+        max-width: 23em;
+      }
+      .one {
+        text-align: center;
+      }
+      .one h2 {
+        margin-bottom: 12px;
+      }
+      .acts {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 52px;
+      }
+      .acts button {
+        border: 0;
+        border-radius: 28px;
+        background: #dcecef;
+        color: var(--ink);
+        min-height: 300px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        text-align: left;
+        cursor: pointer;
+        font-size: clamp(20px, 1.9vw, 28px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        transition:
+          background 0.35s,
+          color 0.35s,
+          transform 0.35s;
+      }
+      .acts svg {
+        width: 52px;
+        height: 52px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .acts button:hover {
+        transform: translateY(-6px);
+      }
+      .acts [aria-pressed='true'] {
+        background: #0a5f76;
+        color: #fff;
+      }
+      .on1 {
+        font-size: 24px;
+        color: var(--ink);
+        min-height: 3em;
+        margin-top: 28px;
+      }
+      .send {
+        background: #06343f;
+        color: #a9cbd3;
+        --ink: #fff;
+      }
+      .sg {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 64px;
+        align-items: center;
+      }
+      .card {
+        background: #fff;
+        color: #3c5b63;
+        border-radius: 34px;
+        padding: 34px;
+      }
+      .card > b {
+        display: block;
+        font-size: clamp(40px, 4.6vw, 70px);
+        font-weight: 400;
+        letter-spacing: -0.045em;
+        color: #06343f;
+        line-height: 1.1;
+      }
+      .sl {
+        position: relative;
+        height: 72px;
+        border-radius: 99px;
+        background: #dcecef;
+        margin: 26px 0 14px;
+        display: grid;
+        place-items: center;
+        color: #06343f;
+        overflow: hidden;
+      }
+      .sl span {
+        padding-left: 50px;
+      }
+      .sl input {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        opacity: 0;
+        margin: 0;
+        cursor: grab;
+      }
+      .sl i {
+        position: absolute;
+        left: 7px;
+        top: 7px;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: #0a7c98;
+        pointer-events: none;
+        display: grid;
+        place-items: center;
+        color: #fff;
+      }
+      .sl:focus-within {
+        outline: 3px solid #0a7c98;
+        outline-offset: 3px;
+      }
+      .rw {
+        position: relative;
+        color: #fff;
+        --ink: #fff;
+        background: #0a4f86;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+      .rw img {
+        max-height: 900px;
+        min-height: 600px;
+      }
+      .rw > div {
+        align-self: center;
+        padding: clamp(40px, 6vw, 100px);
+      }
+      .rw p {
+        font-size: 21px;
+        margin: 18px 0 30px;
+        max-width: 22em;
+      }
+      .tr {
+        height: 18px;
+        border-radius: 99px;
+        background: #ffffff33;
+        overflow: hidden;
+      }
+      .tr i {
+        display: block;
+        height: 100%;
+        background: #8fe3ff;
+        border-radius: 99px;
+        transform-origin: 0 0;
+        transform: scaleX(0.24);
+      }
+      .tr + span {
+        display: block;
+        margin-top: 10px;
+      }
+      .fin {
+        text-align: center;
+        padding: clamp(80px, 11vw, 170px) 0;
+      }
+      .fin h2 {
+        margin-bottom: 32px;
+      }
+      .end {
+        border-top: 1px solid #06343f26;
+      }
+      @media (max-width: 860px) {
+        .hero > img {
+          object-position: 55% 0;
+          height: 66%;
+          width: 100%;
+          -webkit-mask: none;
+          mask: none;
+        }
+        .hero:after {
+          background: linear-gradient(#053a4966, #053a4900 30%, #0a4a5c 62%);
+        }
+        .hero .bt {
+          padding-bottom: 30px;
+        }
+        .hero p {
+          font-size: 18px;
+          margin: 12px 0 18px;
+        }
+        .acts {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .acts button {
+          min-height: 150px;
+          padding: 18px;
+        }
+        .acts button:last-child {
+          grid-column: 1/-1;
+          min-height: 110px;
+        }
+        .sg,
+        .rw {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 36px;
+        }
+        .rw {
+          gap: 0;
+        }
+        .rw img {
+          min-height: 0;
+          height: 440px;
+        }
+        .card {
+          padding: 24px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <img
+        class="ph"
+        src="../images/walletpay-home.webp"
+        width="1400"
+        height="1043"
+        alt="The Wallet Pay home screen on a phone, on blue fabric"
+      />
+      <nav class="nav"><b>Wallet Pay</b><a class="cta" href="#send">Send something</a></nav>
+      <div class="wrap bt">
+        <h1>Everyday money, in one place</h1>
+        <p>Wallet, transfers, bills and rewards for Saudi Arabia. One app that feels clear, and safe.</p>
+        <a class="cta" href="#one">See what’s one tap away</a>
+      </div>
+    </header>
+    <main>
+      <section class="sec one" id="one">
+        <div class="wrap">
+          <h2>Everything is one step away</h2>
+          <p class="play" style="justify-content: center"><b>Try it</b><span>Tap what you came to do.</span></p>
+          <div class="acts" id="A"></div>
+          <p class="on1" id="A1" aria-live="polite"></p>
+        </div>
+      </section>
+      <section class="sec send" id="send">
+        <div class="wrap sg">
+          <div>
+            <h2>Sending should feel like letting go</h2>
+            <p style="font-size: 21px; margin-top: 20px; max-width: 24em">
+              A slide is hard to do by accident and easy to do on purpose. That’s the whole safety message.
+            </p>
+          </div>
+          <div class="card">
+            <p class="play" style="--ink: #06343f"><b>Try it</b><span>Slide to send SAR 100.</span></p>
+            Wallet balance<b id="W">SAR 10,000</b>
+            <div class="sl">
+              <span>Slide to send</span
+              ><input id="S" type="range" min="0" max="100" value="0" aria-label="Slide to send SAR 100" /><i
+                class="nudge"
+                ><svg
+                  width="26"
+                  height="26"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.400"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12h14M13 6l6 6-6 6" /></svg
+              ></i>
+            </div>
+            <p id="T" aria-live="polite">Nothing leaves until you reach the end.</p>
+          </div>
+        </div>
+      </section>
+      <section class="rw">
+        <img
+          class="ph"
+          src="../images/walletpay-rewards.webp"
+          width="1120"
+          height="1400"
+          loading="lazy"
+          alt="The rewards screen, showing 120 of 500 points"
+        />
+        <div>
+          <h2>Points you can see growing</h2>
+          <p>Rewards wait until they’re useful. Then they show up with the distance left, not a banner.</p>
+          <div class="tr"><i id="R"></i></div>
+          <span id="RN">120 of 500 points</span>
+        </div>
+      </section>
+      <section class="fin">
+        <div class="wrap">
+          <h2>Less to manage. More to get on with.</h2>
+          <a class="cta" href="#one">Try it again</a>
+        </div>
+      </section>
+    </main>
+    <footer class="end">
+      <div class="wrap">
+        <span>Concept by Ritesh Shete. Not a live product. Amounts are examples.</span
+        ><a href="../index.html#walletpay">Read how I got here</a>
+      </div>
+    </footer>
+    <script src="../../shared/js/paths.js"></script>
+    <script src="../../shared/vendor/gsap.min.js"></script>
+    <script src="../../shared/js/scroll-effects.js"></script>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        gs = !stillPage && window.gsap;
+      const A = [
+        [
+          'Top up',
+          'M4 7h16v12H4zM12 16v-6M9 12.500l3-3 3 3',
+          'On the balance itself. You never leave the number you’re changing.',
+        ],
+        ['Send', 'M4 12l16-7-6 15-3-6z', 'Next to top up, with the people you paid last already there.'],
+        [
+          'Scan',
+          'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5M4 12h16',
+          'In the centre of the menu, where your thumb already rests.',
+        ],
+        ['Pay a bill', 'M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6', 'Shows up when a bill is due, not all month long.'],
+        ['Shop', 'M5 8h14l-1 12H6zM9 8a3 3 0 016 0', 'Offers sit below everyday money, never in front of it.'],
+      ];
+      $('#A').innerHTML = A.map(
+        (a) =>
+          `<button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${a[1]}"/></svg>${a[0]}</button>`,
+      ).join('');
+      const ab = [...$('#A').children],
+        pick = (i) => {
+          ab.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+          $('#A1').textContent = A[i][2];
+        };
+      ab.forEach((b, i) => (b.onclick = () => pick(i)));
+      pick(0);
+      scrollTabs(ab, pick, $('.one'), { pass: true });
+      let bal = 10000,
+        pt = 120;
+      const S = $('#S'),
+        k = $('.sl i'),
+        mv = () => {
+          k.style.transform = `translateX(${(S.value / 100) * ($('.sl').clientWidth - 72)}px)`;
+          $('.sl span').style.opacity = 1 - S.value / 70;
+        };
+      S.oninput = () => {
+        k.classList.remove('nudge');
+        mv();
+      };
+      S.onchange = () => {
+        if (S.value >= 92) {
+          bal = Math.max(0, bal - 100);
+          pt = Math.min(500, pt + 10);
+          $('#W').textContent = 'SAR ' + bal.toLocaleString('en-US');
+          $('#T').textContent = 'Sent. That earned you 10 points.';
+          $('#RN').textContent = pt + ' of 500 points';
+          $('#R').style.transform = `scaleX(${pt / 500})`;
+          if (gs) gs.from('#W', { y: -14, duration: 0.5, ease: 'back.out(3)' });
+        }
+        const o = { n: +S.value };
+        if (gs)
+          gs.to(o, {
+            n: 0,
+            duration: 0.45,
+            ease: 'power3.out',
+            onUpdate() {
+              S.value = o.n;
+              mv();
+            },
+          });
+        else {
+          S.value = 0;
+          mv();
+        }
+      };
+      if (!stillPage) scrub($('.tr'), (p) => ($('#R').style.transform = `scaleX(${(pt / 500) * p})`), 0.95, 0.6);
+    </script>
+  </body>
+</html>

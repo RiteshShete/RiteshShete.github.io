@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>About Ritesh Shete</title>
+    <link rel="icon" href="../shared/images/favicon.svg" />
+    <meta
+      name="description"
+      content="Ritesh Shete is a product builder and UI/UX designer in Mumbai who figures things out and builds things that matter."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Caveat:wght@500;600&family=Open+Sans:ital,wght@0,400..700;1,500&family=Outfit:wght@600&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../shared/css/site.css" />
+    <link rel="stylesheet" href="../shared/css/scroll-effects.css" />
+    <link rel="stylesheet" href="../shared/css/next-project.css" />
+    <link rel="stylesheet" href="../home/home.css" />
+    <link rel="stylesheet" href="../home/walk.css" />
+    <style>
+      .agw {
+        padding-inline: max(32px, calc((100vw - 1296px) / 2)) !important;
+      }
+      @media (max-width: 860px) {
+        .agw {
+          padding-inline: 16px !important;
+        }
+      }
+      /* About opens with six years. The page looks the way Ritesh worked in that year */
+      .yy {
+        height: 460vh;
+        position: relative;
+      }
+      .sty {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+        overflow: hidden;
+        background: #fff;
+      }
+      .pg {
+        position: absolute;
+        inset: 0;
+        padding: clamp(70px, 11svh, 110px) max(32px, calc((100vw - 1296px) / 2)) 150px;
+        overflow: hidden;
+      }
+      .pg .s {
+        font-size: clamp(40px, min(6.2vw, 11svh), 104px);
+        line-height: 0.98;
+        letter-spacing: -0.05em;
+        color: #111;
+        font-weight: 500;
+        margin: 0;
+        max-width: 10.5em;
+      }
+      .y0 {
+        background: #fff;
+        font-family: 'Times New Roman', Times, serif;
+        color: #000;
+      }
+      .y0 .s {
+        font:
+          700 clamp(34px, 4vw, 52px)/1.15 'Times New Roman',
+          Times,
+          serif;
+        letter-spacing: 0;
+        color: #000;
+        margin-bottom: 0.6em;
+      }
+      .y0 * {
+        font-family: inherit;
+      }
+      .y0 p,
+      .y0 li {
+        font-size: 20px;
+        color: #000;
+        margin-bottom: 0.8em;
+      }
+      .y0 u {
+        color: #00e;
+      }
+      .y0 hr {
+        margin: 18px 0;
+      }
+      .y1 {
+        background: #e4e5e9;
+      }
+      .y1 .fr {
+        position: relative;
+        background: #fff;
+        border: 2px solid #1f7af0;
+        padding: clamp(20px, 4vw, 54px);
+        width: min(900px, 100%);
+        margin-top: 26px;
+      }
+      .y1 .fr:before {
+        content: 'Frame 1, first design job';
+        position: absolute;
+        left: 0;
+        top: -30px;
+        color: #1f7af0;
+        font-size: 16px;
+      }
+      .y1 .fr i {
+        position: absolute;
+        width: 11px;
+        height: 11px;
+        background: #fff;
+        border: 2px solid #1f7af0;
+      }
+      .y1 .cu {
+        position: absolute;
+        right: -20px;
+        bottom: -54px;
+        color: #fff;
+        background: #1f7af0;
+        border-radius: 3px 14px 14px;
+        padding: 4px 13px;
+        font-size: 16px;
+      }
+      .y1 .fr p {
+        margin-top: 18px;
+        color: #3d3d42;
+        max-width: 30em;
+      }
+      .y2 {
+        background: #f2f4f8;
+      }
+      .y2 .gd {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+        gap: 14px;
+        margin-top: 10px;
+      }
+      .y2 .c {
+        background: #fff;
+        border: 1px solid #dde1ea;
+        border-radius: 12px;
+        padding: 20px 22px;
+      }
+      .y2 .s {
+        font-size: clamp(34px, min(4.6vw, 8svh), 76px);
+      }
+      .y2 .r {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid #e6e9f0;
+        padding: 9px 0;
+        color: #111;
+      }
+      .y2 .r span:last-child {
+        color: #1c7a4a;
+      }
+      .y2 .dm {
+        grid-column: 1/-1;
+      }
+      .y2 .dm div {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0 30px;
+        margin-top: 8px;
+      }
+      .y2 .dm span {
+        border-top: 1px solid #e6e9f0;
+        padding: clamp(8px, 1.8svh, 18px) 0;
+        font-size: clamp(18px, 2vw, 28px);
+        letter-spacing: -0.02em;
+        color: #111;
+      }
+      @media (max-width: 860px), (max-height: 700px) {
+        .y2 .dm {
+          display: none;
+        }
+      }
+      @media (max-width: 860px) and (max-height: 760px) {
+        .y2 .c + .c {
+          display: none;
+        }
+      }
+      .y3 {
+        background: #fbfbf8;
+        font-family: Caveat, cursive;
+      }
+      .y3 .s {
+        font-family: Caveat, cursive;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        font-size: clamp(46px, min(6.8vw, 12svh), 112px);
+        line-height: 0.92;
+      }
+      .y3 p {
+        font-size: 28px;
+        line-height: 1.1;
+        color: #1f5fd0;
+        margin-top: 14px;
+        max-width: 22em;
+      }
+      .y3 img {
+        position: absolute;
+        right: 3vw;
+        bottom: 120px;
+        width: min(48vw, 720px);
+        height: auto;
+        mix-blend-mode: multiply;
+      }
+      /* The poster. One unit, --u, scales every part, so the photo and the letters always meet at the same place */
+      .y4 {
+        --u: min((100svh - var(--top) - var(--bot)) / 311, (100vw - 64px) / 609, 1296px / 609);
+        --top: 136px;
+        --bot: 146px;
+        --pc: var(--accent);
+        --black: #14110f;
+        background: var(--paper);
+        padding: 0;
+        color: var(--black);
+      }
+      .ticker {
+        position: absolute;
+        inset: 66px 0 auto;
+        display: flex;
+        margin: 0;
+        overflow: hidden;
+        background: var(--black);
+        color: #edeae4;
+        font-size: 16px;
+        letter-spacing: 0.09em;
+        line-height: 38px;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      .ticker span {
+        flex: none;
+        animation: ticker 46s linear infinite;
+      }
+      .ticker:hover span {
+        animation-play-state: paused;
+      }
+      .ticker i {
+        display: inline-block;
+        width: 9px;
+        height: 9px;
+        margin: 0 24px 2px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      @keyframes ticker {
+        to {
+          transform: translateX(-100%);
+        }
+      }
+      .poster {
+        position: absolute;
+        left: 50%;
+        top: calc(50% + 0.5 * (var(--top) - var(--bot)));
+        width: calc(609 * var(--u));
+        height: calc(311 * var(--u));
+        transform: translate(-50%, -50%);
+      }
+      .poster > *,
+      .poster h1 span {
+        position: absolute;
+      }
+      .poster h1 {
+        inset: 0;
+        margin: 0;
+        color: var(--pc);
+        font:
+          400 calc(113 * var(--u)) / 1 'Poster Caslon',
+          'Times New Roman',
+          serif;
+        letter-spacing: -0.035em;
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+      /* the box of a letter is taller than the letter: -.16em puts the top of the capitals on the line */
+      .poster h1 span {
+        left: 0;
+        top: calc(var(--t, 0) * var(--u));
+        margin-top: -0.12em;
+        z-index: 2;
+      }
+      .poster .im {
+        --t: 100;
+      }
+      .poster .ri {
+        --t: 100;
+        left: calc(270 * var(--u));
+        z-index: 4;
+      }
+      .poster .fr {
+        left: calc(142 * var(--u));
+        top: calc(100 * var(--u));
+        width: calc(150 * var(--u));
+        height: calc(209 * var(--u));
+        background: #fff;
+        z-index: 1;
+      }
+      /* open at the top, so the hair comes out of the frame and in front of HELLO */
+      .poster .me {
+        left: calc(142 * var(--u));
+        top: calc(100 * var(--u));
+        width: calc(150 * var(--u));
+        height: calc(209 * var(--u));
+        clip-path: inset(-60% 0 0);
+        z-index: 3;
+      }
+      .poster .me img {
+        position: absolute;
+        left: calc(-75 * var(--u));
+        bottom: 0;
+        width: calc(300 * var(--u));
+        max-width: none;
+        height: auto;
+      }
+      .poster .ro {
+        left: calc(338 * var(--u));
+        top: calc(2 * var(--u));
+        z-index: 5;
+        display: grid;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: #edeae4;
+        font:
+          400 calc(37 * var(--u)) / 1 'Poster Caslon',
+          'Times New Roman',
+          serif;
+        letter-spacing: -0.03em;
+        cursor: pointer;
+        text-align: left;
+      }
+      .poster .ro span {
+        width: max-content;
+        padding: 0.13em 0.32em 0.2em;
+        border-radius: 0.36em;
+        background: var(--black);
+        transition: transform 0.4s var(--out);
+      }
+      .poster .ro span + span {
+        margin: -0.12em 0 0 1.35em;
+      }
+      .poster .ro:hover span {
+        transform: translateX(0.12em);
+      }
+      .poster .ro:hover span + span {
+        transform: translateX(-0.12em);
+      }
+      .poster .ab {
+        left: calc(318 * var(--u));
+        top: calc(212 * var(--u));
+        width: calc(250 * var(--u));
+        margin: 0;
+        color: var(--black);
+        font-size: max(17px, calc(9.4 * var(--u)));
+        line-height: 1.38;
+      }
+      .poster .go {
+        color: var(--accent-ink);
+        font-size: max(17px, calc(11 * var(--u)));
+        line-height: 1.12;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        text-underline-offset: 0.18em;
+        text-decoration-thickness: 1px;
+      }
+      .poster .go svg {
+        position: absolute;
+        left: calc(100% + 0.5em);
+        bottom: 0.1em;
+        width: 2em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.3;
+        overflow: visible;
+        transition: transform 0.3s var(--out);
+      }
+      .poster .go:hover svg {
+        transform: translate(4px, -4px);
+      }
+      .poster .go + .go:hover svg {
+        transform: translate(-4px, 4px);
+      }
+      .poster .go {
+        left: 0;
+        top: calc(216 * var(--u));
+      }
+      .poster .go + .go {
+        left: calc(50 * var(--u));
+        top: calc(262 * var(--u));
+      }
+      .poster .go + .go svg {
+        left: auto;
+        right: calc(100% + 0.5em);
+      }
+      .poster .su {
+        right: 0;
+        bottom: calc(6 * var(--u));
+        width: calc(27 * var(--u));
+        stroke: var(--pc);
+        stroke-width: 7;
+        rotate: calc(var(--v, 0) * 200deg);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .poster h1 span {
+          animation: up 0.9s var(--out) backwards;
+        }
+        .poster .im {
+          animation-delay: 0.08s;
+        }
+        .poster .ri {
+          animation-delay: 0.3s;
+        }
+        .poster .fr,
+        .poster .me {
+          animation: up 1s 0.12s var(--out) backwards;
+        }
+        .poster .ro span {
+          animation: pop 0.5s 0.65s var(--out) backwards;
+        }
+        .poster .ro span + span {
+          animation-delay: 0.75s;
+        }
+      }
+      @media (max-height: 760px) {
+        .sty .yb {
+          bottom: 22px;
+        }
+        .y4 {
+          --top: 124px;
+          --bot: 96px;
+        }
+      }
+      @keyframes up {
+        from {
+          opacity: 0;
+          translate: 0 calc(26 * var(--u));
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          scale: 0.7;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .ticker span {
+          animation: none;
+        }
+      }
+      .yb {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 64px;
+        z-index: 9;
+      }
+      .yb .wrap > div {
+        display: flex;
+        background: #fff;
+        border-radius: 99px;
+        padding: 5px;
+        box-shadow: 0 10px 30px -12px #0007;
+        max-width: 620px;
+      }
+      .yb button {
+        flex: 1;
+        border: 0;
+        background: none;
+        border-radius: 99px;
+        min-height: 46px;
+        font-size: 18px;
+        color: #111;
+        cursor: pointer;
+        font-variant-numeric: tabular-nums;
+      }
+      .yb [aria-current] {
+        background: #111;
+        color: #fff;
+      }
+      .sty .tb {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        z-index: 9;
+        color: #111;
+        transition: color 0.3s;
+      }
+      .edge {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: #111;
+        z-index: 8;
+        left: 0;
+        will-change: transform;
+        visibility: hidden;
+      }
+      @media (max-width: 860px) {
+        .pg {
+          padding-inline: 16px;
+        }
+        .y1 .cu {
+          right: 8px;
+          bottom: -40px;
+        }
+        .y2 .gd {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .y3 img {
+          width: 94vw;
+          right: 3vw;
+          bottom: 128px;
+        }
+        .y3 p {
+          font-size: 25px;
+        }
+        /* phone: HELLO, then I’M with the role, the photo, and the name across the jumper */
+        .y4 {
+          --u: min((100svh - 310px) / 366, (100vw - 32px) / 305);
+        }
+        .ticker {
+          top: 54px;
+          font-size: 15px;
+          line-height: 34px;
+        }
+        .poster {
+          top: 108px;
+          width: calc(305 * var(--u));
+          height: auto;
+          transform: translateX(-50%);
+        }
+        .poster .ro {
+          left: calc(150 * var(--u));
+          top: calc(104 * var(--u));
+          font-size: calc(35 * var(--u));
+        }
+        .poster .ro span + span {
+          margin-left: 0.7em;
+        }
+        .poster .fr,
+        .poster .me {
+          left: calc(72 * var(--u));
+          top: calc(216 * var(--u));
+          height: calc(150 * var(--u));
+          width: calc(170 * var(--u));
+        }
+        .poster .me img {
+          width: calc(236 * var(--u));
+          left: calc(-33 * var(--u));
+        }
+        .poster .ri {
+          --t: 300;
+          left: 0;
+          font-size: calc(102 * var(--u));
+        }
+        .poster .ab {
+          left: 50%;
+          top: calc(366 * var(--u) + 26px);
+          width: calc(100vw - 32px);
+          transform: translateX(-50%);
+          font-size: 18px;
+        }
+        .poster .su,
+        .poster .go {
+          display: none;
+        }
+        @media (max-width: 370px) {
+          .y4 {
+            --u: min((100svh - 340px) / 366, (100vw - 32px) / 305);
+          }
+        }
+        @media (min-height: 780px) {
+          .y4 {
+            --u: min((100svh - 392px) / 366, (100vw - 32px) / 305);
+          }
+          .poster .go {
+            display: block;
+            top: calc(366 * var(--u) + 122px);
+            font-size: 18px;
+          }
+          .poster .go + .go {
+            top: calc(366 * var(--u) + 122px);
+            left: auto;
+            right: 0;
+          }
+          .poster .go br {
+            display: none;
+          }
+          .poster .go svg {
+            width: 1.1em;
+            top: -0.05em;
+            bottom: auto;
+          }
+        }
+        .yb button {
+          font-size: 16.5px;
+        }
+      }
+    </style>
+  </head>
+  <body data-all="sell think off smile pal days ai notme work said jobs reels tools cases next">
+    <header class="yy" id="yy">
+      <div class="sty" id="sty">
+        <nav class="wrap tb">
+          <b><a href="../index.html">Ritesh Shete</a></b
+          ><a href="../work/index.html">Work</a><a href="index.html" aria-current="page">About</a
+          ><a href="../playground/index.html">Playground</a><a href="#pal"><span class="lg">Leave a </span>note</a>
+        </nav>
+        <section class="pg y4">
+          <p class="ticker" aria-hidden="true">
+            <span
+              >Product builder<i></i>Storyteller<i></i>Problem solver<i></i>Product builder<i></i>Storyteller<i
+              ></i>Problem solver<i></i>Product builder<i></i>Storyteller<i></i>Problem solver<i></i></span
+            ><span
+              >Product builder<i></i>Storyteller<i></i>Problem solver<i></i>Product builder<i></i>Storyteller<i
+              ></i>Problem solver<i></i>Product builder<i></i>Storyteller<i></i>Problem solver<i></i
+            ></span>
+          </p>
+          <div class="poster">
+            <h1 aria-label="Hello, I’m Ritesh">
+              <span aria-hidden="true">Hello</span><span class="im" aria-hidden="true">I’m</span
+              ><span class="ri" aria-hidden="true">Ritesh</span>
+            </h1>
+            <i class="fr"></i>
+            <div class="me">
+              <img src="../home/images/portrait-cutout.webp" width="1254" height="1254" alt="Ritesh Shete" />
+            </div>
+            <button type="button" class="ro" id="ro"><span>product</span><span>builder</span></button>
+            <p class="ab">
+              I’m a product builder and UI/UX designer in Mumbai. I design it, then I build it. I figure things out, and
+              I build things that matter.
+            </p>
+            <a class="go" href="../work/index.html"
+              >See <br />my work<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 23 23 1M12 1h11v11" /></svg></a
+            ><a class="go" href="#pal"
+              >Leave <br />a note<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 1 1 23M12 23H1V12" /></svg
+            ></a>
+            <svg class="su" viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M50 32V4" transform="rotate(0 50 50)" />
+              <path d="M50 32V4" transform="rotate(22.5 50 50)" />
+              <path d="M50 32V4" transform="rotate(45 50 50)" />
+              <path d="M50 32V4" transform="rotate(67.5 50 50)" />
+              <path d="M50 32V4" transform="rotate(90 50 50)" />
+              <path d="M50 32V4" transform="rotate(112.5 50 50)" />
+              <path d="M50 32V4" transform="rotate(135 50 50)" />
+              <path d="M50 32V4" transform="rotate(157.5 50 50)" />
+              <path d="M50 32V4" transform="rotate(180 50 50)" />
+              <path d="M50 32V4" transform="rotate(202.5 50 50)" />
+              <path d="M50 32V4" transform="rotate(225 50 50)" />
+              <path d="M50 32V4" transform="rotate(247.5 50 50)" />
+              <path d="M50 32V4" transform="rotate(270 50 50)" />
+              <path d="M50 32V4" transform="rotate(292.5 50 50)" />
+              <path d="M50 32V4" transform="rotate(315 50 50)" />
+              <path d="M50 32V4" transform="rotate(337.5 50 50)" />
+            </svg>
+          </div>
+        </section>
+        <section class="pg y0">
+          <h2 class="s">Hello, world. I’m Ritesh and I want to know how things work</h2>
+          <p>I am studying Information Technology at Mumbai University.</p>
+          <ul>
+            <li>2020 to 2024</li>
+            <li>Learning how software is made</li>
+          </ul>
+          <hr />
+          <p><u>Scroll to see what happens next</u></p>
+        </section>
+        <section class="pg y1">
+          <div class="fr">
+            <i style="left: -7px; top: -7px"></i><i style="right: -7px; top: -7px"></i
+            ><i style="left: -7px; bottom: -7px"></i><i style="right: -7px; bottom: -7px"></i>
+            <h2 class="s">I’m Ritesh and I design the thing people touch</h2>
+            <p>
+              I start working as a designer while I’m still studying. Problem-solving, creativity and technology, all in
+              one job.
+            </p>
+            <span class="cu">Ritesh</span>
+          </div>
+        </section>
+        <section class="pg y2">
+          <div class="gd">
+            <div class="c">
+              <h2 class="s">I’m Ritesh and I make complicated work easier</h2>
+              <p style="margin-top: 14px">
+                Real enterprise products change my mind. Design isn’t about making screens look good.
+              </p>
+            </div>
+            <div class="c">
+              <b>What I ask first</b>
+              <div class="r"><span>What’s the problem?</span><span>Always</span></div>
+              <div class="r"><span>Who has it?</span><span>Always</span></div>
+              <div class="r"><span>What does the business need?</span><span>Always</span></div>
+            </div>
+            <div class="c dm">
+              <b>Industries I design for</b>
+              <div>
+                <span>Enterprise tools</span><span>Automotive</span><span>Fintech</span><span>HR</span
+                ><span>E-commerce</span><span>Productivity</span>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="pg y3">
+          <h2 class="s">I’m Ritesh and I build for a problem I can see</h2>
+          <p>
+            I watch my mother manage orders for her business, and Sellbook begins. I also get the Shining Star Award at
+            work.
+          </p>
+          <img src="../playground/images/sellbook-book.webp" width="1400" height="788" alt="" />
+        </section>
+        <i class="edge" id="edge"></i>
+        <div class="yb">
+          <div class="wrap"><div role="group" aria-label="Years" id="yb"></div></div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="wrap" style="padding-block: clamp(72px, 9vw, 130px) 10px">
+        <h2 style="font-size: clamp(38px, 5vw, 76px); letter-spacing: -0.04em; margin-bottom: 18px; max-width: 11em">
+          I’m more than the screens I design
+        </h2>
+        <p class="lead">
+          Design is one part of it. I like understanding technology, trying ideas and finding out how things work.
+        </p>
+      </section>
+      <div data-agenda></div>
+    </main>
+    <section class="end" id="pal">
+      <div class="wrap" data-pal></div>
+      <footer class="wrap ftr">
+        <span style="margin-right: auto">Ritesh Shete, Mumbai</span
+        ><span data-links style="display: flex; gap: 24px"></span>
+      </footer>
+    </section>
+    <script src="../shared/js/paths.js"></script>
+    <script src="../shared/vendor/gsap.min.js"></script>
+    <script src="../shared/js/scroll-effects.js"></script>
+    <script src="../shared/js/pal-widgets.js"></script>
+    <script src="../home/home.js"></script>
+    <script src="../shared/js/vehicle-art.js"></script>
+    <script src="../shared/js/next-project.js"></script>
+    <script src="../home/mascot.js"></script>
+    <script src="../home/walk.js"></script>
+    <script src="../home/home-plan.js"></script>
+    <script>
+      // scrolling wipes from one year to the next. Each year rests for a while before the next one arrives
+      const Y = ['Today', 2020, 2023, 2024, 2025],
+        pg = $$('.pg'),
+        yy = $('#yy'),
+        N = pg.length - 1;
+      $('#yb').innerHTML = Y.map((y, i) => `<button type="button" data-yy="${i}">${y}</button>`).join('');
+      const yv = () => clamp01(-yy.getBoundingClientRect().top / (yy.offsetHeight - innerHeight)) * N,
+        go6 = () => {
+          const v = yv();
+          let ex = null;
+          pg.forEach((p, i) => {
+            if (!i) return;
+            const k = stillPage ? (v >= i - 0.5 ? 1 : 0) : clamp01((v - (i - 1) - 0.32) / 0.5);
+            p.style.clipPath = `inset(0 0 0 ${(1 - k) * 100}%)`;
+            p.style.visibility = k ? '' : 'hidden';
+            if (k > 0 && k < 1) ex = (1 - k) * innerWidth;
+          });
+          const e = $('#edge');
+          e.style.visibility = ex == null ? 'hidden' : 'visible';
+          if (ex != null) e.style.transform = `translateX(${ex}px)`;
+          const n = Math.min(N, Math.round(v + (v % 1 > 0.5 ? 0 : 0.08)));
+          $$('[data-yy]').forEach((b, i) =>
+            i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'),
+          );
+          $('#sty').style.setProperty('--v', v);
+        };
+      $('#yb').onclick = (e) => {
+        const b = e.target.closest('button');
+        if (b)
+          scrollTo({
+            top: yy.offsetTop + ((yy.offsetHeight - innerHeight) * b.dataset.yy) / N,
+            behavior: stillPage ? 'auto' : 'smooth',
+          });
+      };
+      // tap the black label for the next thing Ritesh is
+      const R = [
+        ['product', 'builder'],
+        ['UI/UX', 'designer'],
+        ['story', 'teller'],
+        ['problem', 'solver'],
+      ];
+      let ro = 0;
+      $('#ro').onclick = () => {
+        ro = (ro + 1) % R.length;
+        $$('#ro span').forEach((e, i) => {
+          e.textContent = R[ro][i];
+          if (!stillPage) e.animate([{ scale: 0.8, opacity: 0.3 }, {}], { duration: 260, easing: 'ease-out' });
+        });
+      };
+      onScroll(go6);
+      go6();
+    </script>
+  </body>
+</html>

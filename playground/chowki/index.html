@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Chowki, a night round. Research by Ritesh Shete</title>
+    <link rel="icon" href="../../shared/images/favicon.svg" />
+    <meta
+      name="description"
+      content="Research and wireframes for an idea: a watchman for the property you own. Told as one night on guard."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../shared/css/site.css" />
+    <link rel="stylesheet" href="../../shared/css/scroll-effects.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="rounds.css" />
+    <link rel="stylesheet" href="../../shared/css/phone-dialog.css" />
+    <link rel="stylesheet" href="../../shared/css/next-project.css" />
+  </head>
+  <body>
+    <div class="clk" aria-hidden="true">
+      <svg viewBox="0 0 40 40">
+        <circle cx="20" cy="20" r="18" />
+        <path id="ch" d="M20 20V10" />
+        <path id="cm" d="M20 20V6" /></svg
+      ><span id="ct">6:40 pm</span>
+    </div>
+    <header class="dusk" id="dusk" data-t="1120">
+      <div class="dk">
+        <div class="pic" data-pic aria-hidden="true"></div>
+        <nav class="wrap top"><a href="../index.html">Playground</a></nav>
+        <div class="wrap">
+          <h1>Is everything alright, and would I know if it wasn’t?</h1>
+          <p class="lead">
+            Chowki is an idea for a watchman who guards the property you own. I researched it and wireframed it in five
+            days. This is that work, told as one night on guard.
+          </p>
+          <button type="button" class="pr0" data-proto>
+            <svg width="15" height="16" viewBox="0 0 15 16" fill="currentColor" aria-hidden="true">
+              <path d="M1 1.500v13L14 8z" /></svg
+            >Use the prototype
+          </button>
+        </div>
+        <p class="cue"><i aria-hidden="true"></i>Scroll, and the sun goes down</p>
+      </div>
+    </header>
+    <main>
+      <section class="nite" id="nite" data-t="1320">
+        <svg
+          id="sc"
+          viewBox="0 0 1600 900"
+          preserveAspectRatio="xMidYMax slice"
+          role="img"
+          aria-label="Three properties at night: a flat, a plot of land and a shop hidden by fog. A watchman stands between them with a torch."
+        ></svg>
+        <div class="wrap ttl">
+          <p class="hr">10 pm</p>
+          <h2>First, a walk around the property</h2>
+        </div>
+        <div class="wrap job">
+          <p class="play">
+            <b>Try it</b><span>Move the torch. Five things are worth writing down before morning.</span>
+          </p>
+          <ol id="log" aria-live="polite"></ol>
+        </div>
+      </section>
+      <section class="n1" data-t="1380">
+        <div class="wrap two">
+          <div>
+            <p class="hr">11 pm</p>
+            <h2>Nobody planned to own five properties</h2>
+          </div>
+          <div>
+            <p class="big2">This owner didn’t invest. They accumulated.</p>
+            <p>
+              A flat, an inherited apartment, family land back home. They’re in their fifties, they earn well, they have
+              no time, and they’ve made peace with not fully understanding any of it.
+            </p>
+            <p>
+              They can live with a messy drawer of papers. They can’t live with a fraud or a loan that sits on the
+              record for years, until a buyer’s lawyer refuses the deal.
+            </p>
+            <div class="meta">
+              <div><span>Type</span>Research, exploration</div>
+              <div><span>Timeline</span>5 days</div>
+              <div><span>Role</span>Product designer</div>
+              <div><span>What came out</span>14 risks, 3 flows, 45 wireframes</div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="n1" data-t="1440">
+        <div class="wrap">
+          <p class="hr">12 am</p>
+          <div class="hd2">
+            <h2>Fourteen ways to lose what you own while you’re asleep</h2>
+            <p>
+              I mapped what goes wrong with property in India. It fell into four groups, so here it is as a building
+              with four floors.
+            </p>
+          </div>
+          <p class="play"><b>Try it</b><span>Put a light on in any window.</span></p>
+          <div class="bld">
+            <div class="face" id="face"></div>
+            <div class="tell" id="tell" aria-live="polite"></div>
+          </div>
+        </div>
+      </section>
+      <section class="n2" data-t="1560">
+        <div class="wrap">
+          <p class="big2 qt">
+            Property owners in India don’t lose their property in one dramatic moment. They lose it quietly.
+          </p>
+          <p class="hr">2 am</p>
+          <div class="hd2">
+            <h2>The damage isn’t the event. It’s the gap.</h2>
+            <p>
+              Something changes on a record. Months later, you find out. Everything that makes it hard to fix happens in
+              between.
+            </p>
+          </div>
+          <div class="gapx">
+            <div class="pile" id="pile" aria-hidden="true"></div>
+            <div>
+              <p class="play"><b>Try it</b><span>Drag to choose when you find out.</span></p>
+              <p class="big2" id="gW"></p>
+              <p id="gT" aria-live="polite"></p>
+              <label
+                >You find out <output id="gO"></output><input type="range" id="gR" min="0" max="4" step="1" value="0"
+              /></label>
+              <p class="fine">The order comes from the research. The pile is a picture, not measured data.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="n2" data-t="1620">
+        <div class="wrap">
+          <p class="hr">3 am</p>
+          <div class="hd2">
+            <h2>My first version was a folder called “property”</h2>
+            <p>Scan the papers, store them safely, find them fast. When that wasn’t enough, I kept adding fixes.</p>
+          </div>
+          <p class="play"><b>Try it</b><span>Add my four fixes. Then ask both of them the owner’s question.</span></p>
+          <div class="vs" id="vs">
+            <article id="lk">
+              <h3>A locker for documents</h3>
+              <svg viewBox="0 0 320 210" aria-hidden="true">
+                <path d="M20 14h280v182H20z" fill="#51607f" />
+                <path d="M36 28h248v154H36z" fill="#1c2540" />
+                <g fill="#efe5cf">
+                  <path d="M58 92l92-10 9 88-92 10z" />
+                  <path d="M122 78l86 6-6 92-86-6z" fill="#fbf4e4" />
+                  <path d="M184 90l82-8 8 86-82 8z" />
+                </g>
+                <g stroke="#8d8571" stroke-width="3"><path d="M134 100l58 4M133 114l58 4M132 128l40 3" /></g>
+                <g class="f0">
+                  <path d="M58 92l-1-13 34-4 2 13zM122 78l1-13 34 2-1 13zM232 85l-1-13 34-3 1 13z" fill="#8fb4ff" />
+                </g>
+                <g class="f1" font-family="Instrument Sans,sans-serif" font-size="12" font-weight="600" fill="#0f5f3b">
+                  <path d="M68 142h62v20H68zM136 144h62v20h-62zM206 140h62v20h-62z" fill="#cdf4d3" />
+                  <text x="99" y="156" text-anchor="middle">Complete</text>
+                  <text x="167" y="158" text-anchor="middle">Complete</text>
+                  <text x="237" y="154" text-anchor="middle">Complete</text>
+                </g>
+                <g class="f2">
+                  <path d="M44 34h232v26H44z" fill="#dcccff" />
+                  <path d="M54 43h150M54 51h96" stroke="#6b56a8" stroke-width="3" />
+                </g>
+                <g class="f3">
+                  <path d="M52 190h216" stroke="#ffc65c" stroke-width="3" />
+                  <g fill="#ffc65c">
+                    <circle cx="72" cy="190" r="6" />
+                    <circle cx="160" cy="190" r="6" />
+                    <circle cx="248" cy="190" r="6" />
+                  </g>
+                </g>
+              </svg>
+              <div class="fx" role="group" aria-label="Fixes for the locker"></div>
+              <p class="ans" aria-live="polite"></p>
+            </article>
+            <article>
+              <h3>A watchman for properties</h3>
+              <svg viewBox="0 0 320 210" aria-hidden="true">
+                <path d="M0 190h320" stroke="#ffc65c" stroke-width="3" />
+                <path d="M70 190v-92l78-52 78 52v92z" fill="#d98f52" />
+                <path d="M58 104l90-60 90 60" fill="none" stroke="#efe5cf" stroke-width="9" stroke-linejoin="round" />
+                <path d="M128 190v-48h40v48z" fill="#1c2540" />
+                <path d="M92 122h26v24H92zM178 122h26v24h-26z" fill="#ffc65c" />
+                <g transform="translate(262 104)" class="man2"></g>
+              </svg>
+              <p class="ans"></p>
+            </article>
+          </div>
+          <button type="button" class="ask2" id="vb">“Is everything alright with my properties?”</button>
+          <p class="turn">
+            Every fix was fair on its own. Together they showed the real problem: the owner still had to feed it before
+            it could help. A document can’t tell you when something changes. Only something that keeps looking can.
+          </p>
+        </div>
+      </section>
+      <section class="n2" data-t="1650" id="model">
+        <div class="wrap">
+          <p class="hr">3:30 am</p>
+          <div class="hd2">
+            <h2>So I put the property in the middle</h2>
+            <p>
+              From storing to watching. That one change decided what every screen is about. On my board it was a tree,
+              and in the app its branches became the tabs.
+            </p>
+          </div>
+          <div class="om" id="om">
+            <div class="tr">
+              <span class="ow">Owner</span><span class="pr">Property<small>the thing being watched</small></span>
+              <div class="br4">
+                <button type="button" aria-pressed="true"><b>Status</b>Clear, needs attention, or can’t check</button
+                ><button type="button" aria-pressed="false"><b>Timeline</b>Every mutation, every change, ever</button
+                ><button type="button" aria-pressed="false"><b>Documents</b>Evidence, fetched or attached</button
+                ><button type="button" aria-pressed="false">
+                  <b>Change record</b>What changed, in plain words, and how to resolve it
+                </button>
+              </div>
+            </div>
+            <div class="ph"></div>
+          </div>
+        </div>
+      </section>
+      <section class="n3 rds" data-t="1680">
+        <div class="wrap">
+          <p class="hr">4 am</p>
+          <div class="hd2">
+            <h2>Three rounds, box by box</h2>
+            <p>
+              These are the flows from my board. Scroll to walk them. The phone shows the screen for each box, and its
+              buttons work.
+            </p>
+          </div>
+          <p class="play"><b>Try it</b><span>Where the path splits, you choose.</span></p>
+          <div id="rounds"></div>
+        </div>
+      </section>
+      <section class="n3" data-t="1740">
+        <div class="wrap">
+          <p class="hr">5 am</p>
+          <div class="hd2">
+            <h2>Four dead ends, and what the watchman says</h2>
+            <p>
+              Silence that looks like safety is the one failure this product can’t afford. So each dead end got its own
+              rule and its own words.
+            </p>
+          </div>
+          <div class="fogs" id="fogs"></div>
+        </div>
+      </section>
+      <section class="room" data-t="1770">
+        <div class="wrap">
+          <p class="hr">5:30 am</p>
+          <div class="hd2">
+            <h2>The guard room</h2>
+            <p>
+              One screen for each thing the watchman might have to say. Tap any of them, and the prototype opens at that
+              point.
+            </p>
+          </div>
+          <div class="fil" role="group" aria-label="Show a group of wireframes"></div>
+          <div class="wall" id="wall"></div>
+          <p class="fine">
+            I drew 45 wireframes, at different heights and with different buttons. They have since been redrawn here in
+            one phone size, with one set of parts and the same words. Five that repeated another screen were merged into
+            it, and three missing ones were added, which leaves 43. Names, dates and records are samples.
+          </p>
+          <div class="bds">
+            <h3>And the boards they came from</h3>
+            <div
+              class="strip"
+              id="strip"
+              tabindex="0"
+              role="region"
+              aria-label="Research boards, scrolls sideways"
+            ></div>
+          </div>
+        </div>
+      </section>
+      <section class="dawn" data-t="1800">
+        <div class="dk">
+          <div class="pic" data-pic aria-hidden="true"></div>
+          <div class="wrap">
+            <p class="hr">6 am</p>
+            <p class="cl">Good night watch is boring. The hard part is staying believable while nothing happens.</p>
+          </div>
+        </div>
+      </section>
+      <section class="day">
+        <div class="wrap two">
+          <h2>What I’d still need to prove</h2>
+          <div>
+            <ul>
+              <li>Will people hand over a survey number before they’ve seen any value?</li>
+              <li>Does “we couldn’t check” build trust, or does it sound like an excuse?</li>
+              <li>How many quiet weeks can pass before someone forgets Chowki is there?</li>
+            </ul>
+            <p>Chowki is still an idea. Nothing here is built, and nobody outside has tested it yet.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="next">
+      <div class="wrap">
+        <h2>Keep playing</h2>
+        <div class="nx-g">
+          <a class="nx nx-pg" href="../index.html"><b>Playground</b><span class="q">The other small ones</span></a
+          ><a class="nx nx-ap" href="../../case-studies/approach/index.html"
+            ><b>Approach</b><span class="q">What happens after Apply?</span></a
+          ><a class="nx nx-fl" href="../../case-studies/fleetly/index.html"
+            ><b>Fleetly</b><span class="q">The dashboard that answers back</span></a
+          ><a class="nx nx-ke" href="../../case-studies/kestrel/index.html"
+            ><b>Kestrel</b><span class="q">Where is it stuck?</span></a
+          >
+        </div>
+      </div>
+    </footer>
+    <dialog id="vw" class="bd" aria-labelledby="vwT">
+      <button type="button" class="x" aria-label="Close">×</button>
+      <div class="im"><img alt="" /></div>
+      <div class="tx">
+        <p class="c"></p>
+        <h3 id="vwT"></h3>
+        <p class="n"></p>
+        <div class="pn"><button type="button">Previous</button><button type="button">Next</button></div>
+      </div>
+    </dialog>
+    <script src="../../shared/js/paths.js"></script>
+    <script src="../../shared/vendor/gsap.min.js"></script>
+    <script src="../../shared/js/scroll-effects.js"></script>
+    <script src="../../shared/js/prototype-base.js"></script>
+    <script src="prototype.js"></script>
+    <script src="page.js"></script>
+    <script src="rounds.js"></script>
+    <script src="../../shared/js/vehicle-art.js"></script>
+    <script src="../../shared/js/next-project.js"></script>
+  </body>
+</html>

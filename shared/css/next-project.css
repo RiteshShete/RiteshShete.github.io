@@ -1,0 +1,417 @@
+/* "Next case study" cards at the end of every case study */
+footer.next {
+  display: block;
+  border: 0;
+  margin: 0;
+  background: #fff;
+  padding: 88px 0 120px;
+}
+.next .wrap {
+  display: block;
+}
+.next h2 {
+  margin: 0 0 28px;
+}
+.nx-g {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.next a.nx {
+  position: relative;
+  display: block;
+  height: 420px;
+  border-radius: 16px;
+  overflow: hidden;
+  text-decoration: none;
+  padding: 26px 28px;
+  isolation: isolate;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nx b,
+.nx .q {
+  position: relative;
+  z-index: 2;
+  display: block;
+  color: inherit;
+}
+.nx b {
+  font-size: 17px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+.nx .q {
+  font-size: clamp(25px, 2.5vw, 34px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-top: 6px;
+  max-width: 11em;
+}
+.nx .go {
+  position: absolute;
+  z-index: 3;
+  right: 22px;
+  bottom: 22px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  display: grid;
+  place-items: center;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nx.on .go {
+  transform: translateX(4px) scale(1.1);
+}
+.nx:active {
+  transform: scale(0.985);
+}
+.nx:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 4px;
+}
+.nx .art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.nx svg.art {
+  width: 100%;
+  height: 100%;
+}
+/* Lynx: the barrier lifts and the car rolls */
+.nx-lynx {
+  background: linear-gradient(#e9eef0, #cfd8dc);
+  color: #111;
+}
+.nx-lynx .car {
+  transition: transform 1.1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nx-lynx.on .car {
+  transform: translateX(96px);
+}
+.nx-lynx .arm {
+  transform-origin: 492px 262px;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.nx-lynx.on .arm {
+  transform: rotate(78deg);
+}
+.nx-lynx .lamp {
+  fill: #d8210f;
+  transition: fill 0.3s;
+}
+.nx-lynx.on .lamp {
+  fill: #0d7a3a;
+}
+.nx-lynx .no,
+.nx-lynx .ok {
+  transition: opacity 0.25s;
+}
+.nx-lynx .ok,
+.nx-lynx.on .no {
+  opacity: 0;
+}
+.nx-lynx.on .ok {
+  opacity: 1;
+}
+/* Ibis: the last signature is written, then the file is tied shut */
+.nx-ib {
+  background: var(--glow-l), #dfe5fb;
+  color: #12123f;
+}
+.nx-ib :is(.pen, .tie) {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 0.4s,
+    opacity 0.2s;
+}
+.nx-ib.on :is(.pen, .tie) {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition:
+    stroke-dashoffset 1s ease-in-out,
+    opacity 0.1s;
+}
+.nx-ib .pg {
+  transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.nx-ib.on .pg {
+  transform: translateY(-16px);
+}
+.nx-ib.on .tie,
+.nx-ib.on .ok,
+.nx-ib.on .no {
+  transition-delay: 0.9s;
+}
+.nx-ib :is(.no, .ok) {
+  transition: opacity 0.25s;
+}
+.nx-ib .ok,
+.nx-ib.on .no {
+  opacity: 0;
+}
+.nx-ib.on .ok {
+  opacity: 1;
+}
+/* Kestrel: a line of sight from the ledge finds the nearest shop */
+.nx-ke {
+  background: #2a1670;
+  color: #fff;
+}
+.nx-ke .art {
+  background:
+    linear-gradient(#24106bf2, #4a2ac38c 45%, #1a0d4a99),
+    url(../../case-studies/kestrel/images/plant-overview.webp) 50% 70% / cover;
+}
+.nx-ke > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.nx-ke line {
+  stroke: #fff;
+  stroke-width: 2;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.nx-ke.on line {
+  opacity: 0.9;
+}
+.nx-ke .shop {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: #ffffff26;
+  color: #fff;
+  font-size: 15px;
+  white-space: nowrap;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+}
+.nx-ke .shop.at {
+  background: #fff;
+  color: #2a1670;
+  transform: translate(-50%, -50%) scale(1.12);
+}
+.nx-ke .shop.bad.at {
+  background: #d92d20;
+  color: #fff;
+}
+/* Fleetly: a question types itself and the answer arrives */
+.nx-fl {
+  background: var(--glow-l), #dcd5fd;
+  color: #111;
+}
+.nx-fl .ph2 {
+  position: absolute;
+  right: 8%;
+  top: 172px;
+  width: min(300px, 62%);
+  height: 420px;
+  border-radius: 34px;
+  border: 8px solid #15131f;
+  background: linear-gradient(#fff 0 34%, #8f86f4 34%);
+  padding: 18px 14px;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.nx-fl.on .ph2 {
+  transform: translateY(-20px);
+}
+.nx-fl .ans {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 15px;
+  line-height: 1.35;
+  box-shadow: 0 8px 24px #32208a33;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.4s,
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  margin-top: 12px;
+}
+.nx-fl.done .ans {
+  opacity: 1;
+  transform: none;
+}
+.nx-fl .ans i {
+  font-style: normal;
+  color: #b42318;
+  font-weight: 600;
+  display: block;
+}
+.nx-fl .ask {
+  background: #17105c;
+  color: #fff;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 15px;
+  line-height: 1.35;
+  min-height: 62px;
+}
+.nx-fl .ask:after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: #fff;
+  margin-left: 2px;
+  vertical-align: -2px;
+}
+.nx-fl.done .ask:after {
+  opacity: 0;
+}
+/* Approach: the invite crosses the table and comes back answered */
+.nx-ap {
+  background: linear-gradient(90deg, #dcefea 50%, #fde6cd 50%);
+  color: #16202e;
+}
+.nx-ap .inv {
+  position: absolute;
+  left: 28px;
+  bottom: 84px;
+  width: min(300px, 62%);
+  height: 112px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 18px 20px;
+  box-shadow: 0 18px 40px -16px #16202e59;
+  font-size: 17px;
+  transition: left 0.8s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.nx-ap .inv b {
+  font-size: 18px;
+  font-weight: 600;
+  opacity: 1;
+  white-space: nowrap;
+}
+.nx-ap .inv span {
+  position: absolute;
+  left: 20px;
+  bottom: 16px;
+  border-radius: 9px;
+  padding: 6px 14px;
+  color: #fff;
+  transition: opacity 0.3s;
+}
+.nx-ap .a1 {
+  background: #0b6f61;
+}
+.nx-ap .a2 {
+  background: #b04c05;
+  opacity: 0;
+}
+.nx-ap.on .inv {
+  left: calc(100% - min(300px, 62%) - 28px);
+}
+.nx-ap.on .a1 {
+  opacity: 0;
+}
+.nx-ap.on .a2 {
+  opacity: 1;
+  transition-delay: 0.45s;
+}
+/* Playground: a pile of small things that fans out */
+.nx-pg {
+  background: #ffd84a;
+  color: #17130a;
+}
+.nx-pg .art i {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  width: 38%;
+  aspect-ratio: 4/3.3;
+  margin-left: -19%;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 14px 28px -12px #0006;
+  transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.nx-pg i:nth-child(1) {
+  transform: rotate(-7deg);
+}
+.nx-pg i:nth-child(2) {
+  transform: rotate(4deg);
+}
+.nx-pg i:nth-child(3) {
+  transform: rotate(-2deg);
+}
+.nx-pg i:nth-child(4) {
+  transform: rotate(2deg);
+}
+.nx-pg.on i:nth-child(1) {
+  transform: translate(-74%, -14%) rotate(-9deg);
+}
+.nx-pg.on i:nth-child(2) {
+  transform: translate(-22%, -34%) rotate(-3deg);
+}
+.nx-pg.on i:nth-child(3) {
+  transform: translate(34%, -26%) rotate(5deg);
+}
+.nx-pg.on i:nth-child(4) {
+  transform: translate(-6%, 8%) rotate(1deg);
+}
+/* an odd card at the end takes the whole row */
+@media (min-width: 761px) {
+  .nx-g > :last-child:nth-child(odd) {
+    grid-column: 1/-1;
+  }
+  .nx-pg:last-child:nth-child(odd) .art i {
+    left: 74%;
+    width: 22%;
+    margin-left: -11%;
+  }
+}
+@media (max-width: 760px) {
+  footer.next {
+    padding: 56px 0 96px;
+  }
+  .nx-g {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .next a.nx {
+    height: 340px;
+    padding: 22px;
+  }
+  .nx-fl .ph2 {
+    top: 146px;
+  }
+  .nx .q {
+    max-width: none;
+  }
+  .nx-ap .inv {
+    width: 228px;
+    padding: 14px 16px;
+    height: 98px;
+  }
+  .nx-ap .inv b {
+    font-size: 15.5px;
+  }
+  .nx-ap .inv span {
+    left: 16px;
+    bottom: 13px;
+  }
+  .nx-ap.on .inv {
+    left: calc(100% - 256px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx,
+  .nx * {
+    transition: none !important;
+  }
+}

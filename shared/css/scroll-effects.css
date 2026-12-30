@@ -1,0 +1,224 @@
+/* Blue areas are never flat: a glow at the top right that fades into the page's own blue. Use it as
+   "background: var(--glow), <the blue>", and --glow-l on a pale blue. Not for product screens, buttons or statuses.
+   No % in the size of a glow: Chrome then drops the whole background. */
+:root {
+  --glow:
+    radial-gradient(max(56vw, 460px) 640px at 80% 6%, #2f6bff8a, #2f6bff00), linear-gradient(#0000 20%, #00000047);
+  --glow-l:
+    radial-gradient(max(56vw, 460px) 640px at 82% 4%, #fffc, #fff0), linear-gradient(165deg, #0000 25%, #6f8fff2b);
+}
+/* Pinned scenes shared by the case studies. .go is added by scroll.js only when motion is allowed. */
+.drill {
+  --vh: 100vh;
+}
+@supports (height: 1svh) {
+  .drill {
+    --vh: 100svh;
+  }
+}
+.drill.go {
+  height: calc(var(--vh) + var(--n) * var(--step, 46vh));
+}
+.go .pinned {
+  position: sticky;
+  top: var(--bar, 0px);
+  height: calc(var(--vh) - var(--bar, 0px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (max-height: 600px) {
+  .drill.go {
+    height: auto;
+  }
+  .go .pinned {
+    position: static;
+    height: auto;
+  }
+}
+/* tabs that turn while you scroll */
+:root {
+  --sb: 0px;
+}
+.sw {
+  min-width: 0;
+}
+.sw.fit > .sp {
+  position: sticky;
+}
+.sh {
+  display: none;
+}
+.fit .sh {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px !important;
+  line-height: 1.3;
+  margin: 10px 0 0 !important;
+  color: var(--mute);
+}
+.sh i {
+  flex: none;
+  width: 14px;
+  height: 21px;
+  border: 1.5px solid currentColor;
+  border-radius: 8px;
+  position: relative;
+}
+.sh i:after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 3px;
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  border-radius: 1px;
+  background: currentColor;
+  animation: shw 1.6s infinite;
+}
+@keyframes shw {
+  60%,
+  to {
+    transform: translateY(6px);
+    opacity: 0;
+  }
+}
+.fit .steps button {
+  position: relative;
+  overflow: hidden;
+}
+.fit .steps [aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: calc(var(--f, 0) * 100%);
+  background: var(--fill, #ffffffa6);
+}
+/* the heading row of a walkthrough, with the way into the real thing */
+.wlk-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.wlk-h h3,
+.wlk-h h2 {
+  margin: 0;
+}
+/* one label for everything you can play with */
+.play {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px !important;
+  color: var(--ink);
+  line-height: 1.35;
+  max-width: none !important;
+}
+.play b {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--play, var(--ink));
+  color: var(--play-ink, #fff);
+  border-radius: 99px;
+  padding: 6px 14px 6px 10px;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.play b:before {
+  content: '';
+  width: 17px;
+  height: 19px;
+  background: currentColor;
+  -webkit-mask: var(--hand) center/contain no-repeat;
+  mask: var(--hand) center/contain no-repeat;
+  --hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 19'%3E%3Cpath d='M6 1.5a1.5 1.5 0 013 0V8l4.700.9A2.500 2.500 0 0115.700 11.700l-.7 4.300A3 3 0 0112 18.500H8a3 3 0 01-2.300-1.100L1.400 12.300a1.400 1.400 0 012-2L6 12z'/%3E%3C/svg%3E");
+}
+@keyframes nudge {
+  0% {
+    box-shadow: 0 0 0 0 var(--ring);
+  }
+  70%,
+  to {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+.fresh {
+  --ring: color-mix(in srgb, var(--play, var(--ink)) 55%, transparent);
+}
+.fresh .nudge {
+  animation: nudge 1.7s infinite;
+}
+.gcov {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 24px;
+  background: color-mix(in srgb, #fff 82%, transparent) !important;
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  border-radius: inherit;
+  color: var(--text);
+}
+.gcov > b {
+  font-size: 22px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.gcov span {
+  max-width: 300px;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.gcov .btn {
+  margin-top: 8px;
+  --ring: color-mix(in srgb, var(--play, var(--ink)) 55%, transparent);
+  animation: nudge 1.7s infinite;
+}
+@media (max-width: 760px) {
+  .fit #how button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 0;
+  }
+  .fit #how button span {
+    display: none;
+  }
+  .sh {
+    font-size: 14px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nudge,
+  .gcov .btn,
+  .sh i:after {
+    animation: none !important;
+  }
+}
+.dock.dock.aside {
+  opacity: 0;
+  visibility: hidden;
+}
+.fit .steps:has(+ .sh) {
+  margin-bottom: 0;
+}
+.fit .steps + .sh {
+  margin: 10px 0 16px !important;
+}
+.wlk .steps + .sh {
+  margin-bottom: 0 !important;
+}

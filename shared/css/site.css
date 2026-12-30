@@ -1,0 +1,131 @@
+/* The base for the home, about, work and playground pages: type, page width, focus and calm motion. Only add what every one of them needs. */
+:root {
+  --ink: #111;
+  --text: #3d3d42;
+  /* the portfolio's orange. --accent-ink is the darker one, for small text */
+  --accent: #e85500;
+  --accent-ink: #b64200;
+  --paper: radial-gradient(circle, #14110f24 1px, #0000 1.3px) 50% 0/26px 26px #edeae4;
+}
+@font-face {
+  font-family: 'Poster Caslon';
+  src: url('../fonts/libre-caslon-condensed.woff2') format('woff2');
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font:
+    400 18px/1.5 'Instrument Sans',
+    system-ui,
+    sans-serif;
+  color: #3d3d42;
+  background: #fff;
+}
+h1,
+h2,
+h3,
+b {
+  color: #111;
+  font-weight: 500;
+}
+h1 {
+  font-size: clamp(64px, 13vw, 196px);
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  margin: 36px 0 30px -0.05em;
+}
+h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+h3 {
+  font-size: 24px;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+a {
+  color: inherit;
+}
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 3px;
+}
+.wrap {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 32px;
+  width: 100%;
+}
+nav.top {
+  padding: 22px 0;
+}
+.lead {
+  font-size: 23px;
+  line-height: 1.4;
+  max-width: 27em;
+  color: #111;
+}
+input[type='range'] {
+  width: 100%;
+  height: 44px;
+  accent-color: #111;
+}
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 40px;
+  border-block: 1px solid #dedee2;
+  padding: 14px 0;
+  font-size: 17px;
+  color: #111;
+}
+.meta span {
+  display: block;
+  color: #68686f;
+  font-size: 16px;
+}
+@media (max-width: 760px) {
+  .wrap {
+    padding: 0 16px;
+  }
+  .lead {
+    font-size: 20px;
+  }
+  h1 {
+    margin-top: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* the big condensed headline of the four main pages */
+.poster-h {
+  font-family: 'Poster Caslon', 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-indent: 0;
+  color: var(--accent);
+}

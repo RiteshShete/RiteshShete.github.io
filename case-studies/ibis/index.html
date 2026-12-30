@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ibis case study, Ritesh Shete</title>
+    <link rel="icon" href="../../shared/images/favicon.svg" />
+    <meta
+      name="description"
+      content="Ibis case study: one file for every internal audit, and one person who has it right now."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600&family=Zilla+Slab:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap&text=FaridaAnandNehaThomasSudha"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../../shared/css/scroll-effects.css" />
+    <link rel="stylesheet" href="../../shared/css/case-study.css" />
+    <link rel="stylesheet" href="page.css" />
+    <link rel="stylesheet" href="logbook.css" />
+    <link rel="stylesheet" href="../../shared/css/summary-cards.css" />
+    <link rel="stylesheet" href="../../shared/css/next-project.css" />
+    <link rel="stylesheet" href="../../shared/css/section-trail.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap">
+        <nav class="top">
+          <a href="../../index.html" style="color: inherit; text-decoration: none"><b>Ritesh Shete</b></a>
+        </nav>
+        <h1>Who has the file?</h1>
+        <div class="intro">
+          <p class="lead">
+            A large car maker audits itself hundreds of times a year. Ibis gives each audit one file, six steps, and the
+            name of the person it’s waiting for.
+          </p>
+          <div class="acts" id="use">
+            <a class="btn k" href="prototype.html" data-proto>Use prototype</a
+            ><button type="button" class="btn" id="share" data-url="prototype.html">Copy prototype link</button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="folder">
+          <span class="tab">Supplier onboarding, Q1</span>
+          <div class="sheet">
+            <ibis-app
+              shot="review"
+              wide
+              aria-label="An audit in Ibis at step four of six. It is waiting for Thomas to review the report"
+            ></ibis-app>
+          </div>
+          <div class="slip">
+            <h2>File movement</h2>
+            <ol id="slip"></ol>
+          </div>
+          <div class="lip">
+            <span>Internal audit</span
+            ><svg viewBox="0 0 150 64" aria-hidden="true">
+              <path class="string" d="M44 32C30 12 22 44 44 50S74 22 50 14 14 30 26 58 70 74 84 100" />
+              <circle cx="44" cy="32" r="13" />
+              <circle cx="106" cy="32" r="13" />
+              <circle class="pin" cx="44" cy="32" r="3" />
+              <circle class="pin" cx="106" cy="32" r="3" /></svg
+            ><span>2026 to 27</span>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div class="wrap ticket">
+      <div><span>Role</span>Lead designer</div>
+      <div><span>Timeline</span>2 months</div>
+      <div><span>Team</span>Project lead, design manager, product managers, 4 developers</div>
+      <div><span>Client</span>Large car maker, India</div>
+      <div><span>Platform</span>Web</div>
+    </div>
+    <nav class="line" aria-label="Case study sections">
+      <div class="wrap">
+        <ol>
+          <li><a href="#program">Program</a></li>
+          <li><a href="#announce">Announce</a></li>
+          <li><a href="#check">Checkpoints</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#report">Report</a></li>
+          <li><a href="#log">Logbook</a></li>
+          <li><a href="#review">Review</a></li>
+          <li><a href="#signoff">Sign off</a></li>
+        </ol>
+        <div class="tape" aria-hidden="true"><i></i><b>0%</b></div>
+      </div>
+    </nav>
+    <main>
+      <section
+        class="bf"
+        aria-label="The 60-second version"
+        style="
+          --g1: var(--glow);
+          --g3: var(--glow-l);
+          --b1: #0b0b5c;
+          --b2: #f0d9a6;
+          --f2: #2f2308;
+          --b3: #dfe5fb;
+          --f3: #12123f;
+          --bw: 500;
+        "
+      >
+        <div class="wrap">
+          <div class="bf-h">
+            <h2>The 60-second version</h2>
+            <p>Three cards hold the whole story. Everything after them is the detail.</p>
+          </div>
+          <div class="bf-d">
+            <article class="bf-c">
+              <div class="bf-t"><b>The problem</b><span>Nobody could see the whole audit</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>Every audit was spread over inboxes, sheets and folders.</h3>
+                  <p>
+                    Hundreds of audits a year ran on reminders. When one stopped, it took a round of messages to learn
+                    who it was waiting for.
+                  </p>
+                </div>
+                <div class="bf-q">
+                  <span>Who’s reviewing this one?</span><span>Is this the final checklist?</span
+                  ><strong>3<small>places to look for one audit</small></strong>
+                </div>
+              </div>
+            </article>
+            <article class="bf-c">
+              <div class="bf-t"><b>The call</b><span>Design the handover, not only the forms</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>One audit is a file that changes hands ten times.</h3>
+                  <p>
+                    Five people pass it on. So each step ends by giving the file to a named person, and the status says
+                    who that is.
+                  </p>
+                </div>
+                <div class="bf-x">
+                  Asked for<s>Digitise the audit process</s>Designed around
+                  <ol>
+                    <li>The admin picks a lead auditor</li>
+                    <li>The lead announces and assigns</li>
+                    <li>Auditors prove each checkpoint</li>
+                    <li>One signature closes the file</li>
+                  </ol>
+                </div>
+              </div>
+            </article>
+            <article class="bf-c">
+              <div class="bf-t"><b>The outcome</b><span>One platform for the whole audit</span></div>
+              <div class="bf-b">
+                <div>
+                  <h3>You open an audit and see whose turn it is.</h3>
+                  <p>
+                    Program, evidence, comments, report and signature stay in one place. An observation stays open until
+                    it’s fixed.
+                  </p>
+                </div>
+                <div class="bf-s">
+                  <ibis-app
+                    wide
+                    shot="evidence"
+                    aria-label="A checkpoint in Ibis, with the evidence beside the comments about it"
+                  ></ibis-app>
+                </div>
+                <div class="bf-n">
+                  <div>
+                    <div class="num">65%</div>
+                    less admin work to coordinate audits
+                  </div>
+                  <div>
+                    <div class="num">70%</div>
+                    faster to assign a program and bring people in
+                  </div>
+                  <div>
+                    <div class="num">80%</div>
+                    more real-time visibility
+                  </div>
+                  <div>
+                    <div class="num">5</div>
+                    roles on one file
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-label="How it works" style="padding-top: 0">
+        <div class="wrap">
+          <div class="wlk" id="hw">
+            <div class="wlk-h">
+              <h3>How it works</h3>
+              <a class="btn" id="howGo" href="prototype.html" data-proto>Try this step in the prototype</a>
+            </div>
+            <div class="steps" id="how"></div>
+            <div class="walk">
+              <div class="scr"><ibis-app id="howApp" shot="assign" aria-label="Ibis screen"></ibis-app></div>
+              <div aria-live="polite">
+                <h3 id="howT"></h3>
+                <p id="howP" style="margin-top: 8px"></p>
+              </div>
+            </div>
+          </div>
+          <p class="small" style="margin-top: 20px">
+            Redrawn from the shipped web screens, with sample people, suppliers, scores and dates. I changed what my own
+            <a href="#log">logbook</a> found. The yellow strip is a guide for this prototype, and the phone version is
+            new.
+          </p>
+          <div class="why gap">
+            <svg
+              viewBox="0 0 560 300"
+              role="img"
+              aria-label="An ibis, a wading bird with a long curved beak, drawing a line of ink with the tip of it"
+            >
+              <path d="M24 272H536" stroke="#cfd5ee" stroke-width="2" />
+              <g fill="none" stroke="#12123f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M176 190l-8 42 10 38M206 190l6 40-4 40M158 272h32M192 272h34" />
+              </g>
+              <path
+                d="M66 168c18-46 74-74 128-62 38 8 56 32 46 58-10 28-52 40-96 34-28-4-50-14-78-30z"
+                fill="#fff"
+                stroke="#12123f"
+                stroke-width="5"
+                stroke-linejoin="round"
+              />
+              <path d="M58 160c26-2 60 2 84 20-30 14-66 8-96-6z" fill="#12123f" />
+              <path
+                d="M216 116c10-14 14-32 12-50-3-28 18-46 42-42 14 2 22 10 26 20 40 6 82 40 104 128 4 18 6 40 6 58-22-92-60-146-116-156-10 8-22 10-28 18-10 14-6 40-14 62-8 16-22 18-32 2z"
+                fill="#12123f"
+              />
+              <circle cx="270" cy="46" r="5" fill="#fff" />
+              <path
+                class="ink"
+                d="M404 230C396 210 380 214 384 238S416 262 424 244 440 214 448 230 446 258 460 248 476 226 482 238 496 248 528 236"
+                fill="none"
+                stroke="#a3283a"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+            </svg>
+            <div>
+              <h2>It’s called Ibis for a reason</h2>
+              <p style="margin-top: 18px">
+                In ancient Egypt, Thoth was the scribe of the gods. He had the head of an ibis, and at every judgement
+                he stood by and wrote down the verdict.
+              </p>
+              <p style="margin-top: 14px">That’s the job here: be present at every step, and write it down.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band tint" id="program">
+        <div class="wrap">
+          <div class="head">
+            <h2>Everyone did their part. Nobody could see the whole</h2>
+            <p>
+              One audit touched a spreadsheet, a chain of emails and a shared folder. Each place was fine by itself.
+              None of them knew about the other two.
+            </p>
+          </div>
+          <div id="gather">
+            <div class="steps" id="gB"></div>
+            <div class="desk" id="desk"></div>
+            <p id="gT" class="cap" aria-live="polite"></p>
+          </div>
+          <div class="gap g c2 cols">
+            <div>
+              <h3>The brief as given</h3>
+              <p>
+                <s>Digitise the audit process.</s> Replace the sheets, emails and folders with one platform. Success is
+                every audit being on it.
+              </p>
+            </div>
+            <div>
+              <h3>The problem underneath</h3>
+              <p>
+                An audit changes hands ten times, and that’s when nothing goes wrong. Put the same forms online and it
+                can still stop at each one. Success is nobody having to ask who has it.
+              </p>
+            </div>
+          </div>
+          <div class="gap" id="hand">
+            <h3>Ten handovers, on a good day</h3>
+            <p class="p" style="margin-bottom: 20px">
+              Follow one audit through every screen and count each time it moves to someone else. Then count what
+              happens when somebody says no.
+            </p>
+            <p class="play"><b>Try it</b><span>Send something back, and watch the path grow.</span></p>
+            <div class="steps" id="hB"></div>
+            <div class="path">
+              <div class="num" id="hN" aria-live="polite"></div>
+              <ol id="hP"></ol>
+            </div>
+            <p class="cap" id="hT"></p>
+          </div>
+          <div class="gap">
+            <h3>What went wrong, step by step</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Step</th>
+                  <th>What happened</th>
+                  <th>Who felt it</th>
+                </tr>
+                <tr>
+                  <td>Program</td>
+                  <td>Allocating audits and bringing people in was done by hand, one message at a time</td>
+                  <td>Admin</td>
+                </tr>
+                <tr>
+                  <td>Announce</td>
+                  <td>Program, checklist and mail lived in different places</td>
+                  <td>Lead auditor</td>
+                </tr>
+                <tr>
+                  <td>Checkpoints</td>
+                  <td>It wasn’t clear who owned what, so work waited for a reminder</td>
+                  <td>Auditor</td>
+                </tr>
+                <tr>
+                  <td>Report</td>
+                  <td>Reviews were slow, and nobody could see where they had got to</td>
+                  <td>Reviewer</td>
+                </tr>
+                <tr>
+                  <td>Sign off</td>
+                  <td>Leaders had no live view, and last year’s audit was hard to find again</td>
+                  <td>Chief auditor</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+          <p class="big gap">
+            An audit rarely stopped because someone said no. It stopped because nobody knew whose turn it was.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" id="risk" aria-label="Which audits happen">
+        <div class="wrap">
+          <div class="head">
+            <h2>Five questions decide if there’s a file at all</h2>
+            <p>
+              Before anyone picks a lead auditor, each process gets a risk score. The score decides whether it’s audited
+              every year, or once in four.
+            </p>
+          </div>
+          <p class="play">
+            <b>Try it</b><span>Score a process that pays suppliers. Can you get it to “every year”?</span>
+          </p>
+          <div class="score">
+            <div id="sQ"></div>
+            <div class="res" id="sR" aria-live="polite"></div>
+          </div>
+          <div class="steps" id="sB" style="margin-top: 18px"></div>
+          <div class="steps" style="margin-top: 10px">
+            <button type="button" id="sU" aria-pressed="false">
+              Try the proposal: “Critical” on the law moves it up one level
+            </button>
+          </div>
+          <div class="gap g c2 cols">
+            <div>
+              <h3>What the scale does well</h3>
+              <p>
+                Two people can disagree about “risky”. They can’t disagree for long about five questions with four
+                answers each. A changed score also keeps its old value, so next year’s team can see why the plan moved.
+              </p>
+            </div>
+            <div>
+              <h3>Where the scale falls short</h3>
+              <p>
+                There are 1,024 ways to answer, and only 21 reach Critical. One “Low” rules it out. Even with “Critical”
+                on the law question, 241 of 256 combinations end up lower. The standards ask a plan to consider
+                compliance by name, so a total can hide the answer that matters most.
+              </p>
+              <p style="margin-top: 14px">
+                <b>What I’d propose:</b> “Critical” on the law moves a process up one level. The cost is more yearly
+                audits: 196 combinations instead of 21. So try it on last year’s plan before changing anything.
+              </p>
+            </div>
+          </div>
+          <p class="small" style="margin-top: 18px">
+            The questions, points and limits are from the product. The process is a sample. The combinations were
+            counted for this case study, and the proposal hasn’t been built or tested. The rule about compliance is
+            standard 9.4, linked further down.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" id="announce" style="padding-top: 0">
+        <div class="wrap">
+          <div class="head">
+            <h2>Five people sign the same slip</h2>
+            <p>Each role sees the audit for a few days, does one thing and passes it on. Scroll, or pick a person.</p>
+          </div>
+          <div class="slipw" id="roles">
+            <div class="sig" id="rB"></div>
+            <div class="rolec" id="rC" aria-live="polite"></div>
+          </div>
+          <p class="small" style="margin-top: 14px">Stock photos and sample names. The five roles are real.</p>
+          <div class="gap">
+            <h3>How we found out</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Method</th>
+                  <th>What it’s good at finding</th>
+                  <th>In the product</th>
+                </tr>
+                <tr>
+                  <td>Stakeholder interviews</td>
+                  <td>What each person decides, and what they wait for</td>
+                  <td>Five roles, each with their own action in the audit</td>
+                </tr>
+                <tr>
+                  <td>Process mapping workshops</td>
+                  <td>The order of the work, and where it changes hands</td>
+                  <td>Six numbered steps, the same for every audit</td>
+                </tr>
+                <tr>
+                  <td>Watching the work</td>
+                  <td>The work that isn’t in any manual</td>
+                  <td>Questions and answers sit beside the evidence, not in a separate mail</td>
+                </tr>
+                <tr>
+                  <td>Review of the current system</td>
+                  <td>What the sheets and folders were really doing</td>
+                  <td>One list of audits by year and quarter, with progress and status</td>
+                </tr>
+                <tr>
+                  <td>Document reviews</td>
+                  <td>What has to be written down, and in what order</td>
+                  <td>A program document in eight parts</td>
+                </tr>
+                <tr>
+                  <td>Requirement workshops</td>
+                  <td>What the audit team can’t work without</td>
+                  <td>A change log with old and new values, and a required reason for a “no”</td>
+                </tr>
+              </table>
+            </div>
+            <p class="small" style="margin-top: 16px">
+              All six methods were used in the project. The last column shows what is in the product today. It doesn’t
+              claim that one method led to one feature.
+            </p>
+          </div>
+          <div class="gap">
+            <h3>Checked against the profession’s own rules</h3>
+            <p class="p" style="margin-bottom: 20px">
+              Internal auditors work to the
+              <a
+                href="https://www.theiia.org/globalassets/site/standards/globalinternalauditstandards_2024january9_printable.pdf"
+                >Global Internal Audit Standards</a
+              >. Here are the parts that touch this product, checked one by one against its shipped screens.
+            </p>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>What the standard asks</th>
+                  <th>Where Ibis does it</th>
+                  <th>Verdict</th>
+                </tr>
+                <tr>
+                  <td>9.4: Base the plan on a written risk assessment, at least once a year</td>
+                  <td>Audit planning: a new plan each year, a score for each process</td>
+                  <td>Covered</td>
+                </tr>
+                <tr>
+                  <td>13.1: Tell management the objectives, scope and timing, and any later change</td>
+                  <td>The announcement, with the program attached</td>
+                  <td>Partly. Once it’s sent, the screens show no way to announce a changed date</td>
+                </tr>
+                <tr>
+                  <td>12.3: A supervisor checks that the work supports the findings</td>
+                  <td>The lead approves each checkpoint, then a reviewer reads the report</td>
+                  <td>Covered</td>
+                </tr>
+                <tr>
+                  <td>14.6: Someone else could repeat the work from the documents and reach the same result</td>
+                  <td>Evidence sorted by type, with its sample and its comments</td>
+                  <td>Partly. Evidence had a delete button. See the logbook</td>
+                </tr>
+                <tr>
+                  <td>15.1: Name who fixes each finding, and by when</td>
+                  <td>The Observations step: a person, a plan and a date for each one</td>
+                  <td>Covered</td>
+                </tr>
+                <tr>
+                  <td>15.2: Confirm that the fix happened. If it’s late, write down why</td>
+                  <td>Follow-up: proof and comments until an observation is closed</td>
+                  <td>Partly. It shows what’s late, but has no field for the reason</td>
+                </tr>
+              </table>
+            </div>
+            <p class="small" style="margin-top: 16px">
+              From the 2024 edition, in plain words. This check was made for the case study, after the project. It
+              covers what the screens show, and it isn’t a formal assessment.
+            </p>
+          </div>
+          <div class="gap">
+            <h3>What people could already use</h3>
+            <div class="tw">
+              <table>
+                <tr>
+                  <th>Option</th>
+                  <th>Does well</th>
+                  <th>The gap</th>
+                </tr>
+                <tr>
+                  <td>Large audit and risk suites</td>
+                  <td>Cover every standard and every control</td>
+                  <td>Built for specialists. An auditor who logs in twice a month has to learn it again</td>
+                </tr>
+                <tr>
+                  <td>Project trackers</td>
+                  <td>Clear owners and dates</td>
+                  <td>A task isn’t evidence. Nothing is signed or locked</td>
+                </tr>
+                <tr>
+                  <td>Spreadsheets</td>
+                  <td>Everyone knows them</td>
+                  <td>No owner, no history, and a new copy with every email</td>
+                </tr>
+                <tr>
+                  <td>Email and shared folders</td>
+                  <td>Reach everyone, need no training</td>
+                  <td>The approval is in one place and the document in another</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band tint" id="check">
+        <div class="wrap">
+          <div class="head">
+            <h2>Five findings, each with an action</h2>
+            <p>We wrote the research up the way an auditor would: what we saw, and what has to change because of it.</p>
+          </div>
+          <div class="divs" id="finds">
+            <div class="dtabs" id="fB"></div>
+            <div class="dbody" id="fC" aria-live="polite"></div>
+          </div>
+          <p class="big gap">The forms were never the hard part. The hard part was the moment between two people.</p>
+        </div>
+      </section>
+
+      <section class="band" id="evidence">
+        <div class="wrap">
+          <div class="head">
+            <h2>Four decisions, with the evidence attached</h2>
+            <p>Don’t take my word for any of them. Each one has something you can check.</p>
+          </div>
+
+          <article class="dec">
+            <div>
+              <h3>Say who, not how far</h3>
+              <p>
+                “In progress” is true for months and helps nobody. So a status is a sentence: who the audit is waiting
+                for, and what they have to do.
+              </p>
+              <p><b>The risk:</b> a name can feel like blame. It says “waiting for”, never “delayed by”.</p>
+            </div>
+            <div class="try" id="d1">
+              <p class="play"><b>Try it</b><span>You’re Anand. Tap the audit that needs you today.</span></p>
+              <div class="steps" id="d1B"></div>
+              <div class="tbl" id="d1T"></div>
+              <p class="say" id="d1S" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <article class="dec">
+            <div>
+              <h3>One page, five roles</h3>
+              <p>
+                Five roles could have had five dashboards. Then the admin and the auditor would be describing different
+                screens to each other on the phone. Here everyone opens the same page, and only the next action changes.
+              </p>
+              <p>
+                <b>The risk:</b> people see steps that aren’t theirs. The highlighted step and one button keep it calm.
+              </p>
+            </div>
+            <div class="try" id="d2">
+              <div class="steps" id="d2B"></div>
+              <div class="frame" id="d2A"></div>
+            </div>
+          </article>
+
+          <article class="dec">
+            <div>
+              <h3>Keep the question next to the proof</h3>
+              <p>
+                An approval in an email and a document in a folder drift apart. In a checkpoint, the evidence is on the
+                left and everything said about it is on the right, including every change of status.
+              </p>
+              <p>
+                <b>The risk:</b> the screen is fuller. The thread only holds this one checkpoint, so it stays short.
+              </p>
+            </div>
+            <div class="try" id="d3">
+              <p class="play"><b>Try it</b><span>Which call log did the lead auditor approve? Tap it.</span></p>
+              <div class="steps" id="d3B"></div>
+              <div class="mailb" id="d3T"></div>
+              <p class="say" id="d3S" aria-live="polite"></p>
+            </div>
+          </article>
+
+          <article class="dec">
+            <div>
+              <h3>Every change leaves a line</h3>
+              <p>
+                Checkpoints do change halfway through an audit. That’s allowed. Changing one quietly isn’t. The change
+                log keeps the old value, the new one, and who did it.
+              </p>
+              <p><b>The risk:</b> a long log nobody reads. So it sits one tap away and never asks for attention.</p>
+            </div>
+            <div class="try" id="d4">
+              <p class="play"><b>Try it</b><span>Change something about this checkpoint. Then undo it.</span></p>
+              <div class="edit">
+                <div id="d4C"></div>
+                <div class="steps" id="d4B"></div>
+              </div>
+              <ol class="lines" id="d4L" aria-live="polite"></ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="band dark" id="report">
+        <div class="wrap">
+          <div class="head">
+            <h2>One file, from the first name to the last signature</h2>
+            <p>Follow one audit across five desks. The file gets thicker, and there’s always one person holding it.</p>
+          </div>
+          <div class="drill" id="drill">
+            <div class="pinned">
+              <div class="relay" id="relay" aria-hidden="true"></div>
+              <div class="scene">
+                <ol class="loop">
+                  <li><b>Farida picks a lead</b>The audit exists, and it has an owner from its first minute.</li>
+                  <li><b>Neha writes the program</b>Eight parts. Anand checks it, then Thomas approves it.</li>
+                  <li><b>Everyone hears about it</b>The announcement fills itself in from the program.</li>
+                  <li><b>Neha proves a checkpoint</b>Her evidence gets a question, then a second version.</li>
+                  <li><b>Thomas reviews</b>He approves the report, or sends it back with a reason.</li>
+                  <li><b>Neha adds the observation</b>What has to change, who will do it, and by when.</li>
+                  <li><b>Sudha signs</b>The file closes, and next year’s team can find it.</li>
+                </ol>
+                <div class="scr" id="scene">
+                  <ibis-app wide shot="evidence" aria-label="A checkpoint with its evidence and comments"></ibis-app>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="gap">
+            <h3>The main screens</h3>
+            <p class="p" style="margin-bottom: 20px">Pick any of them to use it.</p>
+            <div class="reports" id="reports"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" id="after" aria-label="After the signature">
+        <div class="wrap">
+          <div class="why">
+            <div>
+              <h2>A signature isn’t a fix</h2>
+              <p style="margin-top: 18px">
+                The report says what’s wrong. Somebody in purchasing still has to change how they work. That part takes
+                months, and it’s easy to lose once the file is closed.
+              </p>
+              <p style="margin-top: 14px">
+                So Observations is a step of its own, before the signature. Each one needs a person, a plan and a date.
+                After sign off it gets a place for proof. It stays on the list, and its age keeps counting, until it’s
+                closed.
+              </p>
+              <p style="margin-top: 14px">
+                <b>What it gives next year:</b> past audits, checkpoints and observations can be searched together. The
+                next program can start from what went wrong last time.
+              </p>
+              <a class="btn" style="margin-top: 24px" href="prototype.html#follow" data-proto data-shot="follow"
+                >Close an observation in the prototype</a
+              >
+            </div>
+            <a
+              class="scr"
+              href="prototype.html#follow"
+              data-proto
+              data-shot="follow"
+              aria-label="Try Follow-up in the prototype"
+              ><ibis-app wide shot="follow" aria-hidden="true"></ibis-app
+            ></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="band tint" id="log">
+        <div class="wrap">
+          <div class="head">
+            <h2>Then I audited the audit tool</h2>
+            <p>
+              A product about honest records should survive one. So I went through its shipped screens the way Neha
+              would, wrote down what I found, and fixed it in the version on this page.
+            </p>
+          </div>
+          <div class="audit" id="audit"></div>
+          <p class="big gap">
+            Five of the six are words, numbers and colours. You only find those by reading your own screens as if
+            someone else had made them.
+          </p>
+          <p class="small" style="margin-top: 18px">
+            I did this audit afterwards, for this case study. It wasn’t a step in the project.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" id="review">
+        <div class="wrap">
+          <div class="head">
+            <h2>Four tests I’d still run</h2>
+            <p>
+              Not one of these has been run, and the baselines are my assumptions. The rule for deciding is written
+              before the result.
+            </p>
+          </div>
+          <div id="exps"></div>
+          <div class="gap">
+            <h3>How big does a test need to be?</h3>
+            <p class="play"><b>Try it</b><span>Drag a slider and watch the size of the test change.</span></p>
+            <div class="calc" id="calc">
+              <div>
+                <div class="steps" id="calcB"></div>
+                <label>Where we are now <output></output><input type="range" min="2" max="90" /></label
+                ><label>Smallest change worth having <output></output><input type="range" min="3" max="40" /></label
+                ><label>Handovers a week <output></output><input type="range" min="10" max="300" step="10" /></label>
+              </div>
+              <div>
+                <div class="num" id="cn"></div>
+                <p id="cw"></p>
+                <p class="small" style="margin-top: 12px">Two-sided test, 95% confidence, 80% power.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band tint" id="signoff" aria-label="Results">
+        <div class="wrap">
+          <h2 style="margin-bottom: 44px">Signed off</h2>
+          <div class="north">
+            <div class="num">0<small> days</small></div>
+            <div>
+              <h3>With nobody’s name on it</h3>
+              <p style="margin-top: 8px; max-width: 540px">
+                That’s the target: how long an audit waits without an owner. It can be slow for good reasons. It should
+                never be slow because nobody noticed.
+              </p>
+              <p class="small" style="margin-top: 12px">Proposed North Star. It hasn’t been measured yet.</p>
+            </div>
+          </div>
+          <div class="tw">
+            <table>
+              <tr>
+                <th>Goal</th>
+                <th>Signal</th>
+                <th>Result</th>
+              </tr>
+              <tr>
+                <td>Less chasing</td>
+                <td>Admin effort to coordinate an audit</td>
+                <td>65% less</td>
+              </tr>
+              <tr>
+                <td>A quick start</td>
+                <td>Time to allocate a program and bring everyone in</td>
+                <td>70% faster</td>
+              </tr>
+              <tr>
+                <td>A live picture</td>
+                <td>Real-time visibility of open audits</td>
+                <td>80% more</td>
+              </tr>
+              <tr>
+                <td>No lost files</td>
+                <td>Days an audit waits without an owner</td>
+                <td>To track. Anything above zero means a handover failed</td>
+              </tr>
+              <tr>
+                <td>Fewer rounds</td>
+                <td>Times a checkpoint is sent back</td>
+                <td>To track. Two or more means the request wasn’t clear</td>
+              </tr>
+              <tr>
+                <td>Guardrail</td>
+                <td>Checkpoints approved in under a minute</td>
+                <td>To track. Too many means people are clicking, not checking</td>
+              </tr>
+            </table>
+          </div>
+          <div class="gap g c2" style="gap: 64px">
+            <p class="big">
+              We were asked for a system that stores audits. What people needed was one that hands them on.
+            </p>
+            <div class="stack-g" style="gap: 14px">
+              <p>
+                Six steps, five roles and one status sentence carry the whole product. The rest is there to back them
+                up: the program, the evidence, the comments, the log.
+              </p>
+              <p>
+                What I’d do next is start with the open finding. Someone will upload the wrong document one day, and the
+                file needs a fair way to say so.
+              </p>
+            </div>
+          </div>
+          <div class="bye" id="bye" aria-hidden="true">
+            <div class="pap"><i></i><i></i><i></i><i></i></div>
+            <div class="lip">
+              <span>Supplier onboarding</span
+              ><svg viewBox="0 0 150 64">
+                <path class="string" d="M44 32C44 8 106 56 106 32S44 56 44 32 106 8 106 32 60 46 44 32" />
+                <circle cx="44" cy="32" r="13" />
+                <circle cx="106" cy="32" r="13" />
+                <circle class="pin" cx="44" cy="32" r="3" />
+                <circle class="pin" cx="106" cy="32" r="3" /></svg
+              ><em>Signed off</em>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="next">
+      <div class="wrap">
+        <h2>More case studies</h2>
+        <div class="nx-g">
+          <a class="nx nx-ke" href="../kestrel/index.html"><b>Kestrel</b><span class="q">Where is it stuck?</span></a
+          ><a class="nx nx-lynx" href="../lynx/index.html"
+            ><b>Lynx</b><span class="q">Is this car clear to move?</span></a
+          ><a class="nx nx-ap" href="../approach/index.html"
+            ><b>Approach</b><span class="q">What happens after Apply?</span></a
+          ><a class="nx nx-fl" href="../fleetly/index.html"
+            ><b>Fleetly</b><span class="q">The dashboard that answers back</span></a
+          ><a class="nx nx-pg" href="../../playground/index.html"
+            ><b>Playground</b><span class="q">Seven small ones you can play with</span></a
+          >
+        </div>
+      </div>
+    </footer>
+    <a class="dock" id="dock" href="prototype.html" data-proto aria-label="Use prototype"
+      ><span>Prototype</span><ibis-app wide shot="dash" aria-hidden="true"></ibis-app
+    ></a>
+    <script src="../../shared/js/paths.js"></script>
+    <script src="../../shared/vendor/gsap.min.js"></script>
+    <script src="../../shared/js/scroll-effects.js"></script>
+    <script src="../../shared/js/prototype-base.js"></script>
+    <script src="prototype.js"></script>
+    <script src="../../shared/js/case-study.js"></script>
+    <script src="page.js"></script>
+    <script src="logbook.js"></script>
+    <script src="../../shared/js/vehicle-art.js"></script>
+    <script src="../../shared/js/next-project.js"></script>
+    <script src="../../shared/js/section-trail.js"></script>
+  </body>
+</html>

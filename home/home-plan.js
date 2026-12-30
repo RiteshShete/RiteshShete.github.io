@@ -608,7 +608,7 @@ const SET = {
     if (!live) {
       live = 1;
       const s = document.createElement('script');
-      s.src = 'fleetly-app.js';
+      s.src = `${SITE}case-studies/fleetly/prototype.js`;
       document.head.append(s);
     }
   },

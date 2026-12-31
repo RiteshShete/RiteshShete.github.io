@@ -1900,3 +1900,26 @@ h3 {
   grid-column: 1/-1;
   margin: 0 0 -36px !important;
 }
+/* the smallest phones: the red circle already says which part is missing */
+@media (max-width: 360px) {
+  .ag:not(.w) > div {
+    grid-template-columns: 58px minmax(0, 1fr);
+  }
+  .ag:not(.w) .wo,
+  .ag:not(.w) > .hd > :last-child {
+    display: none;
+  }
+  .gt {
+    padding-inline: 10px;
+  }
+  .gt table {
+    font-size: 15px;
+  }
+  .gt td,
+  .gt th {
+    padding-right: 4px;
+  }
+  .gt .btn {
+    padding-inline: 10px;
+  }
+}

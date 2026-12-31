@@ -689,3 +689,21 @@
     padding-inline: 10px;
   }
 }
+@media (min-width: 761px) and (max-width: 1000px) {
+  .bds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 360px) {
+  .bds small {
+    white-space: normal;
+    min-height: 2.8em;
+  }
+  .bds .ts {
+    min-height: 300px;
+  }
+  .bds .ts span {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 46px;
+  }
+}

@@ -138,6 +138,10 @@ label output {
     padding-left: 18px;
     padding-right: 18px;
   }
+  .nav {
+    gap: 12px;
+    white-space: nowrap;
+  }
   .nav .cta {
     padding: 0 16px;
     font-size: 16px;

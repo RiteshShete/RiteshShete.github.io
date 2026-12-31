@@ -1805,12 +1805,6 @@ footer {
   .mk-pair .vars {
     width: 100%;
   }
-  .dock {
-    left: 12px;
-    bottom: 12px;
-    height: 46px;
-    font-size: 15px;
-  }
   footer {
     margin-top: 72px;
     padding-bottom: 88px;
@@ -2114,5 +2108,19 @@ footer {
   }
   .fit .audP > .panel {
     padding: 28px 18px;
+  }
+}
+/* the six steps fit a tablet without scrolling sideways */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .flow .r {
+    min-width: 0;
+    gap: 6px;
+  }
+  .flow .r > strong {
+    width: 60px;
+  }
+  .flow .n {
+    padding: 8px 5px;
+    font-size: 14px;
   }
 }

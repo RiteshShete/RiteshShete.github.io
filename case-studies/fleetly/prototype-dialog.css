@@ -87,7 +87,8 @@
 }
 @media (max-width: 1380px) {
   .dock {
-    left: 16px;
+    left: auto;
+    right: 16px;
     bottom: 20px;
     width: auto;
     display: flex;
@@ -119,6 +120,23 @@
   .proto-c .btn {
     min-height: 44px;
     padding: 6px 12px;
+  }
+}
+/* a phone held sideways: a full-size phone that scrolls, with the buttons beside it */
+@media (max-height: 500px) and (min-width: 560px) {
+  :is(.proto, .solo) {
+    place-items: start center !important;
+    padding-block: 10px;
+    overflow: auto;
+  }
+  :is(.proto, .solo) fleetly-app {
+    width: min(360px, 100vw - 260px);
+  }
+  .proto-c {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    flex-direction: column;
   }
 }
 @media (prefers-reduced-motion: reduce) {

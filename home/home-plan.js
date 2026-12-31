@@ -234,7 +234,7 @@ const PART = {
     m: 0.3,
     n: 'What I want next',
     h: (w) =>
-      `<h2 class="xl" style="font-size:clamp(32px,4.600vw,68px)">Next, I want to take more ownership of where a product goes, and grow my own into businesses that last</h2><div class="l5"></div><div class="l7"><p>${NEXT[w]}</p>${go5('#pal', 'Leave me a note')}</div>`,
+      `<h2 class="xl" style="font-size:clamp(32px,4.600vw,max(68px,var(--pw)*0.047))">Next, I want to take more ownership of where a product goes, and grow my own into businesses that last</h2><div class="l5"></div><div class="l7"><p>${NEXT[w]}</p>${go5('#pal', 'Leave me a note')}</div>`,
   },
 };
 Object.keys(CASE).forEach((k) => (PART['d_' + k] = deep(k)));
@@ -671,6 +671,7 @@ const MIN = 1,
 let go = () => {},
   base = 0,
   X0 = 0,
+  wx = 32, // the left edge of the page, --wx in site.css
   per = 1;
 if (D) {
   D.innerHTML = `<svg viewBox="-60 -100 120 102" aria-hidden="true"><g id="wb"><g class="la">${LEG(-1)}</g><g class="lb">${LEG(1)}</g>${TORSO}<g class="ar">${arm(-1, 'up')}${arm(1, 'up')}</g><g class="ad">${arm(-1, 'down')}${arm(1, 'down')}</g>${HEAD}</g></svg><span class="tip" id="tip">Drag me</span>`;
@@ -705,10 +706,11 @@ if (D) {
   const lay = () => {
     const W = innerWidth,
       h = innerHeight,
-      r = $('#stage').getBoundingClientRect(),
-      edge = W > 860 ? Math.max(32, (W - 1360) / 2 + 32) + 140 : 54;
+      r = $('#stage').getBoundingClientRect();
+    wx = parseFloat(getComputedStyle($('#hin').firstElementChild).marginLeft);
+    const edge = W > 860 ? wx + 140 : 54;
     if (W <= edge * 2) return; // a tab opened in the background has no real width until it is shown
-    base = r.bottom - (W > 860 ? (h < 760 ? 78 : 108) : 96);
+    base = r.bottom - (h <= 500 && W >= 560 ? 62 : W > 860 ? (h < 760 ? 78 : 108) : 96);
     X0 = edge;
     per = (W - edge * 2) / (MAX - 1);
     sub = per > 30 ? 4 : 1;
@@ -741,7 +743,6 @@ if (D) {
       r = $('#stage').getBoundingClientRect(),
       y = base + (p || hero.classList.contains('np') || stillPage ? r.bottom - R._b0 : 0),
       x = X0 + (at.v - 1) * per,
-      wx = Math.max(32, (W - 1360) / 2 + 32),
       ww = D.offsetWidth,
       u = ww / 120,
       sq = ((0.13 * (at.v - 1)) / 29) * (1 - p),
@@ -751,7 +752,7 @@ if (D) {
       ph = (wk ? WALK.x : x) / (u * 9),
       bob = Math.abs(Math.sin(ph)) * amp * 4 * u,
       lp = (a, b, t = p) => a + (b - a) * t;
-    const s = lp(lp(1, big ? 0.62 : 0.4 / (u / 1.33)), WALK.s / u, wk),
+    const s = lp(lp(1, big ? Math.min(0.62, 1.054 / u) : 0.4 / (u / 1.33)), WALK.s / u, wk),
       cx = lp(lp(x, big ? wx + 20 : 34), WALK.gx, wk),
       cy =
         lp(lp(y - 1.5, big ? 104 : 56), WALK.gy, wk) - Math.sin(Math.PI * p) * h * 0.05 - Math.sin(Math.PI * wk) * 60;
@@ -766,7 +767,7 @@ if (D) {
     if (p < 0.3) {
       const bw = B.offsetWidth,
         sm = B.lastElementChild.offsetWidth + 14,
-        l = Math.max(big || W > 860 ? wx : 16, Math.min(W - (W > 860 ? 36 : 10) - bw, x - (bw - sm) / 2));
+        l = Math.max(big || W > 860 ? wx : 16, Math.min(W - (W > 860 ? 36 : 16) - bw, x - (bw - sm) / 2));
       B.style.transform = `translate(${l + at.l * 1.5}px,${y - u * 90 * (1 - sq) - bob - B.offsetHeight - 6}px) rotate(${at.l * 0.25}deg)`;
     }
     B.style.opacity = (1 - clamp01(p * 5)) * clamp01(ink0.g * 2);
@@ -937,8 +938,7 @@ function tickAll() {
   if (D) {
     const big = W >= 1100,
       p = prog(),
-      np = stillPage || hero.classList.contains('np'),
-      wx = Math.max(32, (W - 1360) / 2 + 32);
+      np = stillPage || hero.classList.contains('np');
     go(p, big);
     const inn = $('#hin');
     if (!np) {

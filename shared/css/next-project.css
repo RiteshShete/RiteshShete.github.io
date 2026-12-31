@@ -375,6 +375,26 @@ footer.next {
     margin-left: -11%;
   }
 }
+/* two narrow cards beside each other: the invite has to fit its own card */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .nx-ap .inv {
+    left: 16px;
+    width: 216px;
+    height: 98px;
+    padding: 14px 16px;
+  }
+  .nx-ap .inv b {
+    font-size: 14.5px;
+  }
+  .nx-ap .inv span {
+    left: 16px;
+    bottom: 13px;
+    font-size: 15px;
+  }
+  .nx-ap.on .inv {
+    left: calc(100% - 232px);
+  }
+}
 @media (max-width: 760px) {
   footer.next {
     padding: 56px 0 96px;

@@ -752,7 +752,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
   align-items: start;
-  background: #0b0a0a url('pal/images/wallpaper-wide.webp') center/cover;
+  background: var(--glow-l), #e9e9fb;
   border-radius: 24px;
   padding: clamp(18px, 4vw, 44px);
 }
@@ -969,5 +969,11 @@
 @media (max-width: 360px) {
   #ckM {
     min-height: 4.2em;
+  }
+}
+/* two buttons need their own line in a narrow card */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .tile > footer:has(.bts) {
+    flex-wrap: wrap;
   }
 }

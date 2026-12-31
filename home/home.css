@@ -80,6 +80,9 @@ body {
   color: inherit;
 }
 .tb a {
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
   color: inherit;
   text-decoration: none;
   white-space: nowrap;
@@ -96,7 +99,6 @@ body {
 }
 /* hero: one question, one ruler, and a small Ritesh who carries the answer along it */
 .hero {
-  --wx: max(32px, calc((100vw - 1360px) / 2 + 32px));
   position: sticky;
   top: 0;
   min-height: 100svh;
@@ -122,7 +124,7 @@ body {
 }
 .hero h1 {
   grid-column: 1/-1;
-  font-size: clamp(46px, min(7vw, 11svh), 101px);
+  font-size: clamp(46px, min(7vw, 11svh), var(--pw) * 0.0743);
   line-height: 0.95;
   margin-block: clamp(18px, 6svh, 64px) clamp(16px, 3svh, 30px);
   padding-left: 0;
@@ -130,7 +132,7 @@ body {
 }
 .hero .lead {
   color: #3a3733;
-  font-size: clamp(18px, 1.55vw, 22px);
+  font-size: clamp(18px, 1.55vw, max(22px, var(--pw) * 0.0128));
   line-height: 1.42;
   max-width: 26em;
   margin-right: 0;
@@ -149,7 +151,7 @@ body {
 }
 .say {
   color: #3a3733;
-  font-size: clamp(18px, 1.55vw, 22px);
+  font-size: clamp(18px, 1.55vw, max(22px, var(--pw) * 0.0128));
   white-space: nowrap;
 }
 .go .btn1 {
@@ -221,8 +223,8 @@ body {
 .hero,
 .big,
 .wk {
-  --u: min(1.7px, 0.19svh, 0.34vw);
-  --nf: min(31svh, 38vw, 320px);
+  --u: min(var(--pw) * 0.00125, 0.19svh, 0.34vw);
+  --nf: min(31svh, 38vw, var(--pw) * 0.2353);
 }
 .rz {
   position: fixed;
@@ -357,8 +359,8 @@ body {
   white-space: nowrap;
   transition: opacity 0.3s;
 }
-/* it walks through the case studies now, so it can't be dragged */
-.wk.wlkn .tip {
+/* in the corner or walking through the case studies, it can't be dragged */
+.wk:is(.dk, .wlkn) .tip {
   visibility: hidden;
 }
 .wk:focus-visible {
@@ -450,19 +452,20 @@ body {
   background: #fff;
 }
 .pt {
-  padding-block: clamp(48px, 6.6vw, 96px);
+  font-size: max(18px, var(--pw) * 0.0105);
+  padding-block: clamp(48px, 6.6vw, max(96px, var(--pw) * 0.078));
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 26px 24px;
+  gap: calc(26px + (var(--pw) - 1360px) * 0.03) calc(24px + (var(--pw) - 1360px) * 0.03);
   align-items: center;
   scroll-margin-top: 0;
   outline: 0;
 }
 .pt:first-child {
-  padding-top: clamp(84px, 17svh, 170px);
+  padding-top: clamp(84px, 17svh, max(170px, var(--pw) * 0.11));
 }
 .pt h2 {
-  font-size: clamp(31px, 3.5vw, 52px);
+  font-size: clamp(31px, 3.5vw, max(52px, var(--pw) * 0.035));
   line-height: 1.06;
   letter-spacing: -0.032em;
   text-wrap: balance;
@@ -472,11 +475,11 @@ body {
   max-width: 31em;
 }
 .pt h2 + p {
-  margin-top: 16px;
+  margin-top: max(16px, var(--pw) * 0.0117);
 }
 .pt .xl {
   grid-column: 1/-1;
-  font-size: clamp(38px, 5.7vw, 86px);
+  font-size: clamp(38px, 5.7vw, max(86px, var(--pw) * 0.06));
   line-height: 1.06;
   letter-spacing: -0.04em;
   max-width: none;
@@ -528,7 +531,7 @@ body {
   --play: var(--accent);
   --play-ink: #fff;
   --ink: #111;
-  font-size: 17px;
+  font-size: 0.945em;
 }
 /* ink */
 .ink {
@@ -583,7 +586,7 @@ body {
 }
 .off4 b {
   display: block;
-  font-size: 20px;
+  font-size: 1.11em;
 }
 .pop,
 .flt {
@@ -652,7 +655,7 @@ body {
   grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr);
   align-items: center;
   gap: 8px;
-  margin-right: min(0px, calc((1296px - 100vw) / 2));
+  margin-right: max(var(--wx) / -2, -96px);
 }
 .draw img {
   display: block;
@@ -913,7 +916,7 @@ body {
 .yrs li {
   position: relative;
   padding: 18px 6px 0 0;
-  font-size: 16.5px;
+  font-size: 0.917em;
   line-height: 1.42;
 }
 .yrs li:before {
@@ -950,7 +953,7 @@ body {
 }
 .yrs b {
   display: block;
-  font-size: 26px;
+  font-size: 1.576em;
   letter-spacing: -0.03em;
   margin-bottom: 6px;
   font-variant-numeric: tabular-nums;
@@ -976,7 +979,7 @@ body {
 }
 .nums b {
   display: block;
-  font-size: clamp(50px, 6.3vw, 96px);
+  font-size: clamp(50px, 6.3vw, max(96px, var(--pw) * 0.068));
   letter-spacing: -0.055em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -1031,7 +1034,7 @@ body {
 }
 .d3 b {
   display: block;
-  font-size: 22px;
+  font-size: 1.22em;
   letter-spacing: -0.02em;
   margin-bottom: 4px;
 }
@@ -1045,7 +1048,7 @@ body {
   margin-top: 14px;
 }
 .srt h3 {
-  font-size: 22px;
+  font-size: 1.22em;
   border-bottom: 2px solid #111;
   padding-bottom: 10px;
 }
@@ -1063,7 +1066,7 @@ body {
 .srt li small {
   display: block;
   color: var(--mute);
-  font-size: 15.5px;
+  font-size: 0.86em;
 }
 .dck {
   position: relative;
@@ -1145,7 +1148,7 @@ body {
   height: 64px;
   margin-bottom: 22px;
 }
-/* Pal on an iPhone: the lock screen between its widgets, on the same wallpaper */
+/* Pal on an iPhone: the lock screen between its widgets, on Pal's lavender from the playground, never on the phone's own wallpaper */
 .pst {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 0.78fr) minmax(0, 1fr);
@@ -1154,7 +1157,7 @@ body {
   margin-top: 20px;
   padding: clamp(28px, 3vw, 44px);
   border-radius: 40px;
-  background: #0b0a0a url('../playground/pal/images/wallpaper-wide.webp') center/cover;
+  background: var(--glow-l), #e9e9fb;
 }
 .pst > div {
   display: grid;
@@ -1173,7 +1176,7 @@ body {
   border: 3px solid #111;
   border-radius: 26px;
   padding: 20px 24px;
-  font-size: 21px;
+  font-size: 1.167em;
   line-height: 1.28;
   letter-spacing: -0.015em;
   color: #111;
@@ -1199,7 +1202,7 @@ body {
   padding-top: 16px;
 }
 .rep p {
-  font-size: 21px;
+  font-size: 1.167em;
   line-height: 1.28;
   color: var(--accent-ink);
   font-weight: 500;
@@ -1330,7 +1333,7 @@ body {
 .fan a {
   position: relative;
   flex: 0 0 23%;
-  max-width: 240px;
+  max-width: max(240px, var(--pw) * 0.15);
   border-radius: 24px;
   overflow: hidden;
   box-shadow:
@@ -1596,7 +1599,7 @@ body {
 }
 .qte {
   grid-column: 1/-1;
-  font-size: clamp(27px, 3.5vw, 52px);
+  font-size: clamp(27px, 3.5vw, max(52px, var(--pw) * 0.035));
   line-height: 1.14;
   letter-spacing: -0.032em;
   color: #111;
@@ -1616,7 +1619,7 @@ body {
   color: var(--mute);
 }
 .jbs b {
-  font-size: 20px;
+  font-size: 1.11em;
   letter-spacing: -0.015em;
 }
 .jbs ul {
@@ -1691,7 +1694,7 @@ body {
   padding-block: 20px clamp(80px, 10vw, 140px);
 }
 .more h2 {
-  font-size: clamp(31px, 3.5vw, 52px);
+  font-size: clamp(31px, 3.5vw, max(52px, var(--pw) * 0.035));
   letter-spacing: -0.032em;
 }
 .more ul {
@@ -1741,7 +1744,7 @@ body {
 }
 .end h2 {
   color: #fff;
-  font-size: clamp(38px, 5vw, 76px);
+  font-size: clamp(38px, 5vw, max(76px, var(--pw) * 0.053));
   letter-spacing: -0.04em;
   max-width: 9em;
   line-height: 1;
@@ -1817,8 +1820,7 @@ body {
 }
 @media (min-width: 1100px) {
   .agw {
-    padding-left: max(222px, calc((100vw - 1360px) / 2 + 222px));
-    padding-right: max(32px, calc((100vw - 1360px) / 2 + 32px));
+    padding-left: clamp(222px, 18vw, 360px);
   }
   .rul,
   .clk {
@@ -2030,19 +2032,9 @@ body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
   .pst {
-    grid-template-columns: minmax(0, 1fr);
     margin-inline: -16px;
-    padding: 34px 16px 28px;
+    padding: 28px;
     border-radius: 0;
-    gap: 34px;
-  }
-  .pst > pal-lock {
-    grid-row: 1;
-    width: min(290px, 84%);
-    margin: 0 auto;
-  }
-  .pst > div + pal-lock + div {
-    margin-top: -18px;
   }
   .draw img:first-child {
     grid-column: 1/-1;
@@ -2162,5 +2154,108 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero {
     position: relative;
+  }
+}
+/* one column for Pal's widgets only where two no longer fit */
+@media (max-width: 700px) {
+  .pst {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 34px 16px 28px;
+    gap: 34px;
+  }
+  .pst > pal-lock {
+    grid-row: 1;
+    width: min(290px, 84%);
+    margin: 0 auto;
+  }
+  .pst > div + pal-lock + div {
+    margin-top: -18px;
+  }
+}
+/* a phone held sideways: the question, the ruler and the button share one low screen */
+@media (max-height: 500px) and (min-width: 560px) {
+  .hero,
+  .big,
+  .wk {
+    --nf: 21svh;
+    --u: 0.19svh;
+  }
+  #hin {
+    grid-template: auto auto auto minmax(calc(var(--u) * 92 + var(--nf) * 0.8 + 66px), 1fr) / minmax(0, 1fr) auto;
+  }
+  .hero .tb {
+    padding-block: 12px 4px;
+  }
+  .hero h1 {
+    font-size: min(13svh, 7vw);
+    margin-block: 4px 6px;
+  }
+  .hero .lead {
+    font-size: 15px;
+    line-height: 1.36;
+    max-width: 32em;
+  }
+  #hin > .go {
+    order: 0;
+    justify-self: end;
+    align-self: start;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 18px;
+    margin-left: 20px;
+    padding-bottom: 0;
+  }
+  .say {
+    font-size: 15px;
+  }
+  .go .btn1 {
+    min-height: 44px;
+    padding-inline: 20px;
+    font-size: 16px;
+  }
+  .rz i {
+    height: 32px;
+  }
+  .rz b {
+    top: 40px;
+    font-size: 14px;
+  }
+  .big small {
+    font-size: 16px;
+  }
+}
+@media (max-height: 500px) and (min-width: 560px) and (max-width: 760px) {
+  .hero .lead,
+  .say {
+    font-size: 14px;
+  }
+  #hin > .go {
+    gap: 12px;
+    margin-left: 14px;
+  }
+  .go .btn1 {
+    padding-inline: 14px;
+    font-size: 15px;
+  }
+}
+@media (max-height: 500px) and (min-width: 560px) and (max-width: 700px) {
+  .hero .lead span {
+    display: none;
+  }
+}
+@media (max-width: 350px) {
+  .now {
+    gap: 8px;
+    padding: 0 14px 0 62px;
+  }
+  .now b {
+    font-size: 15.5px;
+  }
+  .now span {
+    font-size: 13.5px;
+  }
+  .ftr .lk1 + .lk1 {
+    margin-left: 0;
   }
 }

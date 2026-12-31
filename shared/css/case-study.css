@@ -464,6 +464,13 @@ footer a {
 .dock:hover > :last-child {
   transform: scale(1.12);
 }
+/* without a wide margin, a button on the left covers the start of headings */
+@media (max-width: 1380px) {
+  .dock {
+    left: auto;
+    right: 20px;
+  }
+}
 @media (max-width: 1000px) {
   .band {
     padding: 80px 0;
@@ -606,7 +613,7 @@ footer a {
     right: 10px;
   }
   .dock {
-    left: 10px;
+    right: 10px;
     bottom: 10px;
     height: 46px;
     font-size: 15px;
@@ -654,6 +661,29 @@ footer a {
   .reports a {
     flex: 0 0 300px;
     scroll-snap-align: start;
+  }
+}
+/* an upright tablet gets the phone layout: the desktop one would shrink until nobody can read it */
+@media (min-width: 761px) and (max-width: 1000px) and (orientation: portrait) {
+  :is(.proto, .solo) > :is(lynx-app, kestrel-app, approach-app, ibis-app) {
+    width: min(600px, (100dvh - 136px) * 0.527) !important;
+  }
+}
+/* a phone held sideways: a full-size phone layout that scrolls, with the buttons beside it */
+@media (max-height: 500px) and (min-width: 560px) {
+  :is(.proto, .solo) {
+    place-items: start center !important;
+    padding-block: 10px;
+    overflow: auto;
+  }
+  :is(.proto, .solo) > :is(lynx-app, kestrel-app, approach-app, ibis-app) {
+    width: min(390px, 100vw - 260px) !important;
+  }
+  .proto-c {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    flex-direction: column;
   }
 }
 @media (prefers-reduced-motion: reduce) {

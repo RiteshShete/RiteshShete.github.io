@@ -7,7 +7,7 @@
 .vw {
   --k: min(0.112svh, 1.3px);
   --g: 13svh;
-  --pad: max(32px, calc((100vw - 1360px) / 2 + 32px));
+  --pad: var(--wx);
   position: sticky;
   top: 0;
   height: 100svh;
@@ -50,13 +50,13 @@
   z-index: 3;
   left: 0;
   top: clamp(28px, 10svh, 104px);
-  width: min(100vw - 40px, 720px);
+  width: min(100vw - 40px, max(720px, var(--pad) + var(--pw) * 0.48));
   padding-left: var(--pad);
   transform: translateX(var(--wl, 0px));
 }
 .wd .tx > b {
   display: block;
-  font-size: 20px;
+  font-size: max(20px, var(--pw) * 0.0115);
   font-weight: 500;
   margin-bottom: 10px;
 }
@@ -65,7 +65,7 @@
 }
 .wd h2,
 .wd h3 {
-  font-size: clamp(36px, min(5.2vw, 9svh), 80px);
+  font-size: clamp(36px, min(5.2vw, 9svh), max(80px, var(--pw) * 0.052));
   line-height: 1;
   letter-spacing: -0.04em;
   font-weight: 500;
@@ -73,7 +73,7 @@
   max-width: 9.5em;
 }
 .wd .tx p {
-  font-size: clamp(17px, 1.4vw, 20px);
+  font-size: clamp(17px, 1.4vw, max(20px, var(--pw) * 0.0115));
   line-height: 1.42;
   max-width: 25em;
   margin: 16px 0 22px;
@@ -528,11 +528,26 @@
 }
 /* low windows: the words and the scene share the height */
 @media (max-height: 560px) {
+  .wd .tx {
+    top: 72px;
+  }
+  .wd .tx > b {
+    font-size: 16px;
+    margin-bottom: 4px;
+  }
+  .wd h2,
+  .wd h3 {
+    font-size: clamp(26px, 9svh, 44px);
+    max-width: none;
+  }
   .wd .tx p {
     display: none;
   }
   .wd .tx .btn1 {
-    margin-top: 14px;
+    min-height: 42px;
+    margin-top: 12px;
+    padding-inline: 18px;
+    font-size: 15px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

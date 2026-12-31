@@ -288,11 +288,23 @@
   }
 }
 
+/* tablets: the labels keep a readable size while the table shrinks, so the rows need more room between them */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .tbl {
+    height: calc(var(--u) * 1540);
+  }
+  .tbl .play {
+    width: calc(var(--u) * 720);
+  }
+  .ob {
+    top: calc((var(--y) * 1.17 + 100) * var(--u));
+  }
+}
 @media (max-width: 760px) {
   .tbl {
     --u: calc(100vw/390);
     --grid: 78;
-    height: calc(var(--u) * 1745);
+    height: calc(var(--u) * 1770);
   }
   .tbl header {
     padding: 0 16px;

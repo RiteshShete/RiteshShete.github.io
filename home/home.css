@@ -1781,14 +1781,17 @@ body {
     border-color 0.2s,
     background 0.2s;
 }
-.pal textarea::placeholder {
+.pal textarea::placeholder,
+.pal input::placeholder {
   color: var(--end-ink);
+  opacity: 1;
 }
 .pal textarea:focus,
 .pal input:focus {
   border-color: #fff;
   background: #ffffff24;
-  outline: 0;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 .pal textarea {
   min-height: 118px;
@@ -1797,10 +1800,21 @@ body {
 .pal .btn1 {
   justify-self: start;
 }
+.pal .btn1:focus-visible {
+  outline-color: #fff;
+}
+.pal .btn1[aria-disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+.pal .why {
+  font-size: 16.5px;
+}
 .pal .st {
   min-height: 3em;
   font-size: 16.5px;
   color: #fff;
+  scroll-margin-top: 24px;
 }
 .pal pal-lock {
   width: min(318px, 100%);
@@ -2071,6 +2085,10 @@ body {
   }
   .pal {
     grid-template-columns: minmax(0, 1fr);
+  }
+  /* the glow stays behind the phone, which is now under the form, so the text in the fields is easy to read */
+  .end {
+    background: radial-gradient(60vw 50vw at 60% 76%, #d04d00, #bb4400b0 46%, #0000), linear-gradient(#b04000, #6a2600);
   }
   .jbs > div {
     grid-template-columns: minmax(0, 1fr);

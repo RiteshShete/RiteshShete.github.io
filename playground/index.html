@@ -10,7 +10,7 @@
       content="Small projects by Ritesh Shete, laid out on a work table. Seven you can play with, three landing pages and one night on guard."
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=Outfit:wght@400..600&family=Plus+Jakarta+Sans:wght@400..700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="../shared/css/site.css" />
@@ -45,7 +45,7 @@
         href="#t-fastcred"
         style="--x: 1195; --y: 330; --w: 200; --t: 8deg; --mx: 216; --my: 236; --mw: 158"
         ><span class="tagp"><u></u><s>₹4,499</s><b>₹1,500</b><em>a month. Still comfortable?</em></span
-        ><span class="nm">FastCred<small>Research</small></span></a
+        ><span class="nm">FastCred<small>Research, with a prototype</small></span></a
       ><a class="ob" href="#t-sellbook" style="--x: 520; --y: 308; --w: 165; --t: -4deg; --mx: 22; --my: 690; --mw: 132"
         ><span class="hw"><img src="sellbook/images/phone-today.webp" width="494" height="1039" alt="" /></span
         ><span class="nm">Sellbook<small>Vibe coding</small></span></a
@@ -136,7 +136,11 @@
       <article class="tile fc" data-c="res" id="t-fastcred">
         <div class="toy">
           <p class="try">Pick how long to pay</p>
-          <div class="prod"><b>Wireless earbuds</b><span>₹4,499</span></div>
+          <div class="prod">
+            <img src="fastcred/images/earbuds.webp" width="900" height="902" loading="lazy" alt="" /><b
+              >Wireless earbuds</b
+            ><span>₹4,499</span>
+          </div>
           <div class="chips" id="fcB"></div>
           <div class="fcN"><b id="fcA"></b><span>a month</span></div>
           <div class="lim" aria-hidden="true"><i id="fcI"></i><i id="fcJ"></i><em></em></div>
@@ -151,7 +155,10 @@
             <h2>FastCred</h2>
             <p>Credit you can feel before you take it</p>
           </div>
-          <button type="button" class="open" data-s="fastcred">Read the story</button>
+          <div class="bts">
+            <button type="button" class="open" data-proto="fastcred">Use the prototype</button
+            ><a class="open alt" href="fastcred/index.html">Read the research</a>
+          </div>
         </footer>
       </article>
       <article class="tile lp wide" data-c="web" id="t-loop">
@@ -378,6 +385,7 @@
     <script src="../shared/js/pal-widgets.js"></script>
     <script src="sellbook/prototype.js"></script>
     <script src="pal/prototype.js"></script>
+    <script src="fastcred/prototype.js"></script>
     <script src="../shared/js/vehicle-art.js"></script>
     <script src="../shared/js/next-project.js"></script>
   </body>

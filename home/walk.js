@@ -171,7 +171,11 @@ const WALK = { k: 0, x: 0, gx: 0, gy: 0, s: 1, l: 0, f: 1, up: false, name: '', 
             .setAttribute('transform', `translate(0 ${-Math.max(0, (i ? -1 : 1) * Math.sin(ph)) * amp * 6})`),
         );
       }
-      if ($('#wk')) tickHero();
+      if ($('#wk')) {
+        tickHero();
+        // the walk glides on after the last scroll, so the name in the bar has to follow it
+        if (WALK.k > 0.98) $('#nn').textContent = WALK.name || PART.cases.n;
+      }
     };
     const state = { v: 0 },
       step = () => {

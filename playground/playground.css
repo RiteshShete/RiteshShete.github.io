@@ -89,6 +89,12 @@
   cursor: pointer;
   transition: transform 0.25s;
 }
+/* the same button, when it is a link to another page */
+a.open {
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none;
+}
 .open:hover {
   transform: translateY(-3px);
 }
@@ -190,11 +196,21 @@
 }
 .prod {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
   background: #fff;
   border-radius: 14px;
-  padding: 16px 18px;
+  padding: 8px 18px 8px 8px;
   margin: 18px 0 14px;
+}
+.prod img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+.prod b {
+  flex: 1;
 }
 .fcN {
   display: flex;
@@ -967,6 +983,9 @@
 }
 /* the line takes three rows here, and the card must not jump when it does */
 @media (max-width: 360px) {
+  .fcN {
+    flex-wrap: wrap;
+  }
   #ckM {
     min-height: 4.2em;
   }

@@ -73,36 +73,6 @@ const STORY = {
       SITE +
       'playground/landing-pages/dreamvault.html">Open the landing page</a></p>',
   },
-  fastcred: {
-    t: 'FastCred',
-    h: 'Credit you can feel before you take it',
-    p: 'Young shoppers don’t ask “Can I get credit?” They ask “Will next month still be okay?” FastCred answers that on the product page, before checkout.',
-    m: [
-      ['Type', 'Research, exploration'],
-      ['Timeline', '3 days'],
-      ['Domain', 'Fintech'],
-      ['Role', 'Product designer'],
-    ],
-    b:
-      `<figure>${im('fastcred-street', 'Two phones showing what is due this month, over a street photo', 1400, 788)}</figure>` +
-      sec(
-        'What I looked into',
-        '<p>How young online shoppers think about credit, affordability and buying in instalments. I used user interviews, a competitor analysis and a look at real shopping behaviour.</p>',
-      ) +
-      sec(
-        'The idea',
-        '<p class="big">Put the monthly cost, and how comfortable it is, next to the price.</p><p>Each plan is checked against what’s already due this month. The product page says whether it’s “within your comfort zone”, so the answer comes before the commitment and not after it.</p>',
-      ) +
-      `<figure class="duo">${im('fastcred-shop', 'A product page with an instalment plan marked within your comfort zone', 1400, 1050)}${im('fastcred-plan', 'A payment schedule with three equal instalments', 1119, 1400)}</figure>` +
-      sec(
-        'After the purchase',
-        '<p>The home screen starts with one number: what’s left to pay this month, against a limit. Below it are the next due date, a payback score that rewards paying on time, and every active plan. No hidden charges, and no penalty for paying early.</p>',
-      ) +
-      `<figure>${im('fastcred-home', 'A phone showing the amount due this month and a payback score', 1400, 1050)}</figure>` +
-      '<p style="margin-top:44px"><a class="lk" href="' +
-      SITE +
-      'playground/landing-pages/fastcred.html">Open the landing page</a></p>',
-  },
   loop: {
     t: 'Loop',
     h: 'Support that feels human, even when AI is helping',

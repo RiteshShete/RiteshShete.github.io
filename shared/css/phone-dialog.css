@@ -161,6 +161,21 @@
     max-width: 104px;
   }
 }
+/* a phone in the true shape of an iPhone 16, with room for its frame around the screen */
+@media (min-width: 620px) and (min-height: 501px) {
+  :is(.proto, .solo) > .iphone16 {
+    --ah: min(100dvh - 52px, 852px);
+    height: var(--ah);
+    width: calc(var(--ah) * 393 / 852) !important;
+    max-width: none;
+  }
+}
+@media (min-width: 620px) and (max-width: 1000px) and (min-height: 501px) {
+  :is(.proto, .solo) > .iphone16 {
+    --ah: min(100dvh - 190px, 852px);
+    margin-top: 12px;
+  }
+}
 /* a phone held sideways: a full-size phone that scrolls, with the words and buttons beside it */
 @media (max-height: 500px) and (min-width: 560px) {
   :is(.proto, .solo) {

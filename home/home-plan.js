@@ -213,7 +213,7 @@ const PART = {
       `<div class="f"><h2>Where I’ve worked</h2></div><div class="jbs"><div><span>September 2023 to now</span><div><b>UX Designer</b><br>Sankey Solutions</div><ul><li>Designed a production management portal that cut delivery time by 30%.</li><li>Led the design of a fleet and logistics platform. Revenue and fleet users grew by 15%.</li><li>Built a design system for more than five internal tools, which cut handoff time by 25%.</li></ul></div><div><span>March to September 2023</span><div><b>Lead Designer</b><br>FEW Technologies</div><ul><li>Led design work across engineering, product and business teams, and mentored other designers.</li><li>Ran user research, heuristic evaluations and usability tests.</li></ul></div><div><span>2020 to 2024</span><div><b>BE, Information Technology</b><br>Mumbai University</div></div></div>`,
   },
   cases: {
-    m: 1,
+    m: 0.7,
     n: 'My case studies',
     h: () =>
       WALK.html(Object.fromEntries(cur.filter((k) => k.startsWith('d_')).map((k) => [k.slice(2), len(PART[k].m)]))),
@@ -225,7 +225,7 @@ const PART = {
       `<div class="l6"><h2>Use something I designed</h2><p>Fleetly is an assistant for people who manage many vehicles. This one works, so tap through it.</p>${play('Tap inside the phone.')}${go5('case-studies/fleetly/index.html', 'How I got there')}</div><div class="l6" style="display:grid"><fleetly-app class="liv" role="group" aria-label="Fleetly prototype"></fleetly-app></div>`,
   },
   play: {
-    m: 3,
+    m: 3.3,
     n: 'The playground',
     h: () =>
       `<div class="l5"><h2>Here’s everything I try on the side</h2><p>Apps, landing pages, research and vibe coding, all on one table. Pick something up, play with it, then read the story behind it.</p>${go5('playground/index.html', 'Open the playground')}</div><div class="l7"><a class="shot" href="${SITE}playground/index.html" tabindex="-1" aria-hidden="true"><img src="${SITE}home/images/playground-table.webp" width="1400" height="875" alt="" loading="lazy"></a></div>`,
@@ -241,32 +241,33 @@ Object.keys(CASE).forEach((k) => (PART['d_' + k] = deep(k)));
 const WHO = {
   curious: [
     'just curious',
-    'off journey smile pal next reels ai notme work days tools said cases jobs d_approach play proto d_fleetly d_lynx d_ibis d_kestrel',
+    'off journey smile pal next reels ai notme work days tools said jobs d_fleetly play proto d_lynx d_kestrel d_ibis d_approach',
   ],
   recruiter: [
     'a recruiter',
-    'work off journey jobs next said cases days ai notme tools pal smile reels d_fleetly proto play d_approach d_lynx d_ibis d_kestrel',
+    'work off journey jobs next said days ai notme tools pal smile reels d_fleetly proto play d_lynx d_kestrel d_ibis d_approach',
   ],
   lead: [
     'a design lead',
-    'days ai notme off next cases journey work smile said pal jobs tools reels d_lynx proto play d_fleetly d_approach d_ibis d_kestrel',
+    'days ai notme off next journey work smile said pal jobs tools reels d_fleetly proto play d_lynx d_kestrel d_ibis d_approach',
   ],
   founder: [
     'a founder or client',
-    'pal notme ai off next work days journey said cases smile jobs tools reels d_approach proto play d_fleetly d_kestrel d_ibis d_lynx',
+    'pal notme ai off next work days journey said smile jobs tools reels d_fleetly proto play d_lynx d_kestrel d_ibis d_approach',
   ],
   investor: [
     'an investor',
-    'pal journey work off next ai notme cases said days smile jobs tools reels d_fleetly play proto d_approach d_kestrel d_ibis d_lynx',
+    'pal journey work off next ai notme said days smile jobs tools reels d_fleetly play proto d_lynx d_kestrel d_ibis d_approach',
   ],
   peer: [
     'a designer or researcher',
-    'ai smile off tools next days pal journey notme reels work said cases jobs d_kestrel play proto d_lynx d_approach d_ibis d_fleetly',
+    'ai smile off tools next days pal journey notme reels work said jobs d_fleetly play proto d_lynx d_kestrel d_ibis d_approach',
   ],
 };
-// everyone meets the person first: who, what, how. Then the list for this visitor, as far as the time goes.
+// Everyone meets Ritesh and then the case studies, so that even one minute, with any visitor chosen, shows them: a recruiter must never miss them.
+// hello and cases have to fit into 1 minute together. Then come what Ritesh builds, how Ritesh thinks and the list for this visitor, as far as the time goes.
 // The list never skips ahead, so more minutes only ever add parts
-const order = (w) => ['hello', 'sell', 'think', ...WHO[w][1].split(' ')],
+const order = (w) => ['hello', 'cases', 'sell', 'think', ...WHO[w][1].split(' ')],
   pick = (w, t) => {
     const out = [];
     let a = 0;
@@ -986,6 +987,9 @@ function tickAll() {
         o = onn && L[0].getBoundingClientRect().top < h * 0.5;
       R.classList.toggle('on', o);
       R.style.left = wx + 118 + 'px';
+      // the ruler ends where the walk begins, so it never runs through the walk's title
+      const top = ag.querySelector('.wlk')?.getBoundingClientRect().top;
+      R.style.bottom = (top > 0 ? Math.max(0, h - top) : 0) + 'px';
       c.classList.toggle('on', o);
       c.style.left = wx + 'px';
       c.style.top = line - 11 + 'px';

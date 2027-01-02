@@ -55,6 +55,8 @@ const $ = (s) => document.querySelector(s),
   const h = () => {
     const k = location.hash.slice(1);
     if (STORY[k]) open(k);
+    // a link to a piece without a story goes to its card
+    else if (k) document.getElementById('t-' + k)?.scrollIntoView();
   };
   addEventListener('hashchange', h);
   h();

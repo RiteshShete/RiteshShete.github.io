@@ -9,6 +9,10 @@ class AppBase extends HTMLElement {
   get base() {
     return 1200;
   }
+  // the same for the phone layout
+  get slim() {
+    return 390;
+  }
   connectedCallback() {
     if (this.r) return;
     this.still = this.hasAttribute('shot');
@@ -23,7 +27,7 @@ class AppBase extends HTMLElement {
       this.n = n;
       this.classList.toggle('narrow', n);
       this.d.classList.toggle('n', n);
-      this.d.style.transform = `scale(${w / (n ? 390 : this.base)})`;
+      this.d.style.transform = `scale(${w / (n ? this.slim : this.base)})`;
       if (ch && this.s) this.view();
     };
     this.r.querySelector('link').onload = () => {

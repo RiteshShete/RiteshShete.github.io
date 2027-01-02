@@ -5,7 +5,7 @@
 class PhoneApp extends AppBase {
   css = SITE + 'shared/css/phone-app.css';
   get base() {
-    return 390;
+    return this.slim;
   }
   get shots() {
     return Object.fromEntries(Object.keys(this.pics).map((p) => [p, { p, scr: this.pics[p].pg }]));
@@ -56,7 +56,7 @@ class PhoneApp extends AppBase {
     const w = this.clientWidth,
       ht = this.clientHeight,
       changed = this.last !== this.s.p;
-    if (w && ht) this.d.style.setProperty('--h', Math.max(560, (ht * 390) / w) + 'px');
+    if (w && ht) this.d.style.setProperty('--h', Math.max(560, (ht * this.slim) / w) + 'px');
     super.view(a, v);
     this.last = this.s.p;
     if (this.still) return;

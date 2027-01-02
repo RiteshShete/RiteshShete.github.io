@@ -3,16 +3,8 @@ const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)],
   gs = !stillPage && window.gsap,
   esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+// The order Ritesh chose, strongest first. The walk on Home and About follows this order, and the cards on Work and at the end of each case study match it
 const CASE = {
-  approach: {
-    t: 'Approach',
-    c: '#0b6f61',
-    q: 'What happens after Apply?',
-    r: 'Freelance. Everything, start to finish',
-    d: 'A hiring platform where the candidate and the recruiter look at the same application.',
-    img: 'web-dashboard',
-    cls: 'nx-ap',
-  },
   fleetly: {
     t: 'Fleetly',
     c: '#5b4be0',
@@ -21,15 +13,6 @@ const CASE = {
     d: 'An AI mode that turns rows of vehicle data into one answer, before the owner goes looking.',
     img: 'fleet-yard',
     cls: 'nx-fl',
-  },
-  kestrel: {
-    t: 'Kestrel',
-    c: '#2a1670',
-    q: 'Where is it stuck?',
-    r: 'Product design lead',
-    d: 'One live picture of five plants. Any number opens into the vehicles behind it.',
-    img: 'plant-overview',
-    cls: 'nx-ke',
   },
   lynx: {
     t: 'Lynx',
@@ -40,6 +23,15 @@ const CASE = {
     img: 'assembly-line',
     cls: 'nx-lynx',
   },
+  kestrel: {
+    t: 'Kestrel',
+    c: '#2a1670',
+    q: 'Where is it stuck?',
+    r: 'Product design lead',
+    d: 'One live picture of five plants. Any number opens into the vehicles behind it.',
+    img: 'plant-overview',
+    cls: 'nx-ke',
+  },
   ibis: {
     t: 'Ibis',
     c: '#0b0b5c',
@@ -48,6 +40,15 @@ const CASE = {
     d: 'Five people share every audit. Ibis always shows which one it’s waiting for.',
     img: 'dashboard',
     cls: 'nx-ib',
+  },
+  approach: {
+    t: 'Approach',
+    c: '#0b6f61',
+    q: 'What happens after Apply?',
+    r: 'Freelance. Everything, start to finish',
+    d: 'A hiring platform where the candidate and the recruiter look at the same application.',
+    img: 'web-dashboard',
+    cls: 'nx-ap',
   },
 };
 const nx = (k) =>
